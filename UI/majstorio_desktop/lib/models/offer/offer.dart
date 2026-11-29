@@ -2,10 +2,8 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'offer.g.dart';
 
-// Read only: what is sent is a separate *UpsertRequest.
 @JsonSerializable(createToJson: false)
 class Offer {
-  // The status numbers the API uses for an offer.
   static const Map<int, String> statusNames = {
     0: 'Pending',
     1: 'Accepted',

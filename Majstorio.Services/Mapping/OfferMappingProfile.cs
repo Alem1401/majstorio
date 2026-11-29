@@ -11,7 +11,6 @@ public class OfferMappingProfile : IRegister
     {
         config.NewConfig<Offer, OfferResponse>();
 
-        // The tradesperson and the status are set by the service, never by the client.
         config.NewConfig<OfferCreateRequest, Offer>();
         config.NewConfig<OfferUpdateRequest, Offer>()
             .Ignore(destination => destination.Id);

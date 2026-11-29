@@ -1,6 +1,3 @@
-// Checks used by the forms. Each returns the message to show under the field, or null when the value is fine.
-// The limits are the same as on the API.
-
 String? requiredText(String? value, String field, {int? maxLength}) {
   var text = (value ?? "").trim();
   if (text.isEmpty) return "$field is required.";
@@ -19,7 +16,6 @@ String? email(String? value) {
   return null;
 }
 
-// The phone number is optional.
 String? phone(String? value) {
   var text = (value ?? "").trim();
   if (text.isEmpty) return null;

@@ -19,9 +19,9 @@ Map<String, dynamic> completedDetail() => requestDetailJson(
 Map<String, dynamic> reviewJson() => {
   'id': 3,
   'appointmentId': 7,
-  'tradespersonName': 'Majstor 1',
+  'tradespersonName': 'Tradesperson 1',
   'rating': 4,
-  'comment': 'Uredno i brzo.',
+  'comment': 'Neat and quick.',
   'createdAtUtc': '2026-11-02T10:00:00',
 };
 
@@ -30,9 +30,9 @@ ReviewForm form() => ReviewForm(appointment: Appointment.fromJson(appointmentJso
 Future<void> chooseFiveAndSubmit(WidgetTester tester) async {
   await tester.tap(find.byType(DropdownButtonFormField<int>));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('5 - Odlično').last);
+  await tester.tap(find.text('5 - Excellent').last);
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Pošalji ocjenu'));
+  await tester.tap(find.text('Send rating'));
   await tester.pumpAndSettle();
 }
 
@@ -46,8 +46,8 @@ void main() {
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(requestId: 10)));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.text('Ocijeni majstora'), 300, scrollable: find.byType(Scrollable).first);
-    expect(find.text('Ocijeni majstora'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Rate the tradesperson'), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Rate the tradesperson'), findsOneWidget);
   });
 
   testWidgets('a rated job shows the rating instead of the button', (tester) async {
@@ -58,7 +58,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(find.text('4/5'), 300, scrollable: find.byType(Scrollable).first);
-    expect(find.text('Ocijeni majstora'), findsNothing);
+    expect(find.text('Rate the tradesperson'), findsNothing);
   });
 
   testWidgets('without a grade nothing is sent', (tester) async {
@@ -66,26 +66,26 @@ void main() {
     var api = FakeApi((request) => http.Response('', 200));
 
     await tester.pumpWidget(app(form()));
-    await tester.tap(find.text('Pošalji ocjenu'));
+    await tester.tap(find.text('Send rating'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Odaberite ocjenu'), findsOneWidget);
+    expect(find.text('Choose a rating'), findsOneWidget);
     expect(api.calls, isEmpty);
   });
 
-  testWidgets('"Ne" in the dialog sends nothing, "Da" sends the rating', (tester) async {
+  testWidgets('"No" in the dialog sends nothing, "Yes" sends the rating', (tester) async {
     signInAs(AuthSession.customer);
     var api = FakeApi((request) => http.Response('', 200));
 
     await tester.pumpWidget(app(form()));
     await chooseFiveAndSubmit(tester);
-    await tester.tap(find.text('Ne'));
+    await tester.tap(find.text('No'));
     await tester.pumpAndSettle();
     expect(api.calls, isEmpty);
 
-    await tester.tap(find.text('Pošalji ocjenu'));
+    await tester.tap(find.text('Send rating'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Da'));
+    await tester.tap(find.text('Yes'));
     await tester.pumpAndSettle();
 
     expect(api.calls.single.method, 'POST');
@@ -99,10 +99,10 @@ void main() {
 
     await tester.pumpWidget(app(form()));
     await chooseFiveAndSubmit(tester);
-    await tester.tap(find.text('Da'));
+    await tester.tap(find.text('Yes'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ovaj posao je već ocijenjen.'), findsOneWidget);
+    expect(find.text('This job was already rated.'), findsOneWidget);
     expect(find.byType(ReviewForm), findsOneWidget);
   });
 }

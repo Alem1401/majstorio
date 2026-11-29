@@ -5,7 +5,6 @@ import 'package:majstorio_mobile/theme/app_theme.dart';
 import 'package:majstorio_mobile/utils/formatters.dart';
 import 'package:majstorio_mobile/widgets/common.dart';
 
-// One tradesperson with the reason for the recommendation; used by the search and the home screen.
 class TradespersonCard extends StatelessWidget {
   const TradespersonCard({super.key, required this.profile});
 
@@ -14,7 +13,7 @@ class TradespersonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var rating = profile.averageRating == null
-        ? "Bez ocjena"
+        ? "No ratings"
         : "${profile.averageRating!.toStringAsFixed(1)} (${profile.reviewCount})";
     var price = profile.minimumPrice == null
         ? null
@@ -55,7 +54,7 @@ class TradespersonCard extends StatelessWidget {
                       children: [
                         _Metric(icon: Icons.place_outlined, text: profile.cityName),
                         _Metric(icon: Icons.star_outline, text: rating),
-                        _Metric(icon: Icons.task_alt, text: "${profile.completedJobs} završenih"),
+                        _Metric(icon: Icons.task_alt, text: "${profile.completedJobs} completed"),
                         if (price != null) _Metric(icon: Icons.euro, text: price),
                       ],
                     ),

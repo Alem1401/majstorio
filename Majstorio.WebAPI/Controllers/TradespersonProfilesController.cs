@@ -42,7 +42,6 @@ public class TradespersonProfilesController : ControllerBase
         return _resultMapper.Map(await _profileService.UpdateProfileAsync(request));
     }
 
-    // Approving the profile is what gives its user the Tradesperson role.
     [Authorize(Roles = RoleNames.Administrator)]
     [HttpPost("{id:int}/approve")]
     public async Task<IActionResult> Approve(int id)

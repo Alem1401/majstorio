@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:majstorio_desktop/theme/app_theme.dart';
 
-// The row under a table: total on the left, previous / next with the page number on the right.
 class Pager extends StatelessWidget {
   const Pager({
     super.key,

@@ -11,13 +11,13 @@ Map<String, dynamic> tradespersonJson({List<String> reasons = const [], int user
   'fullName': 'Emir Kovač',
   'cityId': 1,
   'cityName': 'Mostar',
-  'description': 'Vodoinstalater',
+  'description': 'Plumber',
   'isApproved': true,
   'isActive': true,
   'averageRating': 4.8,
   'reviewCount': 5,
   'completedJobs': 7,
-  'categories': ['Vodoinstalacije'],
+  'categories': ['Plumbing installations'],
   'recommendationReasons': reasons,
 };
 
@@ -44,13 +44,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Emir Kovač'), 200);
 
-    expect(find.text('Preporučeno za vas'), findsOneWidget);
+    expect(find.text('Recommended for you'), findsOneWidget);
     expect(
-      find.text('Preporuka: kategorija koju tražite, grad koji tražite, visoka ocjena 4.8'),
+      find.text('Recommended: the category you are looking for, the city you are looking for, high rating 4.8'),
       findsOneWidget,
     );
     var call = api.calls.firstWhere((request) => request.url.path.endsWith('TradespersonProfiles'));
-    // No filters, so the API does not record this as a search.
     expect(call.url.queryParameters.keys, unorderedEquals(['page', 'pageSize']));
   });
 
@@ -66,7 +65,7 @@ void main() {
 
     await tester.pumpWidget(app(const HomeScreen()));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Trenutno nema preporučenih majstora.'), 200);
+    await tester.scrollUntilVisible(find.text('There are no recommended tradespeople right now.'), 200);
 
     expect(find.text('Emir Kovač'), findsNothing);
   });

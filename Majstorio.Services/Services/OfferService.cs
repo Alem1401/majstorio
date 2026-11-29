@@ -31,7 +31,6 @@ public class OfferService : IOfferService
 
     public async Task<Result> CreateOfferAsync(CurrentUser user, OfferCreateRequest request)
     {
-        // The tradesperson is the signed-in user; a profile id is never read from the request.
         var profile = await _ctx.TradespersonProfiles.Include(profile => profile.User)
             .FirstOrDefaultAsync(profile => profile.UserId == user.Id);
         if (profile == null)
@@ -54,7 +53,6 @@ public class OfferService : IOfferService
         }
         catch (DbUpdateException exception) when (exception.IsUniqueViolation())
         {
-            // Two simultaneous submissions: the unique index let only the first one through.
             return Result.Failure(ErrorType.Conflict, "You already have an offer for this request.");
         }
 
@@ -102,7 +100,6 @@ public class OfferService : IOfferService
         if (serviceRequestId == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // Waits for a simultaneous acceptance to finish, so an offer accepted a moment ago cannot be withdrawn.
         await StatusTransitions.LockRequestAsync(_ctx, serviceRequestId.Value);
 
         var offer = await _ctx.Offers.Include(offer => offer.TradespersonProfile)
@@ -123,7 +120,6 @@ public class OfferService : IOfferService
 
     public async Task<Result> AcceptOfferAsync(CurrentUser user, int id)
     {
-        // Everything below is one transaction: either all of it is saved or none of it.
         await using var transaction = await _ctx.Database.BeginTransactionAsync();
 
         var ids = await _ctx.Offers.Where(offer => offer.Id == id)
@@ -131,9 +127,6 @@ public class OfferService : IOfferService
         if (ids == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // Two locks, always taken in this order and held until the transaction ends:
-        // the request, so two acceptances of the same request run one after another and the second sees the first;
-        // the tradesperson, so two overlapping appointments cannot both pass the check below.
         await StatusTransitions.LockRequestAsync(_ctx, ids.ServiceRequestId);
         if (_ctx.Database.IsSqlServer())
             await _ctx.Database.ExecuteSqlInterpolatedAsync(
@@ -150,7 +143,6 @@ public class OfferService : IOfferService
         if (serviceRequest.CustomerId != user.Id)
             return Result.Failure(ErrorType.Forbidden, "Only the customer who created the request can accept an offer.");
 
-        // A repeated acceptance stops here. A simultaneous one waited for the lock above and now reads the new status.
         if (offer.Status != OfferStatus.Pending || serviceRequest.Status != RequestStatus.Created)
             return Result.Failure(ErrorType.Conflict, AlreadyDecidedMessage);
 
@@ -184,7 +176,6 @@ public class OfferService : IOfferService
             other.DecidedAtUtc = now;
         }
 
-        // The appointment is created as Pending and then confirmed; both steps get their own history row.
         var appointment = new Appointment { Offer = offer, StartUtc = offer.ProposedStartUtc, EndUtc = endUtc };
         var accepted = StatusTransitions.Move(_ctx, serviceRequest, RequestStatus.OfferAccepted, user.Id, now,
             appointment, AppointmentStatus.Pending);
@@ -203,13 +194,9 @@ public class OfferService : IOfferService
         }
         catch (DbUpdateException exception) when (exception.IsUniqueViolation())
         {
-            // Second line of defence: one accepted offer per request and one appointment per offer
-            // are unique in the database. The transaction rolls back.
             return Result.Failure(ErrorType.Conflict, AlreadyDecidedMessage);
         }
 
-        // Sent only after the commit, so nobody is told about a change that was rolled back.
-        // The Worker turns this message into a Notification row for the tradesperson.
         await _publisher.PublishAsync(new NotificationMessage
         {
             UserId = profile.UserId,
@@ -226,7 +213,6 @@ public class OfferService : IOfferService
             Message = "Your appointment is confirmed."
         });
 
-        // The other tradespeople are told their offer was closed, and why.
         foreach (var other in otherOffers)
         {
             await _publisher.PublishAsync(new NotificationMessage
@@ -267,7 +253,6 @@ public class OfferService : IOfferService
         return Result<PagedResponse<OfferResponse>>.Success(page);
     }
 
-    // Loads the people and the category with the offers in one query, so lists can show names instead of ids.
     private IQueryable<Offer> OffersWithNames() => _ctx.Offers.AsNoTracking()
         .Include(offer => offer.ServiceRequest).ThenInclude(request => request.Customer)
         .Include(offer => offer.ServiceRequest).ThenInclude(request => request.ServiceCategory)
@@ -282,7 +267,6 @@ public class OfferService : IOfferService
         return response;
     }
 
-    // The profile must be loaded with its user.
     private async Task<Result> ValidateOfferAsync(int serviceRequestId, TradespersonProfile profile, decimal price)
     {
         var serviceRequest = await _ctx.ServiceRequests.FirstOrDefaultAsync(request => request.Id == serviceRequestId);

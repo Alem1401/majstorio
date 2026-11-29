@@ -1,5 +1,3 @@
-// What the app sends to create (POST /TradespersonServices) or update (PUT /TradespersonServices/{id}).
-// No id (it goes in the URL). The profile is sent only on create and isActive is used only on update.
 class TradespersonServiceUpsertRequest {
   final int? tradespersonProfileId;
   final int serviceCategoryId;

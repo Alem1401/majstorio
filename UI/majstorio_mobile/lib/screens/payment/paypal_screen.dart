@@ -3,9 +3,6 @@ import 'package:majstorio_mobile/models/payment/payment_checkout.dart';
 import 'package:majstorio_mobile/theme/app_theme.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-// The PayPal approval page inside the app. When PayPal sends the customer to the return address,
-// the page closes with true (approved); the cancel address or the close button closes it with false.
-// Nothing is paid here: the API captures the order afterwards.
 class PayPalScreen extends StatefulWidget {
   const PayPalScreen({super.key, required this.checkout});
 
@@ -49,7 +46,6 @@ class _PayPalScreenState extends State<PayPalScreen> {
       ..loadRequest(Uri.parse(widget.checkout.approvalUrl));
   }
 
-  // PayPal can redirect more than once; the screen is closed only the first time.
   void close(bool approved) {
     if (isClosed) return;
     isClosed = true;
@@ -60,11 +56,11 @@ class _PayPalScreenState extends State<PayPalScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("PayPal plaćanje"),
+        title: const Text("PayPal payment"),
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
-            tooltip: "Zatvori",
+            tooltip: "Close",
             icon: const Icon(Icons.close),
             onPressed: () => close(false),
           ),

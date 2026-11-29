@@ -7,7 +7,6 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
 {
     public void Configure(EntityTypeBuilder<ApplicationUser> builder)
     {
-        // Identity would call the table AspNetUsers; the existing name is kept.
         builder.ToTable("ApplicationUsers");
         builder.Property(user => user.UserName).HasMaxLength(ColumnLengths.Email).IsRequired();
         builder.Property(user => user.Email).HasMaxLength(ColumnLengths.Email).IsRequired();

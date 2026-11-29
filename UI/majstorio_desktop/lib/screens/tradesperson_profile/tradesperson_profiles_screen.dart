@@ -15,7 +15,6 @@ import 'package:majstorio_desktop/widgets/status_filter.dart';
 import 'package:majstorio_desktop/utils/error_message.dart';
 import 'package:provider/provider.dart';
 
-// Tradesperson profiles: the admin approves new ones, edits them and activates or deactivates them.
 class TradespersonProfilesScreen extends StatefulWidget {
   const TradespersonProfilesScreen({super.key});
 
@@ -24,7 +23,6 @@ class TradespersonProfilesScreen extends StatefulWidget {
 }
 
 class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen> {
-  // The choices of the approval filter.
   static const waiting = 0;
   static const approved = 1;
   static const approvalNames = {waiting: "Waiting for approval", approved: "Approved"};
@@ -33,7 +31,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
   final _searchController = TextEditingController();
   var profiles = <TradespersonProfile>[];
 
-  // Null shows approved and unapproved profiles.
   int? approval;
 
   var page = 1;
@@ -42,7 +39,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
 
   Timer? _debouncer;
 
-  // Sends the page and the filters to the API. The search field, the filter and the pager all call this.
   void loadProfiles() async {
     var response = await _provider.get(
       TradespersonProfileSearchRequest(
@@ -59,7 +55,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
     });
   }
 
-  // Waits until the admin stops typing, then searches from the first page.
   void searchProfiles(String searchTerm) {
     _debouncer?.cancel();
     _debouncer = Timer(Duration(milliseconds: 400), () {
@@ -68,7 +63,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
     });
   }
 
-  // Opens the form; the list is loaded again when something was saved.
   void editProfile(TradespersonProfile profile) async {
     var saved = await Navigator.push<bool>(
       context,
@@ -79,7 +73,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
     loadProfiles();
   }
 
-  // The categories in the list come from the services, so the list is loaded again on return.
   void openServices(TradespersonProfile profile) async {
     await Navigator.push(
       context,

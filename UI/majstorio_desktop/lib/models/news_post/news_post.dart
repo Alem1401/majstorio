@@ -1,7 +1,5 @@
-// A news post as the API returns it. Mirrors NewsPostResponse on the backend.
 class NewsPost {
   final int id;
-  // The server sets the author from the token; it is never sent.
   final int? authorId;
   final String title;
   final String content;

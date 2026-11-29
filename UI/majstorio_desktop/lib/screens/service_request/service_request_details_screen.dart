@@ -9,7 +9,6 @@ import 'package:majstorio_desktop/widgets/dialogs.dart';
 import 'package:majstorio_desktop/utils/error_message.dart';
 import 'package:provider/provider.dart';
 
-// One request with its offers, the appointment and the status history. The admin can cancel it from here.
 class ServiceRequestDetailsScreen extends StatefulWidget {
   const ServiceRequestDetailsScreen({super.key, required this.requestId});
 
@@ -22,10 +21,8 @@ class ServiceRequestDetailsScreen extends StatefulWidget {
 class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScreen> {
   late ServiceRequestProvider _provider;
 
-  // Null while the request is loading.
   ServiceRequestDetail? detail;
 
-  // True after a cancel, so the list reloads when the admin goes back.
   var changed = false;
 
   void loadRequest() async {
@@ -52,7 +49,6 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
       showMessage(context, "The request was cancelled.");
       loadRequest();
     } else {
-      // For example: a completed request cannot be cancelled.
       showMessage(context, errorMessage("request", statusCode, conflict: "A completed or cancelled request cannot be cancelled."));
     }
   }
@@ -93,7 +89,6 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      // Hands "changed" back to the list, also when the window's back arrow is used.
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;

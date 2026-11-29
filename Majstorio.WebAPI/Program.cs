@@ -18,8 +18,6 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
-// Local runs (dotnet run, Visual Studio) read the .env found by walking up from the working directory.
-// Containers get the same values from docker compose, and values already set in the environment win.
 Env.TraversePath().NoClobber().Load();
 
 var builder = WebApplication.CreateBuilder(args);
@@ -83,7 +81,6 @@ builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-// Creates the 230070 database on first start and applies new migrations, including seed data.
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<MajstorioDbContext>();

@@ -1,4 +1,3 @@
-// A service a tradesperson offers. Mirrors TradespersonServiceResponse on the backend.
 class TradespersonService {
   final int id;
   final int serviceCategoryId;

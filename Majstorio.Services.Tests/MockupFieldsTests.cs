@@ -8,7 +8,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// The numbers the screens from the seminar application show next to the lists and the profile.
 public class MockupFieldsTests : IDisposable
 {
     private readonly MajstorioDbContext _ctx = TestSupport.NewInMemoryContext();

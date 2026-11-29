@@ -22,7 +22,6 @@ import 'package:provider/provider.dart';
 
 import 'test_data.dart';
 
-// The app's providers around a screen, the same way main.dart sets them up.
 Widget app(Widget screen) {
   return MultiProvider(
     providers: [
@@ -58,11 +57,11 @@ void main() {
     var api = FakeApi((request) => http.Response('', 401));
     await tester.pumpWidget(app(const LoginScreen()));
 
-    await tester.tap(find.text('Prijavi se'));
+    await tester.tap(find.text('Sign in'));
     await tester.pump();
 
-    expect(find.text('Korisničko ime je obavezno'), findsOneWidget);
-    expect(find.text('Lozinka je obavezna'), findsOneWidget);
+    expect(find.text('User name is required'), findsOneWidget);
+    expect(find.text('Password is required'), findsOneWidget);
     expect(api.calls, isEmpty);
   });
 
@@ -73,10 +72,10 @@ void main() {
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(requestId: 10)));
     await tester.pumpAndSettle();
 
-    expect(find.text('Otkaži zahtjev'), findsOneWidget);
-    expect(find.textContaining('Uredi'), findsNothing);
-    expect(find.textContaining('Obriši'), findsNothing);
-    expect(find.textContaining('Usporedi ponude'), findsNothing);
+    expect(find.text('Cancel request'), findsOneWidget);
+    expect(find.textContaining('Edit'), findsNothing);
+    expect(find.textContaining('Delete'), findsNothing);
+    expect(find.textContaining('Compare offers'), findsNothing);
   });
 
   testWidgets('owner with pending offers can compare them', (tester) async {
@@ -86,7 +85,7 @@ void main() {
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(requestId: 10)));
     await tester.pumpAndSettle();
 
-    expect(find.text('Usporedi ponude (2)'), findsOneWidget);
+    expect(find.text('Compare offers (2)'), findsOneWidget);
   });
 
   testWidgets('another customer sees no actions on a request', (tester) async {
@@ -96,7 +95,7 @@ void main() {
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(requestId: 10)));
     await tester.pumpAndSettle();
 
-    expect(find.text('Otkaži zahtjev'), findsNothing);
+    expect(find.text('Cancel request'), findsNothing);
   });
 
   testWidgets('a hidden request shows a neutral message', (tester) async {
@@ -106,7 +105,7 @@ void main() {
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(requestId: 10)));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ovaj zahtjev nije dostupan.'), findsOneWidget);
+    expect(find.text('This request is not available.'), findsOneWidget);
   });
 
   testWidgets('cancel sends the entered reason and shows the result', (tester) async {
@@ -122,18 +121,18 @@ void main() {
 
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(requestId: 10)));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Otkaži zahtjev'));
-    await tester.tap(find.text('Otkaži zahtjev'));
+    await tester.ensureVisible(find.text('Cancel request'));
+    await tester.tap(find.text('Cancel request'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Ne treba više');
-    await tester.tap(find.text('Da'));
+    await tester.enterText(find.byType(TextField), 'No longer needed');
+    await tester.tap(find.text('Yes'));
     await tester.pumpAndSettle();
 
     var cancel = api.calls.singleWhere((call) => call.method == 'POST');
     expect(cancel.url.path, '/ServiceRequests/10/cancel');
-    expect(cancel.body, '{"reason":"Ne treba više"}');
-    expect(find.text('Zahtjev je otkazan.'), findsOneWidget);
-    expect(find.text('Otkaži zahtjev'), findsNothing);
+    expect(cancel.body, '{"reason":"No longer needed"}');
+    expect(find.text('The request was cancelled.'), findsOneWidget);
+    expect(find.text('Cancel request'), findsNothing);
   });
 
   testWidgets('tradesperson can send an offer on an open request, and withdraw a pending one', (tester) async {
@@ -143,14 +142,14 @@ void main() {
 
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(requestId: 10)));
     await tester.pumpAndSettle();
-    expect(find.text('Pošalji ponudu'), findsOneWidget);
+    expect(find.text('Send offer'), findsOneWidget);
 
     offers.add(offerJson(id: 1));
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(key: ValueKey(11), requestId: 11)));
     await tester.pumpAndSettle();
-    expect(find.text('Pošalji ponudu'), findsNothing);
-    expect(find.text('Izmijeni ponudu'), findsOneWidget);
-    expect(find.text('Povuci ponudu'), findsOneWidget);
+    expect(find.text('Send offer'), findsNothing);
+    expect(find.text('Change offer'), findsOneWidget);
+    expect(find.text('Withdraw offer'), findsOneWidget);
   });
 
   testWidgets('assigned tradesperson cannot complete before the start', (tester) async {
@@ -164,9 +163,9 @@ void main() {
     await tester.pumpWidget(app(const ServiceRequestDetailsScreen(requestId: 10)));
     await tester.pumpAndSettle();
 
-    var button = tester.widget<ElevatedButton>(find.widgetWithText(ElevatedButton, 'Završi posao'));
+    var button = tester.widget<ElevatedButton>(find.widgetWithText(ElevatedButton, 'Complete job'));
     expect(button.onPressed, isNull);
-    expect(find.textContaining('nakon početka termina'), findsOneWidget);
+    expect(find.textContaining('after the appointment starts'), findsOneWidget);
   });
 
   testWidgets('offer form refuses a price above the budget', (tester) async {
@@ -175,13 +174,13 @@ void main() {
     var request = ServiceRequest.fromJson(requestJson());
 
     await tester.pumpWidget(app(OfferDetailsScreen(request: request)));
-    await tester.enterText(find.widgetWithText(TextFormField, 'Cijena (EUR)'), '150');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Trajanje (minuta)'), '60');
-    await tester.ensureVisible(find.text('Pošalji ponudu'));
-    await tester.tap(find.text('Pošalji ponudu'));
+    await tester.enterText(find.widgetWithText(TextFormField, 'Price (EUR)'), '150');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Duration (minutes)'), '60');
+    await tester.ensureVisible(find.text('Send offer'));
+    await tester.tap(find.text('Send offer'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('ne smije biti veći od budžeta'), findsOneWidget);
+    expect(find.textContaining('cannot be higher than the budget'), findsOneWidget);
     expect(api.calls, isEmpty);
   });
 }

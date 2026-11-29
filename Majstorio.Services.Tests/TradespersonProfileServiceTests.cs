@@ -32,7 +32,6 @@ public class TradespersonProfileServiceTests : IDisposable
         Assert.True(profile.IsActive);
         Assert.Equal(_s.City.Id, profile.CityId);
         Assert.Equal("Plumbing", profile.Description);
-        // The role changes only when an administrator approves the profile.
         Assert.Equal(UserRole.Customer, _s.Customer.Role);
     }
 
@@ -72,7 +71,6 @@ public class TradespersonProfileServiceTests : IDisposable
         inactive.IsActive = false;
         await _ctx.SaveChangesAsync();
 
-        // A customer cannot widen the list with the administrator filters.
         var forCustomer = (await _service.GetProfilesAsync(TestSupport.As(_s.Customer), new() { IsApproved = false })).Value!;
         var forAdministrator = (await _service.GetProfilesAsync(TestSupport.As(_s.Administrator), new())).Value!;
         var applicants = (await _service.GetProfilesAsync(TestSupport.As(_s.Administrator), new() { IsApproved = false })).Value!;
@@ -110,7 +108,6 @@ public class TradespersonProfileServiceTests : IDisposable
         Assert.Equal(200m, best.MaximumPrice);
         Assert.Equal([_s.Category.Name], best.Categories);
         Assert.Equal(_s.City.Name, best.CityName);
-        // Best rated first, profiles without reviews last.
         Assert.Equal([_s.Profile.Id, elsewhere.Id, otherTrade.Id], all.Items.Select(profile => profile.Id));
     }
 

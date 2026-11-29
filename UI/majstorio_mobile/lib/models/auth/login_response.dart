@@ -1,6 +1,5 @@
 import 'package:majstorio_mobile/utils/formatters.dart';
 
-// What POST /Auth/login returns.
 class LoginResponse {
   final String accessToken;
   final DateTime expiresAtUtc;

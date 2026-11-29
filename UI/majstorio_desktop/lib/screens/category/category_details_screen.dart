@@ -137,7 +137,6 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen> {
                                   showMessage(context, "The category was updated.");
                                   Navigator.pop(context, true);
                                 } else {
-                                  // For example: the name is already used.
                                   showMessage(context, errorMessage("category", statusCode, conflict: "A category with this name already exists."));
                                 }
                               } else {
@@ -148,7 +147,6 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen> {
                                   showMessage(context, "The category was added.");
                                   Navigator.pop(context, true);
                                 } else {
-                                  // For example: the name is already used.
                                   showMessage(context, errorMessage("category", statusCode, conflict: "A category with this name already exists."));
                                 }
                               }

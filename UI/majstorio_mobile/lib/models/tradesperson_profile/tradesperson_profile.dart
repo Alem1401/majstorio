@@ -1,7 +1,5 @@
-// One tradesperson in the search results. Mirrors TradespersonProfileResponse on the backend.
 class TradespersonProfile {
   final int id;
-  // The user who owns the profile; compared with AuthSession.userId to recognise the user's own profile.
   final int userId;
   final String fullName;
   final String? profileImageUrl;
@@ -10,15 +8,12 @@ class TradespersonProfile {
   final String description;
   final bool isApproved;
   final bool isActive;
-  // Null while the tradesperson has no reviews.
   final double? averageRating;
   final int reviewCount;
   final int completedJobs;
-  // Price range in EUR over the active services; null when there are none.
   final double? minimumPrice;
   final double? maximumPrice;
   final List<String> categories;
-  // Why the API recommends this tradesperson, strongest first: Category, City, Rating, Popularity.
   final List<String> recommendationReasons;
 
   TradespersonProfile({
@@ -40,19 +35,18 @@ class TradespersonProfile {
     this.recommendationReasons = const [],
   });
 
-  // The explanation shown next to a recommended tradesperson.
   String get recommendationText {
     var parts = <String>[];
     for (var reason in recommendationReasons) {
-      if (reason == 'Category') parts.add("kategorija koju tražite");
-      if (reason == 'City') parts.add("grad koji tražite");
+      if (reason == 'Category') parts.add("the category you are looking for");
+      if (reason == 'City') parts.add("the city you are looking for");
       if (reason == 'Rating' && averageRating != null) {
-        var label = averageRating! >= 4.5 ? "visoka ocjena" : "ocjena";
+        var label = averageRating! >= 4.5 ? "high rating" : "rating";
         parts.add("$label ${averageRating!.toStringAsFixed(1)}");
       }
-      if (reason == 'Popularity') parts.add("popularan po završenim poslovima");
+      if (reason == 'Popularity') parts.add("popular for completed jobs");
     }
-    return parts.isEmpty ? "Preporuka: dostupan majstor" : "Preporuka: ${parts.join(', ')}";
+    return parts.isEmpty ? "Recommended: available tradesperson" : "Recommended: ${parts.join(', ')}";
   }
 
   factory TradespersonProfile.fromJson(Map<String, dynamic> json) {
@@ -77,7 +71,6 @@ class TradespersonProfile {
   }
 }
 
-// One service a tradesperson offers, with its price range. Mirrors TradespersonServiceResponse.
 class TradespersonService {
   final int id;
   final int serviceCategoryId;
@@ -113,7 +106,6 @@ class TradespersonService {
   }
 }
 
-// A review shown on the profile. Mirrors ReviewResponse (only what the mobile app shows).
 class ProfileReview {
   final int id;
   final String customerName;
@@ -132,12 +124,10 @@ class ProfileReview {
   }
 }
 
-// Everything the profile screen shows. Mirrors TradespersonProfileDetailResponse on the backend.
 class TradespersonProfileDetail {
   final TradespersonProfile profile;
   final List<TradespersonService> services;
   final List<ProfileReview> latestReviews;
-  // Null until the tradesperson has sent an offer.
   final double? averageResponseHours;
 
   TradespersonProfileDetail({
@@ -147,7 +137,6 @@ class TradespersonProfileDetail {
     this.averageResponseHours,
   });
 
-  // The categories the customer can choose from when sending this tradesperson a request.
   Map<int, String> get serviceCategories => {
     for (var service in services) service.serviceCategoryId: service.serviceCategoryName,
   };

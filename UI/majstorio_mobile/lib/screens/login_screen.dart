@@ -6,7 +6,6 @@ import 'package:majstorio_mobile/screens/register_screen.dart';
 import 'package:majstorio_mobile/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 
-// The first screen of the app. It has no menu, because nothing else is available before signing in.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -20,7 +19,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final key = GlobalKey<FormState>();
   late AuthProvider _authProvider;
 
-  // True while the sign-in request is running, so the button cannot be tapped twice.
   var isLoading = false;
   var hidePassword = true;
   String? error;
@@ -51,7 +49,6 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!mounted) return;
 
     if (message != null) {
-      // A failed sign-in stays on the form, with the reason under it.
       setState(() {
         isLoading = false;
         error = message;
@@ -59,7 +56,6 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    // Replaces the login screen, so "back" cannot return to it.
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const MainNavigation()),
@@ -107,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 SizedBox(height: 2),
                                 Text(
-                                  "Prijavite se na svoj račun.",
+                                  "Sign in to your account.",
                                   style: TextStyle(color: AppTheme.textMuted),
                                 ),
                               ],
@@ -123,12 +119,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         textInputAction: TextInputAction.next,
                         autofillHints: const [AutofillHints.username],
                         decoration: const InputDecoration(
-                          labelText: "Korisničko ime",
+                          labelText: "User name",
                           prefixIcon: Icon(Icons.person_outline),
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return "Korisničko ime je obavezno";
+                            return "User name is required";
                           }
                           return null;
                         },
@@ -139,10 +135,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         obscureText: hidePassword,
                         autofillHints: const [AutofillHints.password],
                         decoration: InputDecoration(
-                          labelText: "Lozinka",
+                          labelText: "Password",
                           prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: IconButton(
-                            tooltip: hidePassword ? "Prikaži lozinku" : "Sakrij lozinku",
+                            tooltip: hidePassword ? "Show password" : "Hide password",
                             icon: Icon(hidePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                             onPressed: () {
                               setState(() {
@@ -153,11 +149,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return "Lozinka je obavezna";
+                            return "Password is required";
                           }
                           return null;
                         },
-                        // "Done" on the keyboard signs in.
                         onFieldSubmitted: (value) {
                           if (!isLoading) signIn();
                         },
@@ -172,14 +167,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: ElevatedButton.icon(
                           onPressed: isLoading ? null : signIn,
                           icon: const Icon(Icons.login),
-                          label: Text(isLoading ? "Prijava..." : "Prijavi se"),
+                          label: Text(isLoading ? "Signing in..." : "Sign in"),
                         ),
                       ),
                       const SizedBox(height: 8),
                       Center(
                         child: TextButton(
                           onPressed: () async {
-                            // The new account's user name comes back, so it is filled in.
                             var userName = await Navigator.push<String>(
                               context,
                               MaterialPageRoute(builder: (context) => const RegisterScreen()),
@@ -189,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               _password.clear();
                             }
                           },
-                          child: const Text("Nemate račun? Registrujte se"),
+                          child: const Text("No account? Register"),
                         ),
                       ),
                       Center(
@@ -200,7 +194,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()),
                             );
                           },
-                          child: const Text("Zaboravljena lozinka?"),
+                          child: const Text("Forgot your password?"),
                         ),
                       ),
                     ],

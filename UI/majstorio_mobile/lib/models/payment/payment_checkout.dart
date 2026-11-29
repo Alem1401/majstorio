@@ -1,4 +1,3 @@
-// Mirrors PaymentCheckoutResponse on the backend: the PayPal page, and the addresses where it ends.
 class PaymentCheckout {
   final int paymentId;
   final String approvalUrl;

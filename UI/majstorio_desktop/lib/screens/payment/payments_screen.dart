@@ -11,7 +11,6 @@ import 'package:majstorio_desktop/widgets/pager.dart';
 import 'package:majstorio_desktop/widgets/status_filter.dart';
 import 'package:provider/provider.dart';
 
-// PayPal payments of completed jobs. A paid payment can be refunded in full once.
 class PaymentsScreen extends StatefulWidget {
   const PaymentsScreen({super.key});
 
@@ -23,7 +22,6 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
   late PaymentProvider _paymentProvider;
   var payments = <Payment>[];
 
-  // Null shows payments in every status.
   int? status;
 
   var page = 1;
@@ -151,7 +149,6 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
   }
 }
 
-// Asks for the refund reason; returns it, or null when cancelled.
 class _RefundDialog extends StatefulWidget {
   const _RefundDialog({required this.payment});
 

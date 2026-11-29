@@ -36,9 +36,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Amra'), findsOneWidget);
 
-    await tester.enterText(find.widgetWithText(TextFormField, 'Telefon (nije obavezno)'), '+387 61 123 456');
-    await tester.ensureVisible(find.text('Spremi'));
-    await tester.tap(find.text('Spremi'));
+    await tester.enterText(find.widgetWithText(TextFormField, 'Phone (optional)'), '+387 61 123 456');
+    await tester.ensureVisible(find.text('Save'));
+    await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
     var put = api.calls.singleWhere((call) => call.method == 'PUT');
@@ -53,12 +53,12 @@ void main() {
 
     await tester.pumpWidget(app(const ProfileEditScreen()));
     await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextFormField, 'E-pošta'), 'nije-email');
-    await tester.ensureVisible(find.text('Spremi'));
-    await tester.tap(find.text('Spremi'));
+    await tester.enterText(find.widgetWithText(TextFormField, 'E-mail'), 'nije-email');
+    await tester.ensureVisible(find.text('Save'));
+    await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    expect(find.text('E-pošta nije ispravna'), findsOneWidget);
+    expect(find.text('Enter a valid e-mail, for example name@example.com'), findsOneWidget);
     expect(api.calls.where((call) => call.method == 'PUT'), isEmpty);
   });
 

@@ -20,7 +20,6 @@ public class ServiceRequestsController : ControllerBase
         _resultMapper = resultMapper;
     }
 
-    // What the list contains depends on the role in the token; see IServiceRequestService.
     [HttpGet]
     public async Task<IActionResult> Get([FromQuery] ServiceRequestSearchRequest search)
         => _resultMapper.Map(await _serviceRequestService.GetServiceRequestsAsync(User.ToCurrentUser(), search));

@@ -6,9 +6,6 @@ namespace Majstorio.Services.Extensions;
 
 public static class QueryablePagingExtensions
 {
-    // Counts the rows and loads one page, so a service only adds its filters and sorting.
-    // The query must already be sorted, otherwise the pages are not stable.
-    // "map" converts the loaded entities into response objects, for example with the mapper.
     public static async Task<PagedResponse<TResult>> ToPagedAsync<TSource, TResult>(
         this IQueryable<TSource> query,
         BaseSearchRequest search,

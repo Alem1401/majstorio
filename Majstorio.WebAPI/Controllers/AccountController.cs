@@ -8,23 +8,23 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-// The signed-in user's own account: read and edit personal details, and set or remove the profile photo.
-// Who the user is always comes from the token, never from the URL or the body.
 [Authorize]
 public class AccountController : ControllerBase
 {
-    // Photos are served by this API, so the stored address is relative to the API's base address.
     private const string PhotoRoute = "Account/photos/";
 
     private readonly IUserService _userService;
     private readonly ProfileImageStore _imageStore;
     private readonly ResultToStatusCodeMapper _resultMapper;
+    private readonly ILogger<AccountController> _logger;
 
-    public AccountController(IUserService userService, ProfileImageStore imageStore, ResultToStatusCodeMapper resultMapper)
+    public AccountController(IUserService userService, ProfileImageStore imageStore, ResultToStatusCodeMapper resultMapper,
+        ILogger<AccountController> logger)
     {
         _userService = userService;
         _imageStore = imageStore;
         _resultMapper = resultMapper;
+        _logger = logger;
     }
 
     [HttpGet]
@@ -35,9 +35,6 @@ public class AccountController : ControllerBase
     public async Task<IActionResult> Update([FromBody] MyProfileUpdateRequest request)
         => _resultMapper.Map(await _userService.UpdateMyProfileAsync(User.ToCurrentUser().Id, request));
 
-    // multipart/form-data with one file named "file": a JPEG or PNG of at most 2 MB.
-    // The request itself may be a little larger, so a slightly too big photo still gets a clear message
-    // from the store instead of the server's bare 413; anything far larger is cut off by the server.
     [HttpPost("photo")]
     [RequestSizeLimit(ProfileImageStore.MaxBytes * 3)]
     [RequestFormLimits(MultipartBodyLengthLimit = ProfileImageStore.MaxBytes * 3)]
@@ -73,7 +70,6 @@ public class AccountController : ControllerBase
         return Ok();
     }
 
-    // Any signed-in user may see profile photos (they are shown on tradesperson profiles); anonymous callers may not.
     [HttpGet("photos/{fileName}")]
     public IActionResult GetPhoto(string fileName)
     {
@@ -81,23 +77,18 @@ public class AccountController : ControllerBase
         return file == null ? NotFound() : PhysicalFile(file.Value.Path, file.Value.ContentType);
     }
 
-    // Removing the old file is cleanup: the account already points to the new photo, so a failure here
-    // (for example the file is locked) must not turn a successful change into an error.
     private void DeleteQuietly(string? fileName)
     {
         try
         {
             _imageStore.Delete(fileName);
         }
-        catch (IOException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-        }
-        catch (UnauthorizedAccessException)
-        {
+            _logger.LogWarning(exception, "The old profile photo {FileName} could not be deleted.", fileName);
         }
     }
 
-    // The file name of a photo stored by this API, or null for an outside address (seed data) or no photo.
     private static string? StoredFileName(string? profileImageUrl)
         => profileImageUrl != null && profileImageUrl.StartsWith(PhotoRoute, StringComparison.Ordinal)
             ? profileImageUrl[PhotoRoute.Length..]

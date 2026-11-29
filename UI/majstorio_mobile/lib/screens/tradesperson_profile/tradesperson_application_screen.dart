@@ -11,7 +11,6 @@ import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:provider/provider.dart';
 
-// A customer applies to become a tradesperson. An administrator approves the application on the desktop.
 class TradespersonApplicationScreen extends StatefulWidget {
   const TradespersonApplicationScreen({super.key});
 
@@ -65,7 +64,7 @@ class _TradespersonApplicationScreenState extends State<TradespersonApplicationS
   void save() async {
     if (key.currentState?.validate() != true) return;
 
-    var confirmed = await showConfirmDialog(context, "Poslati prijavu za majstora?");
+    var confirmed = await showConfirmDialog(context, "Send the tradesperson application?");
     if (!confirmed || !mounted) return;
 
     setState(() {
@@ -76,14 +75,14 @@ class _TradespersonApplicationScreenState extends State<TradespersonApplicationS
         TradespersonProfileUpsertRequest(cityId: cityId!, description: _description.text.trim()),
       );
       if (!mounted) return;
-      showMessage(context, "Prijava je poslana. Nakon odobrenja se ponovo prijavite.");
+      showMessage(context, "The application was sent. Sign in again after it is approved.");
       Navigator.pop(context);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
         isSaving = false;
       });
-      showMessage(context, e.statusCode == 409 ? "Već ste poslali prijavu za majstora." : e.message);
+      showMessage(context, e.statusCode == 409 ? "You have already applied to become a tradesperson." : e.message);
     }
   }
 
@@ -95,8 +94,8 @@ class _TradespersonApplicationScreenState extends State<TradespersonApplicationS
         children: [
           const FormHeader(
             icon: Icons.handyman_outlined,
-            title: "Postani majstor",
-            subtitle: "Administrator pregleda prijavu i odobrava profil.",
+            title: "Become a tradesperson",
+            subtitle: "An administrator reviews the application and approves the profile.",
           ),
           const SizedBox(height: 24),
           const Divider(),
@@ -104,10 +103,10 @@ class _TradespersonApplicationScreenState extends State<TradespersonApplicationS
           DropdownButtonFormField<int>(
             initialValue: cityId,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: "Grad", prefixIcon: Icon(Icons.place_outlined)),
+            decoration: const InputDecoration(labelText: "City", prefixIcon: Icon(Icons.place_outlined)),
             items: [for (var city in cities!) DropdownMenuItem(value: city.id, child: Text(city.name))],
             onChanged: (value) => setState(() => cityId = value),
-            validator: (value) => value == null ? "Odaberite grad" : null,
+            validator: (value) => value == null ? "Choose a city" : null,
           ),
           const SizedBox(height: 16),
           TextFormField(
@@ -116,11 +115,11 @@ class _TradespersonApplicationScreenState extends State<TradespersonApplicationS
             maxLines: 6,
             maxLength: 2000,
             decoration: const InputDecoration(
-              labelText: "Opis poslova koje radite",
+              labelText: "Description of the work you do",
               prefixIcon: Icon(Icons.description_outlined),
               alignLabelWithHint: true,
             ),
-            validator: (value) => validate.requiredText(value, "Opis je obavezan"),
+            validator: (value) => validate.requiredText(value, "Description is required"),
           ),
           const SizedBox(height: 24),
           SizedBox(
@@ -128,7 +127,7 @@ class _TradespersonApplicationScreenState extends State<TradespersonApplicationS
             child: ElevatedButton.icon(
               onPressed: isSaving ? null : save,
               icon: const Icon(Icons.send_outlined),
-              label: Text(isSaving ? "Slanje..." : "Pošalji prijavu"),
+              label: Text(isSaving ? "Sending..." : "Send application"),
             ),
           ),
         ],
@@ -144,13 +143,13 @@ class _TradespersonApplicationScreenState extends State<TradespersonApplicationS
     } else if (cities == null) {
       body = const LoadingView();
     } else if (cities!.isEmpty) {
-      body = const EmptyView(message: "Nema aktivnih gradova. Prijava se trenutno ne može poslati.", icon: Icons.block);
+      body = const EmptyView(message: "There are no active cities. The application cannot be sent right now.", icon: Icons.block);
     } else {
       body = SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(child: Padding(padding: const EdgeInsets.all(20), child: buildForm())),
       );
     }
-    return MasterScreen(title: "Prijava za majstora", child: body);
+    return MasterScreen(title: "Tradesperson application", child: body);
   }
 }

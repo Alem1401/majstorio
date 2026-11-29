@@ -13,7 +13,6 @@ namespace Majstorio.Services.Services;
 
 public class AuthService : IAuthService
 {
-   
     private const string InvalidCredentialsMessage = "Invalid username or password.";
 
     private const string InvalidResetTokenMessage = "The reset token is invalid or has expired.";
@@ -39,7 +38,6 @@ public class AuthService : IAuthService
         if (user == null || !await _userManager.CheckPasswordAsync(user, request.Password))
             return Result<LoginResponse>.Failure(ErrorType.Unauthorized, InvalidCredentialsMessage);
 
-        // Checked only after the password, so the response never reveals whether an account exists.
         if (!user.IsActive)
             return Result<LoginResponse>.Failure(ErrorType.Forbidden, "This account has been deactivated. Contact the administrator.");
 
@@ -83,14 +81,11 @@ public class AuthService : IAuthService
         if (user == null)
             return Result.Success();
 
-        // Only a hash is stored, so a copy of the database cannot be used to reset passwords.
-        // A new request replaces the previous token.
         var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         user.PasswordResetTokenHash = HashResetToken(token);
         user.PasswordResetTokenExpiresAtUtc = DateTime.UtcNow.Add(ResetTokenLifetime);
         await _ctx.SaveChangesAsync();
 
-        // The Worker sends the e-mail, so the request does not wait for the mail server.
         await _publisher.PublishEmailAsync(new EmailMessage
         {
             ToEmail = user.Email ?? string.Empty,
@@ -104,7 +99,6 @@ public class AuthService : IAuthService
 
     public async Task<Result> ResetPasswordAsync(ResetPasswordRequest request)
     {
-        // One message for every failure, so the response does not reveal which accounts exist.
         var user = await _ctx.ApplicationUsers.FirstOrDefaultAsync(user => user.Email == request.Email && user.IsActive);
         if (user?.PasswordResetTokenHash == null
             || user.PasswordResetTokenExpiresAtUtc == null
@@ -115,7 +109,6 @@ public class AuthService : IAuthService
             return Result.Failure(ErrorType.Validation, InvalidResetTokenMessage);
 
         SetPassword(user, request.NewPassword);
-        // One-time: the token is cleared together with the password change.
         user.PasswordResetTokenHash = null;
         user.PasswordResetTokenExpiresAtUtc = null;
         await _ctx.SaveChangesAsync();
@@ -125,7 +118,6 @@ public class AuthService : IAuthService
     public Task<bool> IsTokenVersionCurrentAsync(int userId, int tokenVersion) =>
         _ctx.ApplicationUsers.AnyAsync(user => user.Id == userId && user.IsActive && user.TokenVersion == tokenVersion);
 
-    // Stores the new Identity hash and invalidates every token issued before the change.
     private void SetPassword(ApplicationUser user, string password)
     {
         user.PasswordHash = _userManager.PasswordHasher.HashPassword(user, password);

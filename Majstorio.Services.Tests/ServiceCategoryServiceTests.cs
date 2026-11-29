@@ -53,7 +53,6 @@ public class ServiceCategoryServiceTests : IDisposable
         Assert.Equal(ErrorType.Conflict, (await _service.CreateServiceCategoryAsync(new() { Name = "Plumbing" })).ErrorType);
         Assert.Equal(ErrorType.Conflict,
             (await _service.UpdateServiceCategoryAsync(new() { Id = second.Id, Name = "Plumbing", IsActive = true })).ErrorType);
-        // Saving a category under its own name is allowed.
         Assert.True((await _service.UpdateServiceCategoryAsync(new() { Id = second.Id, Name = "Electrical", IsActive = true })).IsSuccess);
     }
 

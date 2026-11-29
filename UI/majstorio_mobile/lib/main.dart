@@ -47,9 +47,7 @@ class MyApp extends StatelessWidget {
       title: 'Majstorio',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      // The providers use this key to return to the login screen when the API answers 401.
       navigatorKey: navigatorKey,
-      // Nothing is available before signing in, so the app starts on the login screen.
       home: const LoginScreen(),
       routes: {loginRoute: (context) => const LoginScreen()},
     );

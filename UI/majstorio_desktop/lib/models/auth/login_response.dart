@@ -1,4 +1,3 @@
-// What POST /Auth/login returns.
 class LoginResponse {
   final String accessToken;
   final String role;

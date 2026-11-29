@@ -11,8 +11,6 @@ import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:majstorio_mobile/widgets/pager.dart';
 import 'package:provider/provider.dart';
 
-// "Obavijesti": the user's notifications, newest first. Unread ones are bold with a gold dot.
-// Tapping an unread notification marks it as read.
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 
@@ -34,7 +32,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   void initState() {
     _notificationProvider = context.read<NotificationProvider>();
-    // A new notification appears while the screen is open.
     _notificationProvider.changes.addListener(loadNotifications);
     loadNotifications();
     super.initState();
@@ -126,7 +123,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (isLoading && notifications.isEmpty) return const LoadingView();
     if (error != null) return ErrorView(message: error!, onRetry: loadNotifications);
     if (notifications.isEmpty) {
-      return const EmptyView(message: "Nemate obavijesti.", icon: Icons.notifications_none);
+      return const EmptyView(message: "You have no notifications.", icon: Icons.notifications_none);
     }
     return Column(
       children: [
@@ -150,11 +147,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Obavijesti",
+      title: "Notifications",
       actions: [
         IconButton(
           icon: const Icon(Icons.done_all),
-          tooltip: "Označi sve kao pročitano",
+          tooltip: "Mark all as read",
           onPressed: markAllAsRead,
         ),
       ],

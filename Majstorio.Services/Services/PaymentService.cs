@@ -12,9 +12,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Services;
 
-// PayPal payment of a completed job, and its full refund.
-// The app never sends an amount and never marks anything paid: the amount is the accepted offer's price,
-// and a payment is Paid only after the API itself captured it at PayPal.
 public class PaymentService : IPaymentService
 {
     private const string NotFoundMessage = "Payment not found.";
@@ -56,7 +53,6 @@ public class PaymentService : IPaymentService
             .Include(appointment => appointment.Payments)
             .FirstOrDefaultAsync(appointment => appointment.Id == request.AppointmentId);
 
-        // Another customer's job is reported as missing, so ids cannot be probed.
         if (appointment == null || appointment.Offer.ServiceRequest.CustomerId != user.Id)
             return Result<PaymentCheckoutResponse>.Failure(ErrorType.NotFound, "Appointment not found.");
 
@@ -80,7 +76,6 @@ public class PaymentService : IPaymentService
             return Result<PaymentCheckoutResponse>.Failure(ErrorType.Conflict, PayPalFailedMessage);
         }
 
-        // A job has one open payment. If the customer starts again, the open payment gets the new order.
         var payment = appointment.Payments.FirstOrDefault(payment => payment.Status == PaymentStatus.Pending);
         if (payment == null)
         {
@@ -114,7 +109,6 @@ public class PaymentService : IPaymentService
         if (payment == null || payment.Appointment.Offer.ServiceRequest.CustomerId != user.Id)
             return Result<PaymentResponse>.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // Confirming again changes nothing.
         if (payment.Status == PaymentStatus.Paid)
             return await GetPaymentAsync(payment.Id);
 
@@ -165,7 +159,6 @@ public class PaymentService : IPaymentService
         if (payment.Status != PaymentStatus.Paid || payment.PayPalCaptureId == null || payment.CapturedAmount == null)
             return Result<PaymentResponse>.Failure(ErrorType.Conflict, "Only a paid payment can be refunded.");
 
-        // The refund is what PayPal actually charged, not a recalculated price.
         var amount = payment.CapturedAmount.Value;
         var requestId = Guid.NewGuid();
 
@@ -179,7 +172,6 @@ public class PaymentService : IPaymentService
             return Result<PaymentResponse>.Failure(ErrorType.Conflict, PayPalFailedMessage);
         }
 
-        // Saved only after PayPal confirmed the refund.
         var refund = new Refund
         {
             PaymentId = payment.Id,
@@ -211,7 +203,6 @@ public class PaymentService : IPaymentService
         return Result<PaymentResponse>.Success(ToResponse(payment));
     }
 
-    // Loads the customer, the tradesperson and the refund with the payments, so lists can show names.
     private IQueryable<Payment> PaymentsWithNames() => _ctx.Payments.AsNoTracking()
         .Include(payment => payment.Refund)
         .Include(payment => payment.Appointment.Offer.ServiceRequest.Customer)

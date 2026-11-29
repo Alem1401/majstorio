@@ -35,8 +35,6 @@ class _CityDetailsScreenState extends State<CityDetailsScreen> {
   var isActive = true;
   final key = GlobalKey<FormState>();
 
-
-
   @override
   void dispose() {
     _cityName.dispose();
@@ -138,10 +136,8 @@ class _CityDetailsScreenState extends State<CityDetailsScreen> {
                                  showMessage(context, "The city was updated.");
                                  Navigator.pop(context, true);
                                } else {
-                                 // For example: the name is already used.
                                  showMessage(context, errorMessage("city", statusCode, conflict: "A city with this name already exists."));
                                }
-                               
                               }
                               else{
                                 var request = CityUpsertRequest(name: _cityName.text, isActive: isActive);
@@ -151,7 +147,6 @@ class _CityDetailsScreenState extends State<CityDetailsScreen> {
                                    showMessage(context, "The city was added.");
                                    Navigator.pop(context, true);
                                  } else {
-                                   // For example: the name is already used.
                                    showMessage(context, errorMessage("city", statusCode, conflict: "A city with this name already exists."));
                                  }
                               }

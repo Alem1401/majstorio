@@ -20,8 +20,6 @@ import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:majstorio_mobile/widgets/tradesperson_card.dart';
 import 'package:provider/provider.dart';
 
-// "Početna" for a customer: search, the service categories, the recommended tradespeople and the
-// request that is currently running. Each part loads on its own, so one failing part does not hide the others.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -52,10 +50,8 @@ class _HomeScreenState extends State<HomeScreen> {
     _serviceRequestProvider = context.read<ServiceRequestProvider>();
     _offerProvider = context.read<OfferProvider>();
     _profileProvider = context.read<TradespersonProfileProvider>();
-    // A search or a new request is new history, so the recommendations are loaded again.
     _profileProvider.searches.addListener(loadRecommended);
     _serviceRequestProvider.addListener(loadRecommended);
-    // A new, changed or cancelled request (or an accepted offer) changes the active request card.
     _serviceRequestProvider.addListener(loadActiveRequest);
     _offerProvider.addListener(loadActiveRequest);
     loadCategories();
@@ -112,13 +108,11 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // The first results of a search without filters are the recommendations; the API does not log it.
   Future<void> loadRecommended() async {
     setState(() {
       recommendedError = null;
     });
     try {
-      // One extra row, because a user's own profile can be in the list.
       var result = await _profileProvider.get(
         TradespersonProfileSearchRequest(pageSize: recommendedCount + 1),
       );
@@ -149,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return ErrorView(message: categoriesError!, onRetry: loadCategories);
     }
     if (categories == null) return const LoadingView();
-    if (categories!.isEmpty) return const EmptyView(message: "Nema aktivnih kategorija.");
+    if (categories!.isEmpty) return const EmptyView(message: "There are no active categories.");
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -169,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return ErrorView(message: recommendedError!, onRetry: loadRecommended);
     }
     if (recommended == null) return const LoadingView();
-    if (recommended!.isEmpty) return const EmptyView(message: "Trenutno nema preporučenih majstora.");
+    if (recommended!.isEmpty) return const EmptyView(message: "There are no recommended tradespeople right now.");
     return Column(
       children: [
         for (var profile in recommended!)
@@ -188,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return const Card(
         child: Padding(
           padding: EdgeInsets.all(20),
-          child: Text("Nemate aktivnih zahtjeva.", style: TextStyle(color: AppTheme.textMuted)),
+          child: Text("You have no active requests.", style: TextStyle(color: AppTheme.textMuted)),
         ),
       );
     }
@@ -245,10 +239,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Početna",
+      title: "Home",
       actions: [
         IconButton(
-          tooltip: "Novosti",
+          tooltip: "News",
           icon: const Icon(Icons.article_outlined),
           onPressed: () {
             Navigator.push(context, MaterialPageRoute(builder: (context) => const NewsPostScreen()));
@@ -270,13 +264,13 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               onPressed: () => openSearch(),
               icon: const Icon(Icons.search, color: AppTheme.textMuted),
-              label: const Text("Pretraži majstore", style: TextStyle(color: AppTheme.textMuted)),
+              label: const Text("Search tradespeople", style: TextStyle(color: AppTheme.textMuted)),
             ),
-            const SectionTitle("Kategorije"),
+            const SectionTitle("Categories"),
             buildCategories(),
-            const SectionTitle("Aktivni zahtjev"),
+            const SectionTitle("Active request"),
             buildActiveRequest(),
-            const SectionTitle("Preporučeno za vas"),
+            const SectionTitle("Recommended for you"),
             buildRecommended(),
           ],
         ),

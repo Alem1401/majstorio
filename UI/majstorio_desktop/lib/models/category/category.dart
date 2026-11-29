@@ -1,4 +1,3 @@
-// A service category as the API returns it. Mirrors ServiceCategoryResponse on the backend.
 class Category {
   final int id;
   final String name;

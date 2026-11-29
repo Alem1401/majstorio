@@ -7,15 +7,15 @@ void main() {
     var notification = AppNotification.fromJson({
       'id': 5,
       'serviceRequestId': 12,
-      'title': 'Nova ponuda',
-      'message': 'Stigla je nova ponuda.',
+      'title': 'New offer',
+      'message': 'A new offer arrived.',
       'isRead': false,
       'createdAtUtc': '2026-11-21T10:00:00',
     });
     expect(notification.id, 5);
     expect(notification.serviceRequestId, 12);
-    expect(notification.title, 'Nova ponuda');
-    expect(notification.message, 'Stigla je nova ponuda.');
+    expect(notification.title, 'New offer');
+    expect(notification.message, 'A new offer arrived.');
     expect(notification.isRead, isFalse);
     expect(notification.createdAtUtc, DateTime.utc(2026, 11, 21, 10));
   });

@@ -1,6 +1,5 @@
 import 'package:majstorio_mobile/models/base_search_request.dart';
 
-// Filters for the category list. The mobile app only offers active categories.
 class CategorySearchRequest extends BaseSearchRequest {
   final String? name;
   final bool? isActive;

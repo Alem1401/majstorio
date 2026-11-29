@@ -9,7 +9,6 @@ public class TradespersonProfileConfiguration : IEntityTypeConfiguration<Tradesp
     {
         builder.Property(profile => profile.Description).HasMaxLength(ColumnLengths.LongText).IsRequired();
 
-        // One-to-one: the foreign key on this side gets a unique index.
         builder.HasOne(profile => profile.User)
             .WithOne(user => user.TradespersonProfile)
             .HasForeignKey<TradespersonProfile>(profile => profile.UserId)

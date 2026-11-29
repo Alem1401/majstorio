@@ -1,6 +1,5 @@
 namespace Majstorio.Model.Responses;
 
-// One page of a list endpoint plus the total, so the client can draw its pager.
 public class PagedResponse<T>
 {
     public List<T> Items { get; set; } = [];

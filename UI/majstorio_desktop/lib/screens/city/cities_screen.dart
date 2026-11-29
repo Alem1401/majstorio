@@ -35,12 +35,10 @@ class _CitiesScreenState extends State<CitiesScreen> {
     super.initState();
   }
 
-  // Paging: which page is shown and how many rows the server has in total.
   var page = 1;
   var pageSize = 10;
   var totalCount = 0;
 
-  // Sends the page and the search text to the API. The search field and the pager both call this.
   void loadCities() async {
     var response = await _cityProvider.get(
       CitySearchRequest(
@@ -56,7 +54,6 @@ class _CitiesScreenState extends State<CitiesScreen> {
     });
   }
 
-  // Waits until the admin stops typing, then searches from the first page.
   void searchCities(String searchTerm) {
     _debouncer?.cancel();
     _debouncer = Timer(Duration(milliseconds: 400), () {

@@ -25,14 +25,12 @@ class _UsersScreenState extends State<UsersScreen> {
   final _searchController = TextEditingController();
   List<User> users = [];
 
-  // Paging: which page is shown and how many rows the server has in total.
   var page = 1;
   var pageSize = 10;
   var totalCount = 0;
 
   Timer? _debouncer;
 
-  // Sends the page and the search text to the API. The search field and the pager both call this.
   void loadUsers() async {
     var response = await _provider.get(
       UserSearchRequest(page: page, pageSize: pageSize, name: _searchController.text),
@@ -44,7 +42,6 @@ class _UsersScreenState extends State<UsersScreen> {
     });
   }
 
-  // Waits until the admin stops typing, then searches from the first page.
   void searchUsers(String searchTerm) {
     _debouncer?.cancel();
     _debouncer = Timer(Duration(milliseconds: 400), () {
@@ -161,7 +158,6 @@ class _UsersScreenState extends State<UsersScreen> {
                                           showMessage(context, "User ${element.userName} was deleted.");
                                           loadUsers();
                                         } else {
-                                          // For example: the user has requests or offers and must be deactivated instead.
                                           showMessage(
                                             context,
                                             errorMessage("user", statusCode, conflict: "This user has requests, offers or other records and cannot be deleted. Deactivate the account instead."),

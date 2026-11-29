@@ -8,7 +8,6 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-// Customers see the active services through the profile detail; this is the administration.
 [Authorize(Roles = RoleNames.Administrator)]
 public class TradespersonServicesController : ControllerBase
 {

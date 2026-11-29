@@ -4,7 +4,6 @@ import 'package:majstorio_desktop/screens/dashboard_screen.dart';
 import 'package:majstorio_desktop/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 
-// The first screen of the app. It has no menu, because nothing else is available before signing in.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -18,7 +17,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final key = GlobalKey<FormState>();
   late AuthProvider _authProvider;
 
-  // True while the sign-in request is running, so the button cannot be clicked twice.
   var isLoading = false;
   String? error;
 
@@ -55,7 +53,6 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    // Replaces the login screen, so "back" cannot return to it.
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const DashboardScreen()),
@@ -146,7 +143,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           }
                           return null;
                         },
-                        // Enter in the password field signs in.
                         onFieldSubmitted: (value) {
                           if (!isLoading) signIn();
                         },

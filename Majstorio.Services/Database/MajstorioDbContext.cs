@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Database;
 
-// IdentityUserContext adds the ASP.NET Identity tables for accounts. Roles stay a column of the user.
 public class MajstorioDbContext : IdentityUserContext<ApplicationUser, int>
 {
     public MajstorioDbContext(DbContextOptions<MajstorioDbContext> options)
@@ -31,7 +30,6 @@ public class MajstorioDbContext : IdentityUserContext<ApplicationUser, int>
     {
         base.OnModelCreating(modelBuilder);
 
-        // Every relationship, index, length and precision lives in Database/Configurations.
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(MajstorioDbContext).Assembly);
         MajstorioSeed.Seed(modelBuilder);
     }

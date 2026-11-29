@@ -1,4 +1,3 @@
-// A kind of work, for example "Vodoinstalaterski radovi". Mirrors ServiceCategoryResponse on the backend.
 class Category {
   final int id;
   final String name;

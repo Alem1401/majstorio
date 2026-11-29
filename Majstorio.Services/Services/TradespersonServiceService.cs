@@ -9,7 +9,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Services;
 
-// The services a tradesperson offers; administrators manage them.
 public class TradespersonServiceService : ITradespersonServiceService
 {
     private const string NotFoundMessage = "Service not found.";
@@ -93,7 +92,6 @@ public class TradespersonServiceService : ITradespersonServiceService
         if (service == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // A deactivated category stays on the services that already have it, but cannot be newly chosen.
         if (request.ServiceCategoryId != service.ServiceCategoryId
             && !await _ctx.ServiceCategories.AnyAsync(category =>
                 category.Id == request.ServiceCategoryId && category.IsActive))
@@ -111,7 +109,6 @@ public class TradespersonServiceService : ITradespersonServiceService
         return Result.Success();
     }
 
-    // No other record points to a service, so it can be deleted.
     public async Task<Result> DeleteServiceAsync(TradespersonServiceDeleteRequest request)
     {
         var service = await _ctx.TradespersonServices.FirstOrDefaultAsync(service => service.Id == request.Id);

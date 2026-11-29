@@ -13,8 +13,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Services;
 
-// Appointments are created when an offer is accepted (OfferService) and cancelled with their request
-// (ServiceRequestService); this service lists them and completes them.
 public class AppointmentService : IAppointmentService
 {
     private readonly MajstorioDbContext _ctx;
@@ -37,7 +35,6 @@ public class AppointmentService : IAppointmentService
         if (serviceRequestId == null)
             return Result.Failure(ErrorType.NotFound, "Appointment not found.");
 
-        // Locked first, so completing and cancelling the same job cannot overwrite each other.
         await StatusTransitions.LockRequestAsync(_ctx, serviceRequestId.Value);
 
         var appointment = await _ctx.Appointments
@@ -94,7 +91,6 @@ public class AppointmentService : IAppointmentService
         return Result<PagedResponse<AppointmentResponse>>.Success(page);
     }
 
-    // Loads the people and the category with the appointments in one query, so lists can show names instead of ids.
     private IQueryable<Appointment> AppointmentsWithNames() => _ctx.Appointments.AsNoTracking()
         .Include(appointment => appointment.Offer.ServiceRequest.Customer)
         .Include(appointment => appointment.Offer.ServiceRequest.ServiceCategory)

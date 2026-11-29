@@ -5,7 +5,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Checks the schema EF generates for SQL Server; no database connection is opened.
 public class SqlServerSchemaTests
 {
     private static readonly string Script = CreateScript();
@@ -50,7 +49,6 @@ public class SqlServerSchemaTests
 
         Assert.Equal(
         [
-            // The Identity tables belong to their account.
             "FK_AspNetUserClaims_ApplicationUsers_UserId",
             "FK_AspNetUserLogins_ApplicationUsers_UserId",
             "FK_AspNetUserTokens_ApplicationUsers_UserId",

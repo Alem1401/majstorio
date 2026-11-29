@@ -12,7 +12,6 @@ public class TradespersonServiceConfiguration : IEntityTypeConfiguration<Tradesp
         builder.Property(service => service.MinimumPrice).HasPrecision(ColumnLengths.MoneyPrecision, ColumnLengths.MoneyScale);
         builder.Property(service => service.MaximumPrice).HasPrecision(ColumnLengths.MoneyPrecision, ColumnLengths.MoneyScale);
 
-        // Advertised services have no life outside their profile, so they go with it.
         builder.HasOne(service => service.TradespersonProfile)
             .WithMany(profile => profile.TradespersonServices)
             .HasForeignKey(service => service.TradespersonProfileId)

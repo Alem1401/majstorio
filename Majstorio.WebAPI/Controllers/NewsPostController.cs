@@ -9,7 +9,6 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-// Every signed-in user can read; only administrators can change.
 [Authorize]
 public class NewsPostController : ControllerBase
 {

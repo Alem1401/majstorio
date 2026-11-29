@@ -14,7 +14,6 @@ import 'package:majstorio_desktop/widgets/dialogs.dart';
 import 'package:majstorio_desktop/widgets/pager.dart';
 import 'package:provider/provider.dart';
 
-// The services of one tradesperson, with add, edit and delete.
 class TradespersonServicesScreen extends StatefulWidget {
   const TradespersonServicesScreen({super.key, required this.profile});
 
@@ -69,7 +68,6 @@ class _TradespersonServicesScreenState extends State<TradespersonServicesScreen>
     }
   }
 
-  // Waits until the admin stops typing, then searches from the first page.
   void searchServices(String searchTerm) {
     _debouncer?.cancel();
     _debouncer = Timer(const Duration(milliseconds: 400), () {
@@ -78,7 +76,6 @@ class _TradespersonServicesScreenState extends State<TradespersonServicesScreen>
     });
   }
 
-  // Opens the form for a new service, or for the given one.
   void openForm([TradespersonService? service]) async {
     var saved = await Navigator.push<bool>(
       context,
@@ -105,7 +102,6 @@ class _TradespersonServicesScreenState extends State<TradespersonServicesScreen>
     if (!mounted) return;
     if (statusCode == 200) {
       showMessage(context, "The service was deleted.");
-      // Deleting the only row of the last page would leave an empty page.
       if (services.length == 1 && page > 1) page--;
       loadServices();
     } else {

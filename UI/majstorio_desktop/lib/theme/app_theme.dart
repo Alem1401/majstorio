@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-// The single place where the look of the whole admin app is defined.
-// Screens read colors from Theme.of(context) or from these constants, never hardcode their own.
 class AppTheme {
   AppTheme._();
 

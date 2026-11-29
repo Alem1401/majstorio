@@ -12,8 +12,6 @@ import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 
-// The tradesperson's offer on a request: create a new one, or edit one that is still pending.
-// Pops true when the offer was saved.
 class OfferDetailsScreen extends StatefulWidget {
   const OfferDetailsScreen({super.key, required this.request, this.toUpdate});
 
@@ -45,7 +43,6 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
       _duration.text = offer.durationMinutes.toString();
       proposedStart = offer.proposedStartUtc.toLocal();
     } else if (widget.request.desiredStartUtc.isAfter(DateTime.now().toUtc())) {
-      // The customer's wish is a good first suggestion.
       proposedStart = widget.request.desiredStartUtc.toLocal();
     }
     super.initState();
@@ -66,13 +63,13 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
       initialDate: initial,
       firstDate: DateTime(now.year, now.month, now.day),
       lastDate: now.add(const Duration(days: 365)),
-      helpText: "Datum početka",
+      helpText: "Start date",
     );
     if (date == null || !mounted) return;
     var time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(initial),
-      helpText: "Vrijeme početka",
+      helpText: "Start time",
     );
     if (time == null) return;
     setState(() {
@@ -82,10 +79,10 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
 
   String? validateDuration(String? value) {
     var text = (value ?? "").trim();
-    if (text.isEmpty) return "Trajanje je obavezno";
+    if (text.isEmpty) return "Duration is required";
     var minutes = int.tryParse(text);
-    if (minutes == null) return "Unesite cijeli broj minuta";
-    if (minutes <= 0) return "Trajanje mora biti veće od 0";
+    if (minutes == null) return "Enter whole minutes";
+    if (minutes <= 0) return "Duration must be greater than 0";
     return serverErrors["durationMinutes"];
   }
 
@@ -99,7 +96,7 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
     var confirmed = await showConfirmDialog(
       context,
       "${isEdit ? "Spremiti izmjene ponude" : "Poslati ponudu"}: ${formatMoney(price)}, "
-      "početak ${formatDateTime(proposedStart!)}, trajanje ${formatDuration(int.parse(_duration.text.trim()))}?",
+      "start ${formatDateTime(proposedStart!)}, duration ${formatDuration(int.parse(_duration.text.trim()))}?",
     );
     if (!confirmed || !mounted) return;
 
@@ -119,7 +116,7 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
         await _offerProvider.insert(request);
       }
       if (!mounted) return;
-      showMessage(context, isEdit ? "Ponuda je izmijenjena." : "Ponuda je poslana.");
+      showMessage(context, isEdit ? "The offer was changed." : "The offer was sent.");
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -129,7 +126,6 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
       });
       showMessage(context, e.message);
       if (e.statusCode == 409 || e.statusCode == 404 || e.statusCode == 403) {
-        // The request or offer changed meanwhile, or this tradesperson may not quote it: back to the request.
         Navigator.pop(context, true);
         return;
       }
@@ -141,7 +137,7 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
   Widget build(BuildContext context) {
     var request = widget.request;
     return MasterScreen(
-      title: isEdit ? "Izmjena ponude" : "Nova ponuda",
+      title: isEdit ? "Change offer" : "New offer",
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
@@ -154,7 +150,7 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
                 children: [
                   FormHeader(
                     icon: Icons.request_quote_outlined,
-                    title: isEdit ? "Izmjena ponude" : "Nova ponuda",
+                    title: isEdit ? "Change offer" : "New offer",
                     subtitle: "${request.serviceCategoryName} · ${request.cityName}",
                   ),
                   const SizedBox(height: 16),
@@ -163,8 +159,8 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(color: AppTheme.goldSoft, borderRadius: BorderRadius.circular(10)),
                     child: Text(
-                      "Budžet korisnika: do ${formatMoney(request.maximumBudget)}\n"
-                      "Željeni početak: ${formatDateTime(request.desiredStartUtc)}",
+                      "Customer budget: up to ${formatMoney(request.maximumBudget)}\n"
+                      "Desired start: ${formatDateTime(request.desiredStartUtc)}",
                       style: const TextStyle(color: AppTheme.ink),
                     ),
                   ),
@@ -172,15 +168,15 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
                   TextFormField(
                     controller: _price,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(labelText: "Cijena (EUR)", prefixIcon: Icon(Icons.euro)),
+                    decoration: const InputDecoration(labelText: "Price (EUR)", prefixIcon: Icon(Icons.euro)),
                     validator: (value) =>
                         validate.money(value, max: request.maximumBudget) ?? serverErrors["price"],
                   ),
                   const SizedBox(height: 16),
                   FormField<DateTime>(
                     validator: (value) {
-                      if (proposedStart == null) return "Odaberite početak";
-                      if (!proposedStart!.isAfter(DateTime.now())) return "Početak mora biti u budućnosti";
+                      if (proposedStart == null) return "Choose the start";
+                      if (!proposedStart!.isAfter(DateTime.now())) return "The start must be in the future";
                       return serverErrors["proposedStartUtc"];
                     },
                     builder: (field) {
@@ -189,13 +185,13 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
                         borderRadius: BorderRadius.circular(10),
                         child: InputDecorator(
                           decoration: InputDecoration(
-                            labelText: "Predloženi početak",
+                            labelText: "Proposed start",
                             prefixIcon: const Icon(Icons.event_outlined),
                             suffixIcon: const Icon(Icons.edit_calendar_outlined),
                             errorText: field.errorText,
                           ),
                           child: Text(
-                            proposedStart == null ? "Odaberite datum i vrijeme" : formatDateTime(proposedStart!),
+                            proposedStart == null ? "Choose date and time" : formatDateTime(proposedStart!),
                           ),
                         ),
                       );
@@ -206,7 +202,7 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
                     controller: _duration,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
-                      labelText: "Trajanje (minuta)",
+                      labelText: "Duration (minutes)",
                       prefixIcon: Icon(Icons.timer_outlined),
                     ),
                     validator: validateDuration,
@@ -217,7 +213,7 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
                     child: ElevatedButton.icon(
                       onPressed: isSaving ? null : save,
                       icon: Icon(isEdit ? Icons.save_outlined : Icons.send_outlined),
-                      label: Text(isSaving ? "Spremanje..." : (isEdit ? "Spremi izmjene" : "Pošalji ponudu")),
+                      label: Text(isSaving ? "Saving..." : (isEdit ? "Save changes" : "Send offer")),
                     ),
                   ),
                 ],

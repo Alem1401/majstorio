@@ -7,12 +7,9 @@ import 'package:majstorio_mobile/models/auth/register_request.dart';
 import 'package:majstorio_mobile/providers/base_provider.dart';
 import 'package:majstorio_mobile/utils/error_message.dart';
 
-// Sign in, register, sign out and the password calls (everything under /Auth).
 class AuthProvider extends BaseProvider<void> {
   AuthProvider() : super("Auth", (json) {});
 
-  // Returns null when the sign-in worked, otherwise the message to show.
-  // An administrator is not let in: the mobile app is for customers and tradespeople.
   Future<String?> login(String userName, String password) async {
     http.Response response;
     try {
@@ -28,17 +25,16 @@ class AuthProvider extends BaseProvider<void> {
     }
 
     if (response.statusCode != 200) {
-      // 401 = wrong user name or password, 403 = deactivated account.
-      if (response.statusCode == 401) return "Pogrešno korisničko ime ili lozinka.";
+      if (response.statusCode == 401) return "Wrong user name or password.";
       return errorMessage(response);
     }
 
     var login = LoginResponse.fromJson(json.decode(response.body));
     if (login.role == AuthSession.administrator) {
-      return "Administrator koristi desktop aplikaciju Majstorio.";
+      return "Administrators use the Majstorio desktop app.";
     }
     if (login.role != AuthSession.customer && login.role != AuthSession.tradesperson) {
-      return "Ovaj korisnički račun ne može koristiti mobilnu aplikaciju.";
+      return "This account cannot use the mobile app.";
     }
 
     var claims = _readToken(login.accessToken);
@@ -50,27 +46,21 @@ class AuthProvider extends BaseProvider<void> {
     return null;
   }
 
-  // The API creates a Customer account. Throws an ApiException with the reason when it fails.
   Future<void> register(RegisterRequest request) async {
     await command("POST", "Auth/register", request.toJson());
   }
 
-  // Tells the API to invalidate the token, then forgets it.
-  // Returns false when the server could not be reached: the user is signed out on the phone anyway,
-  // but the token was not confirmed invalid on the server.
   Future<bool> logout() async {
     var confirmed = true;
     try {
       await command("POST", "Auth/logout");
     } on ApiException catch (e) {
-      // 401: the token was already invalid on the server, which is what signing out wants.
       confirmed = e.statusCode == 401;
     }
     AuthSession.clear();
     return confirmed;
   }
 
-  // The API invalidates every token of the user after a password change, so the user signs in again.
   Future<void> changePassword(String oldPassword, String newPassword) async {
     await command("POST", "Auth/change-password", {
       "oldPassword": oldPassword,
@@ -79,7 +69,6 @@ class AuthProvider extends BaseProvider<void> {
     AuthSession.clear();
   }
 
-  // Asks the API to e-mail a reset token. The answer is the same whether the e-mail exists or not.
   Future<void> forgotPassword(String email) async {
     var response = await send(
       BaseProvider.client.post(
@@ -94,7 +83,6 @@ class AuthProvider extends BaseProvider<void> {
     }
   }
 
-  // The token is valid once, for 15 minutes.
   Future<void> resetPassword(String email, String token, String newPassword) async {
     await command("POST", "Auth/reset-password", {
       "email": email,
@@ -103,7 +91,6 @@ class AuthProvider extends BaseProvider<void> {
     });
   }
 
-  // The middle part of the token holds the user's id ("sub") and name. Only read to decide what to show.
   Map<String, dynamic> _readToken(String token) {
     try {
       var parts = token.split(".");

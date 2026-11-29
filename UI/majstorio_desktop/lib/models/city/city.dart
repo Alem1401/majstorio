@@ -1,4 +1,3 @@
-// A city as the API returns it. Mirrors CityResponse on the backend.
 class City {
   final int id;
   final String name;

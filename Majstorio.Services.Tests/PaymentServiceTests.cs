@@ -180,8 +180,6 @@ public class PaymentServiceTests : IDisposable
     }
 }
 
-// Stands in for the PayPal sandbox in tests: it answers like PayPal would, without calling it.
-// There is no real network call, so each method just awaits a finished task.
 internal sealed class FakePayPalClient : IPayPalClient
 {
     private decimal _orderAmount;
@@ -191,7 +189,6 @@ internal sealed class FakePayPalClient : IPayPalClient
 
     public int CaptureCalls { get; private set; }
 
-    // Set to true to act as if the customer did not approve the payment.
     public bool Fail { get; set; }
 
     public async Task<PayPalOrder> CreateOrderAsync(decimal amount, Guid requestId)

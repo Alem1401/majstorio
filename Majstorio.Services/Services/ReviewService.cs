@@ -11,7 +11,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Services;
 
-// Customers rate their own completed jobs; administrators only list and delete reviews (moderation).
 public class ReviewService : IReviewService
 {
     private const string NotFoundMessage = "Review not found.";
@@ -39,7 +38,6 @@ public class ReviewService : IReviewService
             .Include(appointment => appointment.Offer.ServiceRequest)
             .FirstOrDefaultAsync(appointment => appointment.Id == request.AppointmentId);
 
-        // Another customer's appointment is reported as missing, so its existence is not revealed.
         if (appointment == null || appointment.Offer.ServiceRequest.CustomerId != user.Id)
             return Result.Failure(ErrorType.NotFound, AppointmentNotFoundMessage);
 
@@ -50,10 +48,8 @@ public class ReviewService : IReviewService
             return Result.Failure(ErrorType.Conflict, DuplicateMessage);
 
         var review = _mapper.Map<Review>(request);
-        // The reviewed tradesperson and the reviewing customer come from the job, never from the client.
         review.TradespersonProfileId = appointment.Offer.TradespersonProfileId;
         review.CustomerId = appointment.Offer.ServiceRequest.CustomerId;
-        // A comment of only spaces is no comment.
         review.Comment = string.IsNullOrWhiteSpace(request.Comment) ? null : request.Comment.Trim();
         _ctx.Reviews.Add(review);
 
@@ -63,7 +59,6 @@ public class ReviewService : IReviewService
         }
         catch (DbUpdateException exception) when (exception.IsUniqueViolation())
         {
-            // The same job was rated by a second request that passed the check above at the same moment.
             return Result.Failure(ErrorType.Conflict, DuplicateMessage);
         }
         return Result.Success();
@@ -96,7 +91,6 @@ public class ReviewService : IReviewService
         return Result<PagedResponse<ReviewResponse>>.Success(page);
     }
 
-    // Loads the customer and the tradesperson with the reviews in one query, so lists can show names instead of ids.
     private IQueryable<Review> ReviewsWithNames() => _ctx.Reviews.AsNoTracking()
         .Include(review => review.Customer)
         .Include(review => review.TradespersonProfile).ThenInclude(profile => profile.User);

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-// Asks the user to confirm an action; true only when "Da" is tapped.
-Future<bool> showConfirmDialog(BuildContext context, String message, {String title = "Potvrda"}) async {
+Future<bool> showConfirmDialog(BuildContext context, String message, {String title = "Confirmation"}) async {
   var result = await showDialog<bool>(
     context: context,
     builder: (context) {
@@ -13,13 +12,13 @@ Future<bool> showConfirmDialog(BuildContext context, String message, {String tit
             onPressed: () {
               Navigator.pop(context, false);
             },
-            child: const Text("Ne"),
+            child: const Text("No"),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context, true);
             },
-            child: const Text("Da"),
+            child: const Text("Yes"),
           ),
         ],
       );
@@ -28,16 +27,13 @@ Future<bool> showConfirmDialog(BuildContext context, String message, {String tit
   return result == true;
 }
 
-// Like showConfirmDialog, with an optional text field (for example the reason of a cancellation).
-// Returns null when the user taps "Ne", otherwise the entered text (may be empty).
-Future<String?> showReasonDialog(BuildContext context, String message, {String label = "Razlog (nije obavezno)"}) {
+Future<String?> showReasonDialog(BuildContext context, String message, {String label = "Reason (optional)"}) {
   return showDialog<String>(
     context: context,
     builder: (context) => _ReasonDialog(message: message, label: label),
   );
 }
 
-// The dialog owns its text field, so the field is only removed after the closing animation has finished.
 class _ReasonDialog extends StatefulWidget {
   const _ReasonDialog({required this.message, required this.label});
 
@@ -60,7 +56,7 @@ class _ReasonDialogState extends State<_ReasonDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text("Potvrda"),
+      title: const Text("Confirmation"),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -82,20 +78,19 @@ class _ReasonDialogState extends State<_ReasonDialog> {
           onPressed: () {
             Navigator.pop(context);
           },
-          child: const Text("Ne"),
+          child: const Text("No"),
         ),
         TextButton(
           onPressed: () {
             Navigator.pop(context, _reason.text.trim());
           },
-          child: const Text("Da"),
+          child: const Text("Yes"),
         ),
       ],
     );
   }
 }
 
-// A short message at the bottom of the screen, for the result of an action.
 void showMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()

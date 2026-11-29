@@ -9,8 +9,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Runs against a real SQL Server, because the in-memory provider has no transactions, locks or unique indexes.
-// Uses LocalDB (installed with Visual Studio) or the server in MAJSTORIO_TEST_SQLSERVER; skipped when neither answers.
 public sealed class SqlServerFactAttribute : FactAttribute
 {
     public SqlServerFactAttribute()
@@ -20,7 +18,6 @@ public sealed class SqlServerFactAttribute : FactAttribute
     }
 }
 
-// Creates a throwaway database with the real migrations and drops it after the tests.
 public sealed class SqlServerTestDatabase : IAsyncLifetime
 {
     private static readonly string Server = Environment.GetEnvironmentVariable("MAJSTORIO_TEST_SQLSERVER")
@@ -156,7 +153,6 @@ public class ConcurrentAcceptTests : IClassFixture<SqlServerTestDatabase>
     [SqlServerFact]
     public async Task UniqueIndexes_RejectASecondOfferAndASecondAcceptedOffer()
     {
-        // The database refuses these rows even if a code path forgot to check.
         await using var ctx = _database.NewContext();
         var scenario = new Scenario(ctx);
         scenario.AddOffer(status: OfferStatus.Accepted);
@@ -178,7 +174,6 @@ public class ConcurrentAcceptTests : IClassFixture<SqlServerTestDatabase>
         await Assert.ThrowsAsync<DbUpdateException>(() => ctx.SaveChangesAsync());
     }
 
-    // Every call gets its own context and connection, like two HTTP requests, and they start together.
     private async Task<Result[]> AcceptAtOnceAsync(params (CurrentUser User, int OfferId)[] calls)
     {
         using var start = new Barrier(calls.Length);

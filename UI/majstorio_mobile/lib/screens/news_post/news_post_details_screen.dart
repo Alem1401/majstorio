@@ -9,7 +9,6 @@ import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:provider/provider.dart';
 
-// One news article: image, title, date and the whole text.
 class NewsPostDetailsScreen extends StatefulWidget {
   const NewsPostDetailsScreen({super.key, required this.newsPostId});
 
@@ -45,7 +44,7 @@ class _NewsPostDetailsScreenState extends State<NewsPostDetailsScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        error = e is ApiException && e.statusCode == 404 ? "Ova novost nije dostupna." : exceptionText(e);
+        error = e is ApiException && e.statusCode == 404 ? "This news post is not available." : exceptionText(e);
       });
     }
   }
@@ -85,6 +84,6 @@ class _NewsPostDetailsScreenState extends State<NewsPostDetailsScreen> {
         ],
       );
     }
-    return MasterScreen(title: "Novost", child: body);
+    return MasterScreen(title: "News", child: body);
   }
 }

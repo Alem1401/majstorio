@@ -2,7 +2,6 @@ namespace Majstorio.Services.Database;
 
 public class TradespersonProfile : BaseEntity
 {
-    // Links to ApplicationUser.Id; unique, so one account owns at most one profile.
     public int UserId { get; set; }
 
     public int CityId { get; set; }

@@ -11,9 +11,6 @@ import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:provider/provider.dart';
 
-// The customer compares the pending offers of a request and accepts one.
-// The choice stays on the phone until "Prihvati ponudu" is confirmed; then the API accepts it,
-// closes the other offers and creates the appointment. Pops true after an accepted offer.
 class OffersCompareScreen extends StatefulWidget {
   const OffersCompareScreen({super.key, required this.detail});
 
@@ -41,9 +38,9 @@ class _OffersCompareScreenState extends State<OffersCompareScreen> {
     var offer = offers.firstWhere((offer) => offer.id == selectedOfferId);
     var confirmed = await showConfirmDialog(
       context,
-      "Prihvatiti ponudu majstora ${offer.tradespersonName} za ${formatMoney(offer.price)}, "
-      "početak ${formatDateTime(offer.proposedStartUtc)}? Ostale ponude će biti zatvorene.",
-      title: "Prihvatanje ponude",
+      "Accept the offer of ${offer.tradespersonName} for ${formatMoney(offer.price)}, "
+      "start ${formatDateTime(offer.proposedStartUtc)}? The other offers will be closed.",
+      title: "Accept offer",
     );
     if (!confirmed || !mounted) return;
 
@@ -53,13 +50,11 @@ class _OffersCompareScreenState extends State<OffersCompareScreen> {
     try {
       await _offerProvider.accept(offer.id);
       if (!mounted) return;
-      showMessage(context, "Ponuda je prihvaćena. Termin je potvrđen.");
+      showMessage(context, "The offer was accepted. The appointment is confirmed.");
       Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
       showMessage(context, exceptionText(e));
-      // For example: another offer was already accepted, or the tradesperson is busy at that time.
-      // Back to the request, which loads its real state.
       Navigator.pop(context, true);
     }
   }
@@ -95,19 +90,19 @@ class _OffersCompareScreenState extends State<OffersCompareScreen> {
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppTheme.ink),
                     ),
                     const SizedBox(height: 8),
-                    InfoRow(icon: Icons.euro, label: "Cijena", value: formatMoney(offer.price)),
+                    InfoRow(icon: Icons.euro, label: "Price", value: formatMoney(offer.price)),
                     InfoRow(
                       icon: Icons.schedule,
-                      label: "Predloženi početak",
+                      label: "Proposed start",
                       value: formatDateTime(offer.proposedStartUtc),
                     ),
-                    InfoRow(icon: Icons.timer_outlined, label: "Trajanje", value: formatDuration(offer.durationMinutes)),
+                    InfoRow(icon: Icons.timer_outlined, label: "Duration", value: formatDuration(offer.durationMinutes)),
                     Wrap(
                       spacing: 8,
                       runSpacing: 4,
                       children: [
-                        if (offers.length > 1 && offer.price == cheapest) const StatusChip("Najniža cijena"),
-                        if (offers.length > 1 && offer.proposedStartUtc == earliest) const StatusChip("Najraniji početak"),
+                        if (offers.length > 1 && offer.price == cheapest) const StatusChip("Lowest price"),
+                        if (offers.length > 1 && offer.proposedStartUtc == earliest) const StatusChip("Earliest start"),
                       ],
                     ),
                   ],
@@ -125,13 +120,13 @@ class _OffersCompareScreenState extends State<OffersCompareScreen> {
     var request = widget.detail.request;
     Widget body;
     if (offers.isEmpty) {
-      body = const EmptyView(message: "Nema ponuda na čekanju.", icon: Icons.request_quote_outlined);
+      body = const EmptyView(message: "There are no pending offers.", icon: Icons.request_quote_outlined);
     } else {
       body = ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            "${request.serviceCategoryName} · budžet do ${formatMoney(request.maximumBudget)}",
+            "${request.serviceCategoryName} · budget up to ${formatMoney(request.maximumBudget)}",
             style: const TextStyle(color: AppTheme.textMuted),
           ),
           const SizedBox(height: 12),
@@ -142,13 +137,13 @@ class _OffersCompareScreenState extends State<OffersCompareScreen> {
             child: ElevatedButton.icon(
               onPressed: selectedOfferId == null || isSaving ? null : accept,
               icon: const Icon(Icons.check_circle_outline),
-              label: Text(isSaving ? "Prihvatanje..." : "Prihvati ponudu"),
+              label: Text(isSaving ? "Accepting..." : "Accept offer"),
             ),
           ),
           if (selectedOfferId == null) ...[
             const SizedBox(height: 8),
             const Text(
-              "Odaberite jednu ponudu.",
+              "Choose one offer.",
               textAlign: TextAlign.center,
               style: TextStyle(color: AppTheme.textMuted),
             ),
@@ -156,6 +151,6 @@ class _OffersCompareScreenState extends State<OffersCompareScreen> {
         ],
       );
     }
-    return MasterScreen(title: "Usporedba ponuda", child: body);
+    return MasterScreen(title: "Compare offers", child: body);
   }
 }

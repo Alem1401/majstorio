@@ -7,7 +7,6 @@ import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 
-// Step 2 of resetting a forgotten password: e-mail, the token from step 1 and the new password.
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key, this.email});
 
@@ -51,8 +50,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     try {
       await _authProvider.resetPassword(_email.text.trim(), _token.text.trim(), _password.text);
       if (!mounted) return;
-      showMessage(context, "Lozinka je promijenjena. Prijavite se novom lozinkom.");
-      // Back to the login screen, which is the first screen.
+      showMessage(context, "The password was changed. Sign in with the new password.");
       Navigator.popUntil(context, (route) => route.isFirst);
     } catch (e) {
       if (!mounted) return;
@@ -66,7 +64,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Nova lozinka",
+      title: "New password",
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
@@ -79,8 +77,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 children: [
                   const FormHeader(
                     icon: Icons.lock_reset,
-                    title: "Nova lozinka",
-                    subtitle: "Unesite token iz e-pošte i novu lozinku.",
+                    title: "New password",
+                    subtitle: "Enter the token from the e-mail and the new password.",
                   ),
                   const SizedBox(height: 24),
                   const Divider(),
@@ -88,28 +86,28 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   TextFormField(
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(labelText: "E-pošta", prefixIcon: Icon(Icons.email_outlined)),
+                    decoration: const InputDecoration(labelText: "E-mail", prefixIcon: Icon(Icons.email_outlined)),
                     validator: validate.email,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _token,
                     decoration: const InputDecoration(labelText: "Token", prefixIcon: Icon(Icons.key_outlined)),
-                    validator: (value) => validate.requiredText(value, "Token je obavezan"),
+                    validator: (value) => validate.requiredText(value, "Token is required"),
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _password,
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: "Nova lozinka", prefixIcon: Icon(Icons.lock_outline)),
+                    decoration: const InputDecoration(labelText: "New password", prefixIcon: Icon(Icons.lock_outline)),
                     validator: validate.password,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _confirmPassword,
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: "Ponovite novu lozinku", prefixIcon: Icon(Icons.lock_outline)),
-                    validator: (value) => value != _password.text ? "Lozinke se ne podudaraju" : null,
+                    decoration: const InputDecoration(labelText: "Repeat the new password", prefixIcon: Icon(Icons.lock_outline)),
+                    validator: (value) => value != _password.text ? "The passwords do not match" : null,
                   ),
                   const SizedBox(height: 24),
                   SizedBox(
@@ -117,7 +115,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     child: ElevatedButton.icon(
                       onPressed: isSaving ? null : save,
                       icon: const Icon(Icons.check),
-                      label: Text(isSaving ? "Spremanje..." : "Promijeni lozinku"),
+                      label: Text(isSaving ? "Saving..." : "Change password"),
                     ),
                   ),
                 ],

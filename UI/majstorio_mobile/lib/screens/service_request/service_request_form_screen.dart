@@ -17,10 +17,6 @@ import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:provider/provider.dart';
 
-// Create or edit a request.
-// - From "Zahtjevi": a general request that every matching tradesperson can see.
-// - From a tradesperson's profile ("target"): a request for that person; city and category are limited to theirs.
-// Pops true when the request was saved.
 class ServiceRequestFormScreen extends StatefulWidget {
   const ServiceRequestFormScreen({super.key, this.target});
 
@@ -39,7 +35,6 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
   late CityProvider _cityProvider;
   late CategoryProvider _categoryProvider;
 
-  // The choices of the two pickers, from the API.
   List<City>? cities;
   List<Category>? categories;
   String? loadError;
@@ -49,7 +44,6 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
   DateTime? desiredStart;
 
   var isSaving = false;
-  // Errors the API returned for single fields, shown under those fields.
   var serverErrors = <String, String>{};
 
   @override
@@ -61,7 +55,6 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
     var target = widget.target;
     if (target != null) {
       cityId = target.profile.cityId;
-      // With one category there is nothing to choose.
       if (target.serviceCategories.length == 1) categoryId = target.serviceCategories.keys.first;
     }
 
@@ -77,7 +70,6 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
     super.dispose();
   }
 
-  // Only active cities and categories can be chosen. For a chosen tradesperson, only theirs.
   Future<void> loadChoices() async {
     setState(() {
       loadError = null;
@@ -97,7 +89,6 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
       setState(() {
         cities = allCities;
         categories = allCategories;
-        // A choice that is no longer active is cleared, so the form asks for a new one.
         if (!allCities.any((city) => city.id == cityId)) cityId = null;
         if (!allCategories.any((category) => category.id == categoryId)) categoryId = null;
       });
@@ -117,13 +108,13 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
       initialDate: initial,
       firstDate: DateTime(now.year, now.month, now.day),
       lastDate: now.add(const Duration(days: 365)),
-      helpText: "Datum početka",
+      helpText: "Start date",
     );
     if (date == null || !mounted) return;
     var time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(initial),
-      helpText: "Vrijeme početka",
+      helpText: "Start time",
     );
     if (time == null) return;
     setState(() {
@@ -132,8 +123,8 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
   }
 
   String? validateDesiredStart() {
-    if (desiredStart == null) return "Odaberite željeni početak";
-    if (!desiredStart!.isAfter(DateTime.now())) return "Početak mora biti u budućnosti";
+    if (desiredStart == null) return "Choose the desired start";
+    if (!desiredStart!.isAfter(DateTime.now())) return "The start must be in the future";
     return serverErrors["desiredStartUtc"];
   }
 
@@ -145,7 +136,7 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
 
     var confirmed = await showConfirmDialog(
       context,
-      "Poslati zahtjev? Majstori će ga vidjeti i moći poslati ponude.",
+      "Send the request? Tradespeople will see it and can send offers.",
     );
     if (!confirmed || !mounted) return;
 
@@ -165,9 +156,8 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
     try {
       await _serviceRequestProvider.insert(request);
       if (!mounted) return;
-      showMessage(context, "Zahtjev je poslan.");
+      showMessage(context, "The request was sent.");
       if (widget.target != null) {
-        // Sent from a profile: open "Zahtjevi", where the new request is at the top.
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => const MainNavigation(initialIndex: 2)),
@@ -184,7 +174,6 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
       });
       showMessage(context, e.message);
       if (e.statusCode == 409 || e.statusCode == 404 || e.statusCode == 403) {
-        // The request changed in the meantime (for example an offer arrived): back to the detail, which reloads.
         Navigator.pop(context, true);
         return;
       }
@@ -208,7 +197,7 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              name != null ? "Zahtjev za majstora: $name" : "Zahtjev je poslan odabranom majstoru.",
+              name != null ? "Request for the tradesperson: $name" : "The request is sent to the chosen tradesperson.",
               style: const TextStyle(color: AppTheme.ink),
             ),
           ),
@@ -225,8 +214,8 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
         children: [
           FormHeader(
             icon: Icons.assignment_outlined,
-            title: "Novi zahtjev",
-            subtitle: "Opišite posao, kada i za koliko ga želite.",
+            title: "New request",
+            subtitle: "Describe the job, when you want it and for how much.",
           ),
           const SizedBox(height: 24),
           const Divider(),
@@ -235,21 +224,21 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
           DropdownButtonFormField<int>(
             initialValue: categoryId,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: "Kategorija", prefixIcon: Icon(Icons.handyman_outlined)),
+            decoration: const InputDecoration(labelText: "Category", prefixIcon: Icon(Icons.handyman_outlined)),
             items: [
               for (var category in categories!) DropdownMenuItem(value: category.id, child: Text(category.name)),
             ],
             onChanged: (value) => setState(() => categoryId = value),
-            validator: (value) => value == null ? "Odaberite kategoriju" : serverErrors["serviceCategoryId"],
+            validator: (value) => value == null ? "Choose a category" : serverErrors["serviceCategoryId"],
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<int>(
             initialValue: cityId,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: "Grad", prefixIcon: Icon(Icons.place_outlined)),
+            decoration: const InputDecoration(labelText: "City", prefixIcon: Icon(Icons.place_outlined)),
             items: [for (var city in cities!) DropdownMenuItem(value: city.id, child: Text(city.name))],
             onChanged: widget.target != null ? null : (value) => setState(() => cityId = value),
-            validator: (value) => value == null ? "Odaberite grad" : serverErrors["cityId"],
+            validator: (value) => value == null ? "Choose a city" : serverErrors["cityId"],
           ),
           const SizedBox(height: 16),
           TextFormField(
@@ -258,18 +247,18 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
             maxLines: 6,
             maxLength: 2000,
             decoration: const InputDecoration(
-              labelText: "Opis problema",
+              labelText: "Problem description",
               prefixIcon: Icon(Icons.description_outlined),
               alignLabelWithHint: true,
             ),
             validator: (value) =>
-                validate.requiredText(value, "Opis je obavezan") ?? serverErrors["description"],
+                validate.requiredText(value, "Description is required") ?? serverErrors["description"],
           ),
           const SizedBox(height: 8),
           TextFormField(
             controller: _address,
             maxLength: 300,
-            decoration: const InputDecoration(labelText: "Adresa (nije obavezno)", prefixIcon: Icon(Icons.home_outlined)),
+            decoration: const InputDecoration(labelText: "Address (optional)", prefixIcon: Icon(Icons.home_outlined)),
             validator: (value) => serverErrors["address"],
           ),
           const SizedBox(height: 8),
@@ -283,12 +272,12 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
                 borderRadius: BorderRadius.circular(10),
                 child: InputDecorator(
                   decoration: InputDecoration(
-                    labelText: "Željeni početak",
+                    labelText: "Desired start",
                     prefixIcon: const Icon(Icons.event_outlined),
                     suffixIcon: const Icon(Icons.edit_calendar_outlined),
                     errorText: field.errorText,
                   ),
-                  child: Text(desiredStart == null ? "Odaberite datum i vrijeme" : formatDateTime(desiredStart!)),
+                  child: Text(desiredStart == null ? "Choose date and time" : formatDateTime(desiredStart!)),
                 ),
               );
             },
@@ -298,7 +287,7 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
             controller: _budget,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: const InputDecoration(
-              labelText: "Najveći budžet (EUR)",
+              labelText: "Maximum budget (EUR)",
               prefixIcon: Icon(Icons.euro),
             ),
             validator: (value) => validate.money(value) ?? serverErrors["maximumBudget"],
@@ -309,7 +298,7 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
             child: ElevatedButton.icon(
               onPressed: isSaving ? null : save,
               icon: const Icon(Icons.send_outlined),
-              label: Text(isSaving ? "Spremanje..." : "Pošalji zahtjev"),
+              label: Text(isSaving ? "Saving..." : "Send request"),
             ),
           ),
         ],
@@ -325,11 +314,10 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
     } else if (cities == null || categories == null) {
       body = const LoadingView();
     } else if (cities!.isEmpty || categories!.isEmpty) {
-      // Without a city and a category a request cannot be created, so the form is not shown.
       body = EmptyView(
         message: widget.target != null
-            ? "Ovaj majstor trenutno nema aktivnu kategoriju ili grad. Zahtjev se ne može poslati."
-            : "Nema aktivnih gradova ili kategorija. Zahtjev se trenutno ne može kreirati.",
+            ? "This tradesperson has no active category or city right now. A request cannot be sent."
+            : "There are no active cities or categories. A request cannot be created right now.",
         icon: Icons.block,
       );
     } else {
@@ -338,6 +326,6 @@ class _ServiceRequestFormScreenState extends State<ServiceRequestFormScreen> {
         child: Card(child: Padding(padding: const EdgeInsets.all(20), child: buildForm())),
       );
     }
-    return MasterScreen(title: "Novi zahtjev", child: body);
+    return MasterScreen(title: "New request", child: body);
   }
 }

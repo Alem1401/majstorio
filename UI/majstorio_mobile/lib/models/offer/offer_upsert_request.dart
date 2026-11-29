@@ -1,7 +1,5 @@
 import 'package:majstorio_mobile/utils/formatters.dart';
 
-// What the tradesperson sends when creating (POST /Offers) or editing (PUT /Offers/{id}) an offer.
-// The request id is only sent on create; an offer cannot move to another request.
 class OfferUpsertRequest {
   final int? serviceRequestId;
   final double price;

@@ -59,7 +59,6 @@ public class NewsPostService : INewsPostService
             return Result<NewsPostResponse>.Failure(validation.ErrorType!.Value, validation.Message!);
 
         var newsPost = _mapper.Map<NewsPost>(request);
-        // Never taken from the request body.
         newsPost.AuthorId = authorId;
         NormalizeNewsPost(newsPost);
         _ctx.NewsPosts.Add(newsPost);
@@ -73,7 +72,6 @@ public class NewsPostService : INewsPostService
         if (newsPost == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // The post keeps its original author.
         _mapper.Map(request, newsPost);
         NormalizeNewsPost(newsPost);
         await _ctx.SaveChangesAsync();

@@ -19,13 +19,11 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
             .HasForeignKey(payment => payment.AppointmentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Many attempts per job are allowed, but only one may be open or already paid.
         builder.HasIndex(payment => payment.AppointmentId)
             .IsUnique()
             .HasDatabaseName("IX_Payments_AppointmentId_Open")
             .HasFilter($"[Status] IN ({(int)PaymentStatus.Pending}, {(int)PaymentStatus.Paid})");
 
-        // PayPal identifiers and our idempotency keys must never repeat.
         builder.HasIndex(payment => payment.PayPalOrderId)
             .IsUnique()
             .HasFilter("[PayPalOrderId] IS NOT NULL");

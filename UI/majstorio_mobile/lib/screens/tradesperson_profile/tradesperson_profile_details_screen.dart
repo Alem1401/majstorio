@@ -11,7 +11,6 @@ import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:provider/provider.dart';
 
-// "Profil majstora": services with prices, latest reviews and the "Pošalji zahtjev" button.
 class TradespersonProfileDetailsScreen extends StatefulWidget {
   const TradespersonProfileDetailsScreen({super.key, required this.profileId});
 
@@ -47,19 +46,17 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        // 404: the profile does not exist or is not visible to this user. Nothing about it is shown.
-        error = e is ApiException && e.statusCode == 404 ? "Ovaj profil nije dostupan." : exceptionText(e);
+        error = e is ApiException && e.statusCode == 404 ? "This profile is not available." : exceptionText(e);
       });
     }
   }
 
-  // Why the button is disabled, or null when the request can be sent.
   String? requestBlockedReason(TradespersonProfileDetail detail) {
     var profile = detail.profile;
-    if (!AuthSession.isCustomer) return "Zahtjev mogu poslati samo korisnici.";
-    if (profile.userId == AuthSession.userId) return "Ovo je vaš profil.";
-    if (!profile.isApproved || !profile.isActive) return "Ovaj majstor trenutno ne prima zahtjeve.";
-    if (detail.serviceCategories.isEmpty) return "Ovaj majstor nema aktivnih usluga.";
+    if (!AuthSession.isCustomer) return "Only customers can send requests.";
+    if (profile.userId == AuthSession.userId) return "This is your profile.";
+    if (!profile.isApproved || !profile.isActive) return "This tradesperson does not take requests right now.";
+    if (detail.serviceCategories.isEmpty) return "This tradesperson has no active services.";
     return null;
   }
 
@@ -118,7 +115,7 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
                       ),
                       if (profile.isApproved) ...[
                         const SizedBox(height: 8),
-                        const StatusChip("Provjeren profil", highlighted: true),
+                        const StatusChip("Verified profile", highlighted: true),
                       ],
                     ],
                   ),
@@ -133,21 +130,21 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
             buildMetric(
               Icons.star_outline,
               profile.averageRating == null ? "–" : profile.averageRating!.toStringAsFixed(1),
-              "Ocjena (${profile.reviewCount})",
+              "Rating (${profile.reviewCount})",
             ),
             const SizedBox(width: 8),
-            buildMetric(Icons.task_alt, "${profile.completedJobs}", "Završenih poslova"),
+            buildMetric(Icons.task_alt, "${profile.completedJobs}", "Completed jobs"),
             const SizedBox(width: 8),
-            buildMetric(Icons.schedule, responseTime(detail.averageResponseHours), "Vrijeme odgovora"),
+            buildMetric(Icons.schedule, responseTime(detail.averageResponseHours), "Response time"),
           ],
         ),
         if (profile.description.isNotEmpty) ...[
-          const SectionTitle("O majstoru"),
+          const SectionTitle("About"),
           Text(profile.description),
         ],
-        const SectionTitle("Usluge i cijene"),
+        const SectionTitle("Services and prices"),
         if (detail.services.isEmpty)
-          const Text("Nema aktivnih usluga.", style: TextStyle(color: AppTheme.textMuted))
+          const Text("No active services.", style: TextStyle(color: AppTheme.textMuted))
         else
           Card(
             child: Column(
@@ -158,7 +155,7 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
                     title: Text(detail.services[i].name),
                     subtitle: Text(
                       "${detail.services[i].serviceCategoryName} · "
-                      "oko ${formatDuration(detail.services[i].estimatedDurationMinutes)}",
+                      "about ${formatDuration(detail.services[i].estimatedDurationMinutes)}",
                     ),
                     trailing: Text(
                       "${formatMoney(detail.services[i].minimumPrice)}\n– ${formatMoney(detail.services[i].maximumPrice)}",
@@ -170,9 +167,9 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
               ],
             ),
           ),
-        const SectionTitle("Posljednje recenzije"),
+        const SectionTitle("Latest reviews"),
         if (detail.latestReviews.isEmpty)
-          const Text("Još nema recenzija.", style: TextStyle(color: AppTheme.textMuted))
+          const Text("There are no reviews yet.", style: TextStyle(color: AppTheme.textMuted))
         else
           for (var review in detail.latestReviews)
             Padding(
@@ -201,7 +198,7 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
                     );
                   },
             icon: const Icon(Icons.send_outlined),
-            label: const Text("Pošalji zahtjev"),
+            label: const Text("Send request"),
           ),
         ),
         if (blockedReason != null) ...[
@@ -222,6 +219,6 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
     } else {
       body = RefreshIndicator(onRefresh: loadProfile, child: buildContent(detail!));
     }
-    return MasterScreen(title: "Profil majstora", child: body);
+    return MasterScreen(title: "Tradesperson profile", child: body);
   }
 }

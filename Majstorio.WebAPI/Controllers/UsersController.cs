@@ -8,7 +8,6 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-// User administration is for administrators only.
 [Authorize(Roles = RoleNames.Administrator)]
 public class UsersController : ControllerBase
 {

@@ -1,5 +1,3 @@
-// What the app sends to update a user (PUT /Users/{id}). No id: it goes in the URL.
-// Accounts are created by registering, so the desktop app only updates. Mirrors UserUpdateRequest.
 class UserUpsertRequest {
   final String userName;
   final String email;
@@ -8,7 +6,6 @@ class UserUpsertRequest {
   final String lastName;
   final String? profileImageUrl;
   final bool isActive;
-  // Customer, Tradesperson or Administrator.
   final String? role;
 
   UserUpsertRequest({

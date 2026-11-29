@@ -125,7 +125,6 @@ public class AppointmentServiceTests : IDisposable
             (await _service.CompleteAppointmentAsync(TestSupport.As(_s.Profile.User), 999)).ErrorType);
     }
 
-    // Accepts an offer through the real flow, then moves the appointment into the past so it can be completed.
     private async Task<Appointment> AddStartedAppointmentAsync(bool started = true)
     {
         var offer = _s.AddOffer();

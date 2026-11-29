@@ -75,7 +75,6 @@ public class UserService : IUserService
             return Result.Failure(ErrorType.Conflict, UserNameTakenMessage);
 
         var user = _mapper.Map<ApplicationUser>(request);
-        // Identity hashes the password and saves the account.
         return ToResult(await _userManager.CreateAsync(user, request.Password));
     }
 
@@ -94,12 +93,10 @@ public class UserService : IUserService
         if (request.Role != null)
         {
             var role = Enum.Parse<UserRole>(request.Role, ignoreCase: true);
-            // A tradesperson needs a profile with a city and services, so that role is never set from this form.
             if (role != user.Role && (role == UserRole.Tradesperson || user.Role == UserRole.Tradesperson))
                 return Result.Failure(ErrorType.Conflict,
                     "The tradesperson role is granted or removed through the tradesperson profile, not by editing the user.");
 
-            // Tokens issued so far still carry the old role, so they stop working and the user signs in again.
             if (role != user.Role)
                 user.TokenVersion++;
 
@@ -107,7 +104,6 @@ public class UserService : IUserService
         }
 
         _mapper.Map(request, user);
-        // Saves the changes and keeps Identity's normalized user name and e-mail up to date.
         return ToResult(await _userManager.UpdateAsync(user));
     }
 
@@ -118,7 +114,6 @@ public class UserService : IUserService
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
         var email = request.Email.Trim();
-        // E-mail addresses are compared without regard to letter case, the same way SQL Server compares them.
         var lowerEmail = email.ToLower();
         if (await _ctx.ApplicationUsers.AnyAsync(other => (other.Email ?? string.Empty).ToLower() == lowerEmail && other.Id != userId))
             return Result.Failure(ErrorType.Conflict, EmailTakenMessage);
@@ -133,7 +128,6 @@ public class UserService : IUserService
         }
         catch (DbUpdateException exception) when (exception.IsUniqueViolation())
         {
-            // Another account took the same e-mail between the check above and this save.
             return Result.Failure(ErrorType.Conflict, EmailTakenMessage);
         }
     }
@@ -156,7 +150,6 @@ public class UserService : IUserService
         if (user == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // Users that other records still point to are deactivated instead, so the history stays intact.
         var isUsed = await _ctx.TradespersonProfiles.AnyAsync(profile => profile.UserId == user.Id || profile.ApprovedByUserId == user.Id)
             || await _ctx.ServiceRequests.AnyAsync(serviceRequest => serviceRequest.CustomerId == user.Id)
             || await _ctx.Offers.AnyAsync(offer => offer.DecidedByUserId == user.Id)

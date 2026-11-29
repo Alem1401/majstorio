@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:majstorio_mobile/theme/app_theme.dart';
 
-// The frame shared by every screen: top bar with the gold line under it, and the content of the screen.
-// Same as the desktop MasterScreen; the menu lives in the bottom navigation (MainNavigation) instead of a drawer.
 class MasterScreen extends StatelessWidget {
   const MasterScreen({
     super.key,

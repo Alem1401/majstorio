@@ -69,7 +69,6 @@ public class ServiceRequestService : IServiceRequestService
 
     public async Task<Result<ServiceRequestDetailResponse>> GetServiceRequestByIdAsync(CurrentUser user, int id)
     {
-        // A request the caller may not see is reported as missing, so ids cannot be probed.
         var request = await VisibleTo(user)
             .Include(request => request.Customer)
             .Include(request => request.City)
@@ -83,7 +82,6 @@ public class ServiceRequestService : IServiceRequestService
         if (request == null)
             return Result<ServiceRequestDetailResponse>.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // The customer and the administrator compare all offers; a tradesperson sees only their own.
         var seesAllOffers = user.IsAdministrator || request.CustomerId == user.Id;
         var offers = request.Offers
             .Where(offer => seesAllOffers || offer.TradespersonProfile.UserId == user.Id)
@@ -138,7 +136,6 @@ public class ServiceRequestService : IServiceRequestService
                 "The chosen tradesperson is not available for this category and city.");
 
         var serviceRequest = _mapper.Map<ServiceRequest>(request);
-        // Ownership comes from the token, and every request starts in the same status.
         serviceRequest.CustomerId = user.Id;
         StatusTransitions.RecordCreated(_ctx, serviceRequest, user.Id, DateTime.UtcNow);
         await _ctx.SaveChangesAsync();
@@ -147,7 +144,6 @@ public class ServiceRequestService : IServiceRequestService
 
     public async Task<Result> CancelServiceRequestAsync(CurrentUser user, ServiceRequestCancelRequest request)
     {
-        // Locked first, so a cancellation and an acceptance of the same request cannot overwrite each other.
         await using var transaction = await _ctx.Database.BeginTransactionAsync();
         await StatusTransitions.LockRequestAsync(_ctx, request.Id);
 
@@ -158,7 +154,6 @@ public class ServiceRequestService : IServiceRequestService
         if (serviceRequest == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // The customer, the tradesperson whose offer was accepted, or an administrator may cancel.
         var acceptedOffer = serviceRequest.Offers.FirstOrDefault(offer => offer.Status == OfferStatus.Accepted);
         var mayCancel = user.IsAdministrator || serviceRequest.CustomerId == user.Id
             || acceptedOffer?.TradespersonProfile.UserId == user.Id;
@@ -172,7 +167,6 @@ public class ServiceRequestService : IServiceRequestService
         if (!move.IsSuccess)
             return move;
 
-        // Everyone involved before the cancellation: the customer and the tradespeople with an open or accepted offer.
         var involvedUserIds = serviceRequest.Offers
             .Where(offer => offer.Status == OfferStatus.Pending || offer.Status == OfferStatus.Accepted)
             .Select(offer => offer.TradespersonProfile.UserId)
@@ -190,7 +184,6 @@ public class ServiceRequestService : IServiceRequestService
         await _ctx.SaveChangesAsync();
         await transaction.CommitAsync();
 
-        // The person who cancelled already knows; everyone else involved is told.
         foreach (var userId in involvedUserIds.Where(userId => userId != user.Id).Distinct())
         {
             await _publisher.PublishAsync(new NotificationMessage
@@ -204,8 +197,6 @@ public class ServiceRequestService : IServiceRequestService
         return Result.Success();
     }
 
-    // Applies the ownership rule to every read: administrators see all requests, customers their own,
-    // and a tradesperson additionally sees open requests in their city and category and the ones they made an offer on.
     private IQueryable<ServiceRequest> VisibleTo(CurrentUser user)
     {
         var query = _ctx.ServiceRequests.AsNoTracking();
@@ -240,7 +231,6 @@ public class ServiceRequestService : IServiceRequestService
     private ServiceRequestResponse ToListResponse(ServiceRequest request, CurrentUser user)
     {
         var response = ToResponse<ServiceRequestResponse>(request);
-        // Only the administrator gets these: a tradesperson must not learn about other offers.
         if (user.IsAdministrator)
         {
             response.OfferCount = request.Offers.Count;

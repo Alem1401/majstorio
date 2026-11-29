@@ -1,6 +1,5 @@
 import 'package:majstorio_mobile/models/base_search_request.dart';
 
-// Filters for GET /Notifications. Mirrors NotificationSearchRequest on the backend.
 class NotificationSearchRequest extends BaseSearchRequest {
   final bool? isRead;
 

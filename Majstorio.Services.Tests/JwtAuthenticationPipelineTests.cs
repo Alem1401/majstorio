@@ -19,7 +19,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Sends real HTTP requests through the same JWT registration Program.cs uses, against test-only endpoints.
 public class JwtAuthenticationPipelineTests : IAsyncLifetime
 {
     private const string SigningKey = "test-signing-key-that-is-long-enough-for-hs256";

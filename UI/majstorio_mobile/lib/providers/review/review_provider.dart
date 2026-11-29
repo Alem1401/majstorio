@@ -18,7 +18,6 @@ class ReviewProvider extends BaseProvider<ReviewResponse> {
     return response.statusCode;
   }
 
-  // The rating of this appointment, or null when it is not rated yet.
   Future<ReviewResponse?> getForAppointment(int appointmentId) async {
     var page = await get(ReviewSearchRequest(appointmentId: appointmentId, pageSize: 1));
     return page.items.isEmpty ? null : page.items.first;

@@ -21,18 +21,15 @@ public class PaymentsController : ControllerBase
         _resultMapper = resultMapper;
     }
 
-    // Administrative overview of payments and refunds for the desktop app.
     [Authorize(Roles = RoleNames.Administrator)]
     [HttpGet]
     public async Task<IActionResult> Get([FromQuery] PaymentSearchRequest search)
         => _resultMapper.Map(await _paymentService.GetPaymentsAsync(search));
 
-    // Customer: opens the PayPal order for a completed job. Ownership is checked in the service.
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] PaymentCreateRequest request)
         => _resultMapper.Map(await _paymentService.StartPaymentAsync(User.ToCurrentUser(), request));
 
-    // Customer: after approving on the PayPal page, the API captures the order and verifies it with PayPal.
     [HttpPost("{id:int}/capture")]
     public async Task<IActionResult> Capture(int id)
         => _resultMapper.Map(await _paymentService.CapturePaymentAsync(User.ToCurrentUser(), id));

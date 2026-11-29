@@ -1,4 +1,3 @@
-// What POST /Auth/register expects. The API always creates a Customer; the role is never sent.
 class RegisterRequest {
   final String userName;
   final String email;

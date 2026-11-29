@@ -14,8 +14,6 @@ import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:majstorio_mobile/widgets/pager.dart';
 import 'package:provider/provider.dart';
 
-// "Novosti": the newest articles first, searchable by title.
-// Opening an article pushes a new screen on top, so the search text, page and scroll position stay as they were.
 class NewsPostScreen extends StatefulWidget {
   const NewsPostScreen({super.key});
 
@@ -138,7 +136,7 @@ class _NewsPostScreenState extends State<NewsPostScreen> {
     if (error != null) return ErrorView(message: error!, onRetry: loadNews);
     if (news.isEmpty) {
       return EmptyView(
-        message: _searchController.text.isEmpty ? "Još nema novosti." : "Nema novosti sa tim naslovom.",
+        message: _searchController.text.isEmpty ? "There is no news yet." : "No news with that title.",
         icon: Icons.article_outlined,
       );
     }
@@ -163,7 +161,7 @@ class _NewsPostScreenState extends State<NewsPostScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Novosti",
+      title: "News",
       child: RefreshIndicator(
         onRefresh: loadNews,
         child: ListView(
@@ -172,7 +170,7 @@ class _NewsPostScreenState extends State<NewsPostScreen> {
             TextFormField(
               controller: _searchController,
               onChanged: searchNews,
-              decoration: const InputDecoration(labelText: "Pretraži po naslovu", prefixIcon: Icon(Icons.search)),
+              decoration: const InputDecoration(labelText: "Search by title", prefixIcon: Icon(Icons.search)),
             ),
             const SizedBox(height: 16),
             buildResults(),

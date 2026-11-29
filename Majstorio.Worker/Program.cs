@@ -3,8 +3,6 @@ using Majstorio.Services.Database;
 using Majstorio.Worker;
 using Microsoft.EntityFrameworkCore;
 
-// Same .env as the API (found by walking up from the working directory), so configuration lives in one place.
-// In Docker, compose passes the same values as environment variables and they win.
 Env.TraversePath().NoClobber().Load();
 
 var builder = Host.CreateApplicationBuilder(args);

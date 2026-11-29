@@ -13,7 +13,6 @@ import 'package:provider/provider.dart';
 class UserDetailsScreen extends StatefulWidget {
   const UserDetailsScreen({super.key, required this.toUpdate});
 
-  // Users are only edited here; creating one will be the register endpoint.
   final User toUpdate;
 
   @override
@@ -41,8 +40,6 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
     super.initState();
   }
 
-  // Customer or Administrator can be chosen here. Tradesperson is only shown: that role is
-  // given by approving the tradesperson profile, so the API refuses to set or remove it here.
   String userRole = "Customer";
 
   var isActive = true;
@@ -166,8 +163,6 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                           labelText: "Role",
                           prefixIcon: Icon(Icons.admin_panel_settings_outlined),
                         ),
-                        // A tradesperson only sees their own role; everyone else chooses between the two
-                        // roles that can be set here. "Tradesperson" is never offered as a choice.
                         items: widget.toUpdate.role == "Tradesperson"
                             ? const [
                                 DropdownMenuItem(value: "Tradesperson", child: Text("Tradesperson")),
@@ -176,7 +171,6 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                 DropdownMenuItem(value: "Administrator", child: Text("Administrator")),
                                 DropdownMenuItem(value: "Customer", child: Text("Customer")),
                               ],
-                        // Null turns the dropdown off for tradespeople.
                         onChanged: widget.toUpdate.role == "Tradesperson"
                             ? null
                             : (value) {
@@ -228,7 +222,6 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                 showMessage(context, "The user was updated.");
                                 Navigator.pop(context, true);
                               } else {
-                                // For example: the name is already used.
                                 showMessage(context, errorMessage("user", statusCode, conflict: "A user with this user name or email already exists."));
                               }
                             }

@@ -1,6 +1,4 @@
-// Shows a UTC time from the API in the computer's local time: 05.11.2026 14:30
 String formatDateTime(DateTime value) {
-  // The API sends UTC times without the "Z" mark, so Dart reads them as local; mark them as UTC first.
   final utc = value.isUtc
       ? value
       : DateTime.utc(

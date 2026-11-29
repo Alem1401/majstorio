@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-// A dropdown filter for list screens: "All" plus one entry per value.
-// The screen passes its own load function through onChanged, the same way the search field does.
 class StatusFilter extends StatelessWidget {
   const StatusFilter({
     super.key,
@@ -12,9 +10,7 @@ class StatusFilter extends StatelessWidget {
   });
 
   final String label;
-  // Value sent to the API -> text shown to the admin, for example Offer.statusNames.
   final Map<int, String> names;
-  // Null means "All".
   final int? value;
   final ValueChanged<int?> onChanged;
 

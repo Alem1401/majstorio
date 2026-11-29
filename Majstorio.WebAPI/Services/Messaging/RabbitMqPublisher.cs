@@ -5,11 +5,9 @@ using RabbitMQ.Client;
 
 namespace Majstorio.WebAPI.Services.Messaging;
 
-
 public sealed class RabbitMqPublisher : IMessagePublisher, IAsyncDisposable
 {
     public const string RoutingKey = "notification";
-    // Must match the routing key the Worker's e-mail consumer listens on.
     private const string EmailRoutingKey = "email";
 
     private readonly IConfiguration _configuration;
@@ -30,7 +28,6 @@ public sealed class RabbitMqPublisher : IMessagePublisher, IAsyncDisposable
 
     private async Task SendAsync<T>(string routingKey, T message)
     {
-        // A channel must not be used by two requests at the same time.
         await _lock.WaitAsync();
         try
         {
@@ -41,8 +38,6 @@ public sealed class RabbitMqPublisher : IMessagePublisher, IAsyncDisposable
         }
         catch (Exception exception)
         {
-            // The business change is already saved, so a broker problem is logged instead of failing the request.
-            // The message itself is not logged, because an e-mail contains a reset token.
             _logger.LogError(exception, "Could not publish a message with routing key {RoutingKey}.", routingKey);
         }
         finally
@@ -59,7 +54,6 @@ public sealed class RabbitMqPublisher : IMessagePublisher, IAsyncDisposable
         if (_channel is { IsOpen: true })
             return _channel;
 
-        
         if (_connection != null)
             await _connection.DisposeAsync();
 
@@ -69,7 +63,6 @@ public sealed class RabbitMqPublisher : IMessagePublisher, IAsyncDisposable
         return _channel;
     }
 
-    // Also used by NotificationRelay, so the API reads the connection settings in one place.
     public static ConnectionFactory CreateFactory(IConfiguration configuration) => new()
     {
         HostName = configuration["RabbitMq:Host"] ?? throw new InvalidOperationException("RabbitMq__Host is not configured."),

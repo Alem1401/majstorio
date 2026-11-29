@@ -26,10 +26,8 @@ public class OfferConfiguration : IEntityTypeConfiguration<Offer>
             .HasForeignKey(offer => offer.DecidedByUserId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // A tradesperson sends one offer per request.
         builder.HasIndex(offer => new { offer.ServiceRequestId, offer.TradespersonProfileId }).IsUnique();
 
-        // A request can have only one accepted offer.
         builder.HasIndex(offer => offer.ServiceRequestId)
             .IsUnique()
             .HasDatabaseName("IX_Offers_ServiceRequestId_Accepted")

@@ -1,6 +1,5 @@
 import 'package:majstorio_mobile/models/base_search_request.dart';
 
-// Filters for GET /Offers/mine. Mirrors OfferSearchRequest on the backend.
 class OfferSearchRequest extends BaseSearchRequest {
   final int? status;
   final int? serviceRequestId;

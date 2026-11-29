@@ -1,6 +1,5 @@
 namespace Majstorio.Model.Requests;
 
-// Paging shared by every list endpoint; PageSize is capped so no call can load a whole table.
 public abstract class BaseSearchRequest
 {
     public const int MaxPageSize = 100;

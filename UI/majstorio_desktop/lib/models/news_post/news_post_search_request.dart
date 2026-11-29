@@ -1,6 +1,5 @@
 import 'package:majstorio_desktop/models/base_search_request.dart';
 
-// Filters for the news list. Mirrors NewsPostSearchRequest on the backend.
 class NewsPostSearchRequest extends BaseSearchRequest {
   final String? title;
 

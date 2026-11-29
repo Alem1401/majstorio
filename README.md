@@ -130,6 +130,17 @@ Every seeded account uses the password `test`.
 | Tradesperson | `tradesperson` | Plumbing and air conditioning in Mostar. |
 | Tradesperson | `electrician` | Electrical work in Sarajevo. |
 | Customer with an unapproved profile | `applicant` | Becomes a tradesperson when the administrator approves profile 3. |
+| Tradesperson | `painter` | Painting in Mostar. |
+| Tradesperson | `carpenter` | Carpentry in Sarajevo. |
+| Tradesperson | `acservice` | Air conditioning and electrical repairs in Tuzla. |
+| Tradesperson | `plumber` | Plumbing and air conditioner cleaning in Tuzla. |
+| Customer | `sara` | Sarajevo; one completed job and one confirmed appointment. |
+| Customer | `tarik` | Tuzla; an open request with two offers to compare. |
+| Customer | `ena` | Mostar; an open request sent directly to `tradesperson`. |
+| Customer with an unapproved profile | `applicant2` | Carpentry in Zenica, waiting for approval. |
+| Deactivated customer | `inactive` | Cannot sign in. |
+
+`mobile` also has a completed job that is not paid or rated yet, so payment and rating can be tried right away. Profile photos and news images are loaded from public image services (randomuser.me and loremflickr.com).
 
 ## Endpoints
 

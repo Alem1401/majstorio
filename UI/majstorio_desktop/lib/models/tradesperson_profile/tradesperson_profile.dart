@@ -1,4 +1,3 @@
-// One row of the tradesperson list. Mirrors TradespersonProfileResponse on the backend.
 class TradespersonProfile {
   final int id;
   final String fullName;
@@ -7,7 +6,6 @@ class TradespersonProfile {
   final String description;
   final bool isApproved;
   final bool isActive;
-  // Null while the tradesperson has no reviews.
   final double? averageRating;
   final int reviewCount;
   final int completedJobs;

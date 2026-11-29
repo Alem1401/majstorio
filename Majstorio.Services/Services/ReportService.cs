@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Services;
 
-// Reads the data of the two administrator reports. The desktop app shows it in a table and turns it into a PDF.
 public class ReportService : IReportService
 {
     private readonly MajstorioDbContext _ctx;
@@ -18,7 +17,6 @@ public class ReportService : IReportService
         _ctx = ctx;
     }
 
-    // Report 1: number of service requests per city, category and status.
     public async Task<Result<List<RequestReportRowResponse>>> GetRequestReportAsync(RequestReportRequest request)
     {
         var query = _ctx.ServiceRequests.AsNoTracking();
@@ -41,7 +39,6 @@ public class ReportService : IReportService
             query = query.Where(serviceRequest => serviceRequest.Status == status);
         }
 
-        // One GROUP BY query; the database does the counting.
         var rows = await query
             .GroupBy(serviceRequest => new
             {
@@ -62,7 +59,6 @@ public class ReportService : IReportService
         return Result<List<RequestReportRowResponse>>.Success(rows);
     }
 
-    // Report 2: offers, completed jobs and average rating of every approved tradesperson.
     public async Task<Result<List<TradespersonReportRowResponse>>> GetTradespersonReportAsync(
         TradespersonReportRequest request)
     {
@@ -73,7 +69,6 @@ public class ReportService : IReportService
         if (request.CityId.HasValue)
             query = query.Where(profile => profile.CityId == request.CityId.Value);
 
-        // One query: the counts and the average are calculated by the database for each profile.
         var rows = await query
             .Select(profile => new TradespersonReportRowResponse
             {
@@ -93,7 +88,6 @@ public class ReportService : IReportService
                     .Average(review => (double?)review.Rating)
             })
             .OrderByDescending(row => row.CompletedJobCount).ThenBy(row => row.TradespersonName)
-            // A report is one page; the limit keeps a single call from loading the whole table.
             .Take(BaseSearchRequest.MaxPageSize)
             .ToListAsync();
 

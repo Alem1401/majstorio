@@ -23,9 +23,6 @@ import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:provider/provider.dart';
 
-// One request with its offers, appointment and status history, and the actions the signed-in user may take.
-// The same screen serves the customer and the tradesperson; the buttons depend on who is looking.
-// The buttons are only a guide: the API checks every action again, and a refused action reloads the screen.
 class ServiceRequestDetailsScreen extends StatefulWidget {
   const ServiceRequestDetailsScreen({super.key, required this.requestId});
 
@@ -42,14 +39,11 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
   late ReviewProvider _reviewProvider;
   late PaymentProvider _paymentProvider;
 
-  // The rating of the completed job; null when it is not rated yet.
   ReviewResponse? review;
-  // False until the rating was asked for, so the button does not flash on a rated job.
   var isReviewLoaded = false;
 
   ServiceRequestDetail? detail;
   String? error;
-  // True while an action is running, so no second action can start.
   var isBusy = false;
   var _loadNumber = 0;
 
@@ -90,14 +84,12 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
     } catch (e) {
       if (!mounted || loadNumber != _loadNumber) return;
       setState(() {
-        // 404: the request does not exist or this user may not see it. Nothing about it is shown.
-        error = e is ApiException && e.statusCode == 404 ? "Ovaj zahtjev nije dostupan." : exceptionText(e);
+        error = e is ApiException && e.statusCode == 404 ? "This request is not available." : exceptionText(e);
         if (e is ApiException && e.statusCode == 404) detail = null;
       });
     }
   }
 
-  // Only the customer who owns the request rates it, and only once the job is completed.
   bool canBeRated(ServiceRequestDetail detail) =>
       isCustomerOwner(detail.request) && detail.appointment?.status == Appointment.completed;
 
@@ -123,8 +115,6 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
     if (saved == true) loadReview(appointment.id);
   }
 
-  // Runs an action, shows its result, and reloads the request. A refused action (for example 409,
-  // because the request changed meanwhile) shows the reason and reloads, so the screen shows the real state.
   Future<void> runAction(Future<void> Function() action, String successMessage, {bool closeAfter = false}) async {
     setState(() {
       isBusy = true;
@@ -148,27 +138,22 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
     loadDetail();
   }
 
-  // ---- Who is looking -------------------------------------------------------------------------
-
   bool isCustomerOwner(ServiceRequest request) =>
       AuthSession.isCustomer && request.customerId == AuthSession.userId;
 
-  // A tradesperson only sees their own offers, so any offer in the list is theirs.
   Offer? myOffer(ServiceRequestDetail detail) =>
       AuthSession.isTradesperson && detail.offers.isNotEmpty ? detail.offers.first : null;
 
   bool isAssignedTradesperson(ServiceRequestDetail detail) =>
       AuthSession.isTradesperson && myOffer(detail)?.status == Offer.accepted;
 
-  // ---- Actions ---------------------------------------------------------------------------------
-
   void cancelRequest(ServiceRequest request) async {
     var reason = await showReasonDialog(
       context,
-      "Zahtjev će biti otkazan. Otvorene ponude se zatvaraju, a dogovoreni termin se otkazuje. Otkazati zahtjev?",
+      "The request will be cancelled. Open offers are closed and the agreed appointment is cancelled. Cancel the request?",
     );
     if (reason == null) return;
-    await runAction(() => _serviceRequestProvider.cancel(request.id, reason), "Zahtjev je otkazan.");
+    await runAction(() => _serviceRequestProvider.cancel(request.id, reason), "The request was cancelled.");
   }
 
   void openCompare(ServiceRequestDetail detail) async {
@@ -190,16 +175,15 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
   void withdrawOffer(Offer offer) async {
     var confirmed = await showConfirmDialog(
       context,
-      "Ponuda će biti povučena i ostaje zabilježena kao povučena. Novu ponudu za ovaj zahtjev nije moguće poslati. Povući ponudu?",
+      "The offer will be withdrawn and stays recorded as withdrawn. A new offer for this request cannot be sent. Withdraw the offer?",
     );
     if (!confirmed) return;
-    await runAction(() => _offerProvider.withdraw(offer.id), "Ponuda je povučena.");
+    await runAction(() => _offerProvider.withdraw(offer.id), "The offer was withdrawn.");
   }
 
-  // Confirm, approve on the PayPal page inside the app, then the API captures the payment.
   void payAppointment(ServiceRequestDetail detail) async {
     var price = detail.acceptedOffer?.price ?? 0;
-    var confirmed = await showConfirmDialog(context, "Platiti ${formatMoney(price)} putem PayPala?", title: "Plaćanje");
+    var confirmed = await showConfirmDialog(context, "Pay ${formatMoney(price)} with PayPal?", title: "Payment");
     if (!confirmed || !mounted) return;
 
     PaymentCheckout checkout;
@@ -215,19 +199,17 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
       MaterialPageRoute(builder: (context) => PayPalScreen(checkout: checkout)),
     );
     if (approved != true) {
-      if (mounted) showMessage(context, "Plaćanje je prekinuto.");
+      if (mounted) showMessage(context, "The payment was cancelled.");
       return;
     }
-    await runAction(() => _paymentProvider.capture(checkout.paymentId), "Plaćanje je uspješno. Hvala!");
+    await runAction(() => _paymentProvider.capture(checkout.paymentId), "The payment was successful. Thank you!");
   }
 
   void completeAppointment(Appointment appointment) async {
-    var confirmed = await showConfirmDialog(context, "Označiti posao kao završen?");
+    var confirmed = await showConfirmDialog(context, "Mark the job as completed?");
     if (!confirmed) return;
-    await runAction(() => _appointmentProvider.complete(appointment.id), "Posao je označen kao završen.");
+    await runAction(() => _appointmentProvider.complete(appointment.id), "The job was marked as completed.");
   }
-
-  // ---- Sections --------------------------------------------------------------------------------
 
   Widget buildSummary(ServiceRequest request) {
     return Card(
@@ -252,15 +234,15 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
             const SizedBox(height: 12),
             const Divider(),
             const SizedBox(height: 4),
-            InfoRow(icon: Icons.person_outline, label: "Korisnik", value: request.customerName),
-            InfoRow(icon: Icons.place_outlined, label: "Grad", value: request.cityName),
+            InfoRow(icon: Icons.person_outline, label: "Customer", value: request.customerName),
+            InfoRow(icon: Icons.place_outlined, label: "City", value: request.cityName),
             if (request.address != null && request.address!.isNotEmpty)
-              InfoRow(icon: Icons.home_outlined, label: "Adresa", value: request.address!),
-            InfoRow(icon: Icons.schedule, label: "Željeni početak", value: formatDateTime(request.desiredStartUtc)),
-            InfoRow(icon: Icons.euro, label: "Najveći budžet", value: formatMoney(request.maximumBudget)),
-            InfoRow(icon: Icons.calendar_today_outlined, label: "Kreiran", value: formatDateTime(request.createdAtUtc)),
+              InfoRow(icon: Icons.home_outlined, label: "Address", value: request.address!),
+            InfoRow(icon: Icons.schedule, label: "Desired start", value: formatDateTime(request.desiredStartUtc)),
+            InfoRow(icon: Icons.euro, label: "Maximum budget", value: formatMoney(request.maximumBudget)),
+            InfoRow(icon: Icons.calendar_today_outlined, label: "Created", value: formatDateTime(request.createdAtUtc)),
             if (request.targetTradespersonProfileId != null)
-              const InfoRow(icon: Icons.person_pin_outlined, label: "Vrsta", value: "Zahtjev za odabranog majstora"),
+              const InfoRow(icon: Icons.person_pin_outlined, label: "Type", value: "Request for the chosen tradesperson"),
           ],
         ),
       ),
@@ -286,11 +268,11 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
               ],
             ),
             const SizedBox(height: 8),
-            InfoRow(icon: Icons.euro, label: "Cijena", value: formatMoney(offer.price)),
-            InfoRow(icon: Icons.schedule, label: "Predloženi početak", value: formatDateTime(offer.proposedStartUtc)),
-            InfoRow(icon: Icons.timer_outlined, label: "Trajanje", value: formatDuration(offer.durationMinutes)),
+            InfoRow(icon: Icons.euro, label: "Price", value: formatMoney(offer.price)),
+            InfoRow(icon: Icons.schedule, label: "Proposed start", value: formatDateTime(offer.proposedStartUtc)),
+            InfoRow(icon: Icons.timer_outlined, label: "Duration", value: formatDuration(offer.durationMinutes)),
             if (offer.decisionReason != null && offer.decisionReason!.isNotEmpty)
-              InfoRow(icon: Icons.info_outline, label: "Razlog", value: offer.decisionReason!),
+              InfoRow(icon: Icons.info_outline, label: "Reason", value: offer.decisionReason!),
           ],
         ),
       ),
@@ -314,17 +296,17 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
             Row(
               children: [
                 const Expanded(
-                  child: Text("Termin", style: TextStyle(fontWeight: FontWeight.w700, color: AppTheme.ink)),
+                  child: Text("Appointment", style: TextStyle(fontWeight: FontWeight.w700, color: AppTheme.ink)),
                 ),
                 StatusChip(appointment.statusName, highlighted: appointment.status == Appointment.confirmed),
               ],
             ),
             const SizedBox(height: 8),
-            InfoRow(icon: Icons.engineering_outlined, label: "Majstor", value: appointment.tradespersonName),
-            InfoRow(icon: Icons.play_circle_outline, label: "Početak", value: formatDateTime(appointment.startUtc)),
-            InfoRow(icon: Icons.stop_circle_outlined, label: "Kraj", value: formatDateTime(appointment.endUtc)),
+            InfoRow(icon: Icons.engineering_outlined, label: "Tradesperson", value: appointment.tradespersonName),
+            InfoRow(icon: Icons.play_circle_outline, label: "Start", value: formatDateTime(appointment.startUtc)),
+            InfoRow(icon: Icons.stop_circle_outlined, label: "End", value: formatDateTime(appointment.endUtc)),
             if (agreedOffer != null)
-              InfoRow(icon: Icons.euro, label: "Dogovorena cijena", value: formatMoney(agreedOffer.price)),
+              InfoRow(icon: Icons.euro, label: "Agreed price", value: formatMoney(agreedOffer.price)),
             if (canComplete) ...[
               const SizedBox(height: 12),
               SizedBox(
@@ -332,7 +314,7 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
                 child: ElevatedButton.icon(
                   onPressed: isBusy ? null : () => completeAppointment(appointment),
                   icon: const Icon(Icons.task_alt),
-                  label: const Text("Završi posao"),
+                  label: const Text("Complete job"),
                 ),
               ),
             ],
@@ -340,11 +322,11 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
               const SizedBox(height: 12),
               const SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(onPressed: null, child: Text("Završi posao")),
+                child: ElevatedButton(onPressed: null, child: Text("Complete job")),
               ),
               const SizedBox(height: 6),
               const Text(
-                "Posao se može označiti kao završen nakon početka termina.",
+                "The job can be marked as completed after the appointment starts.",
                 style: TextStyle(color: AppTheme.textMuted),
               ),
             ],
@@ -356,7 +338,7 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
 
   Widget buildHistory(List<StatusHistoryEntry> history) {
     if (history.isEmpty) {
-      return const Text("Nema zapisa.", style: TextStyle(color: AppTheme.textMuted));
+      return const Text("No records.", style: TextStyle(color: AppTheme.textMuted));
     }
     return Card(
       child: Padding(
@@ -368,7 +350,6 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // The vertical line with a dot for each step.
                     SizedBox(
                       width: 24,
                       child: Column(
@@ -420,11 +401,9 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
     );
   }
 
-  // The buttons the signed-in user may use on this request.
   List<Widget> buildActions(ServiceRequestDetail detail) {
     var request = detail.request;
     var buttons = <Widget>[];
-    // An unknown status from a newer API: show the data, offer no action.
     if (!request.isKnownStatus) return buttons;
 
     if (isCustomerOwner(request)) {
@@ -432,7 +411,7 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
         buttons.add(ElevatedButton.icon(
           onPressed: isBusy ? null : () => openCompare(detail),
           icon: const Icon(Icons.compare_arrows),
-          label: Text("Usporedi ponude (${detail.pendingOffers.length})"),
+          label: Text("Compare offers (${detail.pendingOffers.length})"),
         ));
       }
     }
@@ -444,37 +423,35 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
         buttons.add(ElevatedButton.icon(
           onPressed: isBusy ? null : () => openOfferForm(request),
           icon: const Icon(Icons.request_quote_outlined),
-          label: const Text("Pošalji ponudu"),
+          label: const Text("Send offer"),
         ));
       }
       if (offer != null && offer.isPending && request.status == ServiceRequest.created) {
         buttons.add(ElevatedButton.icon(
           onPressed: isBusy ? null : () => openOfferForm(request, toUpdate: offer),
           icon: const Icon(Icons.edit_outlined),
-          label: const Text("Izmijeni ponudu"),
+          label: const Text("Change offer"),
         ));
         buttons.add(OutlinedButton.icon(
           style: OutlinedButton.styleFrom(foregroundColor: AppTheme.danger),
           onPressed: isBusy ? null : () => withdrawOffer(offer),
           icon: const Icon(Icons.undo),
-          label: const Text("Povuci ponudu"),
+          label: const Text("Withdraw offer"),
         ));
       }
     }
 
-    // The owner and the assigned tradesperson can cancel until the request is finished.
     if (request.canBeCancelled && (isCustomerOwner(request) || isAssignedTradesperson(detail))) {
       buttons.add(OutlinedButton.icon(
         style: OutlinedButton.styleFrom(foregroundColor: AppTheme.danger),
         onPressed: isBusy ? null : () => cancelRequest(request),
         icon: const Icon(Icons.cancel_outlined),
-        label: const Text("Otkaži zahtjev"),
+        label: const Text("Cancel request"),
       ));
     }
     return buttons;
   }
 
-  // Paid, refunded, or the pay button for the customer. The tradesperson only sees whether it is paid.
   Widget buildPayment(ServiceRequestDetail detail) {
     var appointment = detail.appointment!;
     if (appointment.isPaid) {
@@ -484,29 +461,28 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
             appointment.isRefunded ? Icons.undo : Icons.verified_outlined,
             color: appointment.isRefunded ? AppTheme.textMuted : AppTheme.gold,
           ),
-          title: Text(appointment.isRefunded ? "Novac je vraćen" : "Plaćeno"),
+          title: Text(appointment.isRefunded ? "Refunded" : "Paid"),
           subtitle: Text(
             appointment.isRefunded
-                ? "Iznos je vraćen na PayPal račun kupca."
-                : "Plaćanje je potvrđeno putem PayPala.",
+                ? "The amount was returned to the customer's PayPal account."
+                : "The payment was confirmed through PayPal.",
           ),
         ),
       );
     }
     if (!isCustomerOwner(detail.request)) {
-      return const Text("Kupac još nije platio posao.", style: TextStyle(color: AppTheme.textMuted));
+      return const Text("The customer has not paid for the job yet.", style: TextStyle(color: AppTheme.textMuted));
     }
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton.icon(
         onPressed: isBusy ? null : () => payAppointment(detail),
         icon: const Icon(Icons.payment),
-        label: const Text("Plati putem PayPala"),
+        label: const Text("Pay with PayPal"),
       ),
     );
   }
 
-  // The "rate" button, or the rating that was already given.
   Widget buildReview(Appointment appointment) {
     var existing = review;
     if (existing == null) {
@@ -515,7 +491,7 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
         child: ElevatedButton.icon(
           onPressed: () => openReviewForm(appointment),
           icon: const Icon(Icons.star_outline),
-          label: const Text("Ocijeni majstora"),
+          label: const Text("Rate the tradesperson"),
         ),
       );
     }
@@ -525,7 +501,7 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
         leading: const Icon(Icons.star, color: AppTheme.gold),
         title: Text("${existing.rating}/5"),
         subtitle: Text(
-          [?comment, "Ocijenjeno ${formatDate(existing.createdAtUtc)}"].join("\n"),
+          [?comment, "Rated on ${formatDate(existing.createdAtUtc)}"].join("\n"),
         ),
       ),
     );
@@ -534,7 +510,7 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
   Widget buildContent(ServiceRequestDetail detail) {
     var request = detail.request;
     var actions = buildActions(detail);
-    var offersTitle = AuthSession.isTradesperson ? "Vaša ponuda" : "Ponude";
+    var offersTitle = AuthSession.isTradesperson ? "Your offer" : "Offers";
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -549,28 +525,28 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
             ),
         ],
         if (detail.appointment != null) ...[
-          const SectionTitle("Termin"),
+          const SectionTitle("Appointment"),
           buildAppointment(detail),
         ],
         if (detail.appointment?.status == Appointment.completed &&
             (isCustomerOwner(request) || isAssignedTradesperson(detail))) ...[
-          const SectionTitle("Plaćanje"),
+          const SectionTitle("Payment"),
           buildPayment(detail),
         ],
         if (canBeRated(detail) && isReviewLoaded) ...[
-          const SectionTitle("Vaša ocjena"),
+          const SectionTitle("Your rating"),
           buildReview(detail.appointment!),
         ],
         SectionTitle(offersTitle),
         if (detail.offers.isEmpty)
           Text(
-            AuthSession.isTradesperson ? "Niste poslali ponudu za ovaj zahtjev." : "Još nema ponuda.",
+            AuthSession.isTradesperson ? "You have not sent an offer for this request." : "There are no offers yet.",
             style: const TextStyle(color: AppTheme.textMuted),
           )
         else
           for (var offer in detail.offers)
             Padding(padding: const EdgeInsets.only(bottom: 8), child: buildOfferCard(offer)),
-        const SectionTitle("Historija statusa"),
+        const SectionTitle("Status history"),
         buildHistory(detail.statusHistory),
         const SizedBox(height: 24),
       ],
@@ -587,6 +563,6 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
     } else {
       body = RefreshIndicator(onRefresh: loadDetail, child: buildContent(detail!));
     }
-    return MasterScreen(title: "Zahtjev", child: body);
+    return MasterScreen(title: "Request", child: body);
   }
 }

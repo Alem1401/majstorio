@@ -2,7 +2,6 @@ using Majstorio.Services.Constants;
 
 namespace Majstorio.Services.Recommendations;
 
-// The user's interest per city and category, built from their searches and service requests.
 public sealed class UserPreferences
 {
     private readonly Dictionary<int, double> _categories = [];
@@ -22,15 +21,11 @@ public sealed class UserPreferences
     }
 }
 
-// The features of one tradesperson that take part in scoring.
 public sealed record RecommendationCandidate(
     int ProfileId, int CityId, List<int> CategoryIds, double? AverageRating, int CompletedJobs);
 
 public sealed record Recommendation(int ProfileId, double Score, List<string> Reasons);
 
-// Content-based filtering with cosine similarity between the user's preference vector and the
-// tradesperson's feature vector, combined with the normalised rating. A user without history
-// gets a popularity ranking instead (cold start). Described in recommender-dokumentacija.md.
 public static class ContentBasedRecommender
 {
     public const double CategoryWeight = 0.5;
@@ -57,7 +52,6 @@ public static class ContentBasedRecommender
             .ToList();
     }
 
-    // cos(u, v) = (u . v) / (|u| * |v|), where v is a binary vector: 1 for every feature the item has.
     public static double CosineSimilarity(IReadOnlyDictionary<int, double> userVector, IReadOnlyCollection<int> itemFeatures)
     {
         if (userVector.Count == 0 || itemFeatures.Count == 0)
@@ -76,7 +70,6 @@ public static class ContentBasedRecommender
         var city = CityWeight * CosineSimilarity(preferences.Cities, [candidate.CityId]);
         var rating = RatingWeight * NormalizedRating(candidate);
 
-        // The strongest contribution is named first; a signal that added nothing is not claimed.
         var reasons = new[]
             {
                 (Contribution: category, Reason: RecommendationReasons.Category),
@@ -91,8 +84,6 @@ public static class ContentBasedRecommender
         return new Recommendation(candidate.ProfileId, category + city + rating, reasons);
     }
 
-    // Popular means many completed jobs and good ratings. The logarithm keeps one very busy
-    // tradesperson from pushing everyone else far down.
     private static Recommendation ScoreByPopularity(RecommendationCandidate candidate, int maximumCompletedJobs)
     {
         var jobs = maximumCompletedJobs == 0

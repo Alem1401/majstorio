@@ -8,8 +8,6 @@ import 'package:majstorio_mobile/utils/validators.dart' as validate;
 import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:provider/provider.dart';
 
-// Step 1 of resetting a forgotten password: ask for a one-time token, which arrives by e-mail.
-// The answer does not say whether the e-mail exists.
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -72,7 +70,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Zaboravljena lozinka",
+      title: "Forgotten password",
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
@@ -85,8 +83,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 children: [
                   const FormHeader(
                     icon: Icons.key_outlined,
-                    title: "Reset lozinke",
-                    subtitle: "Unesite e-poštu svog računa da dobijete token za reset.",
+                    title: "Reset password",
+                    subtitle: "Enter the e-mail of your account to receive a reset token.",
                   ),
                   const SizedBox(height: 24),
                   const Divider(),
@@ -95,7 +93,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
                     decoration: const InputDecoration(
-                      labelText: "E-pošta",
+                      labelText: "E-mail",
                       prefixIcon: Icon(Icons.email_outlined),
                     ),
                     validator: validate.email,
@@ -107,8 +105,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   if (isSent) ...[
                     const SizedBox(height: 16),
                     const Text(
-                      "Ako račun sa ovom e-poštom postoji, na nju je poslan token za reset lozinke. "
-                      "Token vrijedi 15 minuta i može se iskoristiti samo jednom.",
+                      "If an account with this e-mail exists, a password reset token was sent to it. "
+                      "The token is valid for 15 minutes and can be used only once.",
                     ),
                   ],
                   const SizedBox(height: 24),
@@ -117,14 +115,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     child: ElevatedButton.icon(
                       onPressed: isSending ? null : requestToken,
                       icon: const Icon(Icons.send_outlined),
-                      label: Text(isSending ? "Slanje..." : "Zatraži token"),
+                      label: Text(isSending ? "Sending..." : "Request token"),
                     ),
                   ),
                   const SizedBox(height: 8),
                   Center(
                     child: TextButton(
                       onPressed: openReset,
-                      child: const Text("Već imam token"),
+                      child: const Text("I already have a token"),
                     ),
                   ),
                 ],

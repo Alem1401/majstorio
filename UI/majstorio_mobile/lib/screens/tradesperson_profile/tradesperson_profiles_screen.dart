@@ -17,12 +17,9 @@ import 'package:majstorio_mobile/widgets/pager.dart';
 import 'package:majstorio_mobile/widgets/tradesperson_card.dart';
 import 'package:provider/provider.dart';
 
-// "Pretraga": tradespeople by name, with city, category and minimum rating filters.
-// The API sorts the results by its recommendation score and says why.
 class TradespersonProfilesScreen extends StatefulWidget {
   const TradespersonProfilesScreen({super.key, this.initialCategoryId});
 
-  // Set when the search is opened from a category on the home screen.
   final int? initialCategoryId;
 
   @override
@@ -40,23 +37,18 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
   var isLoading = true;
   String? error;
 
-  // The choices of the filter sheet.
   var cities = <City>[];
   var categories = <Category>[];
 
-  // The filters that are applied.
   int? cityId;
   int? categoryId;
   int? minimumRating;
-  // Local midnight of the chosen day; only tradespeople free that whole day are shown.
   DateTime? availableDay;
 
-  // Paging: which page is shown and how many rows the server has in total.
   var page = 1;
   var pageSize = 10;
   var totalCount = 0;
 
-  // Each load gets a number; an answer that arrives after a newer load started is ignored.
   var _loadNumber = 0;
 
   @override
@@ -77,7 +69,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
     super.dispose();
   }
 
-  // Cities and categories for the filter sheet. If they fail, the sheet says so; the search still works.
   void loadChoices() async {
     try {
       var results = await Future.wait([_cityProvider.getActive(), _categoryProvider.getActive()]);
@@ -87,11 +78,10 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
         categories = results[1] as List<Category>;
       });
     } catch (e) {
-      // Shown in the filter sheet as "no choices".
+      return;
     }
   }
 
-  // Sends the page, the search text and the filters to the API. The search field, the filters and the pager call this.
   Future<void> loadProfiles() async {
     var loadNumber = ++_loadNumber;
     setState(() {
@@ -128,7 +118,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
     }
   }
 
-  // Waits until the user stops typing, then searches from the first page.
   void searchProfiles(String searchTerm) {
     _debouncer?.cancel();
     _debouncer = Timer(const Duration(milliseconds: 400), () {
@@ -143,7 +132,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
 
   int get activeFilterCount => [cityId, categoryId, minimumRating].where((value) => value != null).length;
 
-  // The filter sheet. The choices are only applied when "Primijeni" is tapped.
   void openFilters() async {
     int? newCityId = cityId;
     int? newCategoryId = categoryId;
@@ -165,13 +153,13 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        "Filteri",
+                        "Filters",
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppTheme.ink),
                       ),
                       if (cities.isEmpty || categories.isEmpty) ...[
                         const SizedBox(height: 8),
                         const Text(
-                          "Gradovi ili kategorije nisu učitani.",
+                          "The cities or categories could not be loaded.",
                           style: TextStyle(color: AppTheme.danger),
                         ),
                       ],
@@ -179,9 +167,9 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                       DropdownButtonFormField<int?>(
                         initialValue: newCityId,
                         isExpanded: true,
-                        decoration: const InputDecoration(labelText: "Grad", prefixIcon: Icon(Icons.place_outlined)),
+                        decoration: const InputDecoration(labelText: "City", prefixIcon: Icon(Icons.place_outlined)),
                         items: [
-                          const DropdownMenuItem<int?>(value: null, child: Text("Svi gradovi")),
+                          const DropdownMenuItem<int?>(value: null, child: Text("All cities")),
                           for (var city in cities) DropdownMenuItem<int?>(value: city.id, child: Text(city.name)),
                         ],
                         onChanged: (value) => setSheetState(() => newCityId = value),
@@ -190,9 +178,9 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                       DropdownButtonFormField<int?>(
                         initialValue: newCategoryId,
                         isExpanded: true,
-                        decoration: const InputDecoration(labelText: "Kategorija", prefixIcon: Icon(Icons.handyman_outlined)),
+                        decoration: const InputDecoration(labelText: "Category", prefixIcon: Icon(Icons.handyman_outlined)),
                         items: [
-                          const DropdownMenuItem<int?>(value: null, child: Text("Sve kategorije")),
+                          const DropdownMenuItem<int?>(value: null, child: Text("All categories")),
                           for (var category in categories)
                             DropdownMenuItem<int?>(value: category.id, child: Text(category.name)),
                         ],
@@ -202,11 +190,11 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                       DropdownButtonFormField<int?>(
                         initialValue: newMinimumRating,
                         isExpanded: true,
-                        decoration: const InputDecoration(labelText: "Najmanja ocjena", prefixIcon: Icon(Icons.star_outline)),
+                        decoration: const InputDecoration(labelText: "Minimum rating", prefixIcon: Icon(Icons.star_outline)),
                         items: [
-                          const DropdownMenuItem<int?>(value: null, child: Text("Bilo koja")),
+                          const DropdownMenuItem<int?>(value: null, child: Text("Any")),
                           for (var rating = 1; rating <= 5; rating++)
-                            DropdownMenuItem<int?>(value: rating, child: Text("$rating ★ i više")),
+                            DropdownMenuItem<int?>(value: rating, child: Text("$rating ★ and up")),
                         ],
                         onChanged: (value) => setSheetState(() => newMinimumRating = value),
                       ),
@@ -222,14 +210,14 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                                 newMinimumRating = null;
                                 Navigator.pop(context, true);
                               },
-                              child: const Text("Poništi"),
+                              child: const Text("Reset"),
                             ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: ElevatedButton(
                               onPressed: () => Navigator.pop(context, true),
-                              child: const Text("Primijeni"),
+                              child: const Text("Apply"),
                             ),
                           ),
                         ],
@@ -255,7 +243,6 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
     }
   }
 
-  // Picks the day the tradesperson must be free; showDatePicker returns local midnight.
   void pickAvailableDay() async {
     var now = DateTime.now();
     var day = await showDatePicker(
@@ -263,7 +250,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
       initialDate: availableDay ?? now,
       firstDate: DateTime(now.year, now.month, now.day),
       lastDate: now.add(const Duration(days: 365)),
-      helpText: "Slobodan na dan",
+      helpText: "Available on",
     );
     if (day == null || !mounted) return;
     setState(() => availableDay = day);
@@ -271,12 +258,11 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
     loadProfiles();
   }
 
-  // The applied filters as chips; tapping the x removes that filter.
   Widget buildActiveFilters() {
     var chips = <Widget>[
       if (cityId != null)
         InputChip(
-          label: Text(cityName(cityId) ?? "Grad"),
+          label: Text(cityName(cityId) ?? "City"),
           onDeleted: () {
             setState(() => cityId = null);
             page = 1;
@@ -285,7 +271,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
         ),
       if (categoryId != null)
         InputChip(
-          label: Text(categoryName(categoryId) ?? "Kategorija"),
+          label: Text(categoryName(categoryId) ?? "Category"),
           onDeleted: () {
             setState(() => categoryId = null);
             page = 1;
@@ -294,7 +280,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
         ),
       if (minimumRating != null)
         InputChip(
-          label: Text("$minimumRating ★ i više"),
+          label: Text("$minimumRating ★ and up"),
           onDeleted: () {
             setState(() => minimumRating = null);
             page = 1;
@@ -315,8 +301,8 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
     if (profiles.isEmpty) {
       return EmptyView(
         message: activeFilterCount > 0 || _searchController.text.isNotEmpty
-            ? "Nema majstora za odabrane filtere."
-            : "Nema dostupnih majstora.",
+            ? "No tradespeople match the chosen filters."
+            : "No tradespeople are available.",
         icon: Icons.search_off,
       );
     }
@@ -342,7 +328,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Pretraga",
+      title: "Search",
       child: RefreshIndicator(
         onRefresh: loadProfiles,
         child: ListView(
@@ -356,7 +342,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                     onChanged: searchProfiles,
                     textInputAction: TextInputAction.search,
                     decoration: const InputDecoration(
-                      labelText: "Ime majstora ili grad",
+                      labelText: "Tradesperson name or city",
                       prefixIcon: Icon(Icons.search),
                     ),
                   ),
@@ -368,7 +354,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                   backgroundColor: AppTheme.gold,
                   textColor: AppTheme.inkDeep,
                   child: IconButton.filledTonal(
-                    tooltip: "Filteri",
+                    tooltip: "Filters",
                     iconSize: 28,
                     onPressed: openFilters,
                     icon: const Icon(Icons.tune),
@@ -383,12 +369,12 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
               child: availableDay == null
                   ? ActionChip(
                       avatar: const Icon(Icons.event_available, size: 18),
-                      label: const Text("Slobodan na dan…"),
+                      label: const Text("Available on…"),
                       onPressed: pickAvailableDay,
                     )
                   : InputChip(
                       avatar: const Icon(Icons.event_available, size: 18),
-                      label: Text("Slobodan ${formatDate(availableDay!)}"),
+                      label: Text("Available ${formatDate(availableDay!)}"),
                       onPressed: pickAvailableDay,
                       onDeleted: () {
                         setState(() => availableDay = null);
@@ -399,7 +385,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
             ),
             const SizedBox(height: 12),
             const Text(
-              "Poredano po preporuci za vas",
+              "Sorted by recommendation for you",
               style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
             ),
             const SizedBox(height: 8),

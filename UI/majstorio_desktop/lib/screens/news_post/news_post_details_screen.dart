@@ -149,7 +149,7 @@ class _NewsPostDetailsScreenState extends State<NewsPostDetailsScreen> {
                         ),
                         validator: (value) => validate.requiredText(value, "Content"),
                       ),
-                    
+
                       const SizedBox(height: 16),
                       TextFormField(
                         controller: _imageController,

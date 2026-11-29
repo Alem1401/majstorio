@@ -113,7 +113,6 @@ public class JwtTokenServiceTests
             ValidIssuer = issuer,
             ValidAudience = audience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
-            // The token is issued at a fixed past time; lifetime is checked separately above.
             ValidateLifetime = false
         });
 

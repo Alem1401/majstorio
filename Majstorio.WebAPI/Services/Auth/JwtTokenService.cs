@@ -18,7 +18,6 @@ public sealed class JwtTokenService : ITokenService
 
     public JwtTokenService(IOptions<JwtOptions> options, TimeProvider timeProvider)
     {
-        // Configuration is read once here, not on every token.
         _options = options.Value;
         _timeProvider = timeProvider;
         _signingCredentials = new SigningCredentials(

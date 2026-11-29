@@ -8,7 +8,6 @@ import 'package:majstorio_desktop/providers/base_provider.dart';
 class ServiceRequestProvider extends BaseProvider<ServiceRequest> {
   ServiceRequestProvider() : super("ServiceRequests", ServiceRequest.fromJson);
 
-  // The request with its offers, appointment and status history.
   Future<ServiceRequestDetail> getById(int id) async {
     var response = await http.get(
       Uri.parse("$baseUrl/ServiceRequests/$id"),
@@ -18,7 +17,6 @@ class ServiceRequestProvider extends BaseProvider<ServiceRequest> {
     return ServiceRequestDetail.fromJson(json.decode(response.body));
   }
 
-  // The API cancels the request, its appointment and its open offers, and writes the status history.
   Future<int> cancel(int id) async {
     var response = await http.post(
       Uri.parse("$baseUrl/ServiceRequests/$id/cancel"),

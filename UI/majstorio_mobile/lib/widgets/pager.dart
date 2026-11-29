@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:majstorio_mobile/theme/app_theme.dart';
 
-// The row under a list: total on the left, previous / next with the page number on the right.
-// Same as the desktop pager, so both apps page through the API the same way.
 class Pager extends StatelessWidget {
   const Pager({
     super.key,
@@ -33,19 +31,19 @@ class Pager extends StatelessWidget {
         children: [
           const SizedBox(width: 8),
           Text(
-            'Ukupno: $totalCount',
+            'Total: $totalCount',
             style: const TextStyle(color: AppTheme.textMuted),
           ),
           const Spacer(),
           IconButton(
             icon: const Icon(Icons.chevron_left),
-            tooltip: 'Prethodna stranica',
+            tooltip: 'Previous page',
             onPressed: hasPrevious ? () => onPageChanged(page - 1) : null,
           ),
           Text('$page / $_totalPages'),
           IconButton(
             icon: const Icon(Icons.chevron_right),
-            tooltip: 'Sljedeća stranica',
+            tooltip: 'Next page',
             onPressed: hasNext ? () => onPageChanged(page + 1) : null,
           ),
         ],

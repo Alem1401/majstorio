@@ -9,7 +9,6 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
     {
         builder.Property(city => city.Name).HasMaxLength(ColumnLengths.Name).IsRequired();
 
-        // Reference data names are mandatory and unique; used records are deactivated, not deleted.
         builder.HasIndex(city => city.Name).IsUnique();
     }
 }

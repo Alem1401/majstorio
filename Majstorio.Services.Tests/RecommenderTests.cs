@@ -49,7 +49,6 @@ public class RecommenderTests : IDisposable
         Assert.Equal(0.5 + 0.3 + 0.2 * 0.8, ranked[0].Score, 6);
         Assert.Equal([RecommendationReasons.Category, RecommendationReasons.City, RecommendationReasons.Rating],
             ranked[0].Reasons);
-        // Nothing matches, so only the rating is claimed.
         Assert.Equal([RecommendationReasons.Rating], ranked[1].Reasons);
     }
 
@@ -148,7 +147,6 @@ public class RecommenderTests : IDisposable
     }
 }
 
-// The in-memory provider runs any LINQ; only a real server proves the recommender's query translates to SQL.
 public class RecommenderSqlServerTests : IClassFixture<SqlServerTestDatabase>
 {
     private readonly SqlServerTestDatabase _database;
@@ -172,7 +170,6 @@ public class RecommenderSqlServerTests : IClassFixture<SqlServerTestDatabase>
 
         var profile = Assert.Single(result.Items);
         Assert.Equal(scenario.Profile.Id, profile.Id);
-        // The scenario's open request is the customer's history.
         Assert.Equal([RecommendationReasons.Category, RecommendationReasons.City], profile.RecommendationReasons);
     }
 }

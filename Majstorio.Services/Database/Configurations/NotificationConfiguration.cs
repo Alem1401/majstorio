@@ -15,13 +15,11 @@ public class NotificationConfiguration : IEntityTypeConfiguration<Notification>
             .HasForeignKey(notification => notification.UserId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Notifications about a request are part of that request's trail.
         builder.HasOne(notification => notification.ServiceRequest)
             .WithMany(request => request.Notifications)
             .HasForeignKey(notification => notification.ServiceRequestId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // The worker may receive the same message twice; the second insert must fail.
         builder.HasIndex(notification => notification.EventId).IsUnique();
     }
 }

@@ -19,14 +19,12 @@ class _OffersScreenState extends State<OffersScreen> {
   late OfferProvider _provider;
   var offers = <Offer>[];
 
-  // Null shows offers in every status.
   int? status;
 
   var page = 1;
   var pageSize = 10;
   var totalCount = 0;
 
-  // Sends the page and the status filter to the API. The filter and the pager both call this.
   void loadOffers() async {
     var response = await _provider.get(
       OfferSearchRequest(page: page, pageSize: pageSize, status: status),

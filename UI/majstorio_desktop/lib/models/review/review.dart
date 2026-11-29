@@ -2,7 +2,6 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'review.g.dart';
 
-// Read only: what is sent is a separate *UpsertRequest.
 @JsonSerializable(createToJson: false)
 class Review {
   final int id;

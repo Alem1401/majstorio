@@ -15,7 +15,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Boundaries and odd inputs of the customer ratings and the own-profile service methods and validators.
 public class AccountAndReviewEdgeCaseTests : IDisposable
 {
     private readonly MajstorioDbContext _ctx = TestSupport.NewInMemoryContext();
@@ -33,8 +32,6 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
     }
 
     public void Dispose() => _ctx.Dispose();
-
-    // ---------- review validator ----------
 
     [Theory]
     [InlineData(-1, false)]
@@ -83,8 +80,6 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
     {
         Assert.Equal(isValid, new ReviewSearchRequestValidator().Validate(new ReviewSearchRequest { Rating = rating }).IsValid);
     }
-
-    // ---------- creating a rating ----------
 
     [Theory]
     [InlineData(" ")]
@@ -148,7 +143,6 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
         Assert.Equal(ErrorType.NotFound, result.ErrorType);
     }
 
-    // The status of another customer's job must not leak: "not completed" would reveal it exists.
     [Theory]
     [InlineData(AppointmentStatus.Completed)]
     [InlineData(AppointmentStatus.Cancelled)]
@@ -190,8 +184,6 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
         Assert.Equal(appointment.Id, review.AppointmentId);
         Assert.Equal(2, review.Rating);
     }
-
-    // ---------- listing own ratings ----------
 
     [Fact]
     public async Task GetMyReviews_PagesOnlyOwnReviews()
@@ -255,8 +247,6 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
         Assert.Empty(result.Items);
         Assert.Equal(0, result.TotalCount);
     }
-
-    // ---------- own profile ----------
 
     [Theory]
     [InlineData("foo@x.test")]
@@ -352,23 +342,21 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
         Assert.Null(second.Value);
     }
 
-    // ---------- profile validator ----------
-
     [Theory]
     [InlineData("+387 61 123 456", true)]
     [InlineData("061/123-456", true)]
     [InlineData("123456", true)]
     [InlineData("+123456", true)]
-    [InlineData("12345", false)]                     // 5 digits
-    [InlineData("12345678901234567890", true)]      // 20 digits
-    [InlineData("123456789012345678901", false)]    // 21 digits
-    [InlineData("+12345678901234567890", true)]     // leading + and 20 digits
-    [InlineData("(061) 123 456", false)]            // brackets
+    [InlineData("12345", false)]
+    [InlineData("12345678901234567890", true)]
+    [InlineData("123456789012345678901", false)]
+    [InlineData("+12345678901234567890", true)]
+    [InlineData("(061) 123 456", false)]
     [InlineData("061.123.456", false)]
     [InlineData("++38761123456", false)]
     [InlineData("387+61123456", false)]
     [InlineData("061 123 456 ext 2", false)]
-    [InlineData("٠٦١١٢٣٤٥٦", false)]                // Arabic-Indic digits are not 0-9
+    [InlineData("٠٦١١٢٣٤٥٦", false)]
     [InlineData(null, true)]
     [InlineData("", true)]
     [InlineData("   ", true)]
@@ -377,7 +365,6 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
         Assert.Equal(isValid, Validate(phone: phone).IsValid);
     }
 
-    // The limit counts digits, so a value made only of separators is not a phone number.
     [Theory]
     [InlineData("------")]
     [InlineData("+ / - /")]
@@ -386,7 +373,6 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
         Assert.False(Validate(phone: phone).IsValid, $"'{phone}' has no digits but passes the phone rule.");
     }
 
-    // Separators do not count toward the 20-digit limit: 13 digits in 23 characters are fine.
     [Fact]
     public void ProfileValidator_PhoneWithManySeparators_CountsDigitsNotCharacters()
     {
@@ -438,7 +424,6 @@ public class AccountAndReviewEdgeCaseTests : IDisposable
             Email = email, PhoneNumber = phone, FirstName = first, LastName = last
         });
 
-    // A job of "customer" (a new one when null) with an appointment in the given status.
     private async Task<(ApplicationUser Customer, Appointment Appointment)> AddJobAsync(AppointmentStatus status,
         ApplicationUser? customer = null)
     {

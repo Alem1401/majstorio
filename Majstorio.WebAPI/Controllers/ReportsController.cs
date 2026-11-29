@@ -8,7 +8,6 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-// Reports are part of the desktop administration.
 [Authorize(Roles = RoleNames.Administrator)]
 public class ReportsController : ControllerBase
 {

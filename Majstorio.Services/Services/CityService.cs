@@ -86,7 +86,6 @@ public class CityService : ICityService
         if (city == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // Cities that records still point to are deactivated instead, so existing data stays intact.
         var isUsed = await _ctx.TradespersonProfiles.AnyAsync(profile => profile.CityId == city.Id)
             || await _ctx.ServiceRequests.AnyAsync(serviceRequest => serviceRequest.CityId == city.Id)
             || await _ctx.SearchLogs.AnyAsync(log => log.CityId == city.Id);

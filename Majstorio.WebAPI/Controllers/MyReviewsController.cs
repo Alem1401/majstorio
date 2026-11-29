@@ -9,8 +9,6 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("Reviews/mine")]
-// Ratings from the mobile app. A customer sees and creates only reviews of their own completed jobs;
-// moderation of all reviews stays in ReviewsController, which is for administrators.
 [Authorize(Roles = RoleNames.Customer)]
 public class MyReviewsController : ControllerBase
 {

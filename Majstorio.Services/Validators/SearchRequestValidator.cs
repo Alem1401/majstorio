@@ -3,7 +3,6 @@ using Majstorio.Model.Requests;
 
 namespace Majstorio.Services.Validators;
 
-// Paging rules shared by every search request validator.
 public abstract class SearchRequestValidator<T> : AbstractValidator<T> where T : BaseSearchRequest
 {
     protected SearchRequestValidator()

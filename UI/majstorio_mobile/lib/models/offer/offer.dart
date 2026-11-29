@@ -1,17 +1,15 @@
 import 'package:majstorio_mobile/utils/formatters.dart';
 
-// A tradesperson's price and time for a request. Mirrors OfferResponse on the backend.
 class Offer {
-  // The status numbers the API uses for an offer.
   static const int pending = 0;
   static const int accepted = 1;
   static const int withdrawn = 3;
   static const int closed = 4;
   static const Map<int, String> statusNames = {
-    0: 'Na čekanju',
-    1: 'Prihvaćena',
-    3: 'Povučena',
-    4: 'Zatvorena',
+    0: 'Pending',
+    1: 'Accepted',
+    3: 'Withdrawn',
+    4: 'Closed',
   };
 
   final int id;
@@ -24,7 +22,6 @@ class Offer {
   final DateTime proposedStartUtc;
   final int durationMinutes;
   final int status;
-  // Why the offer was closed or withdrawn, when the API gives a reason.
   final String? decisionReason;
 
   Offer({
@@ -41,8 +38,7 @@ class Offer {
     this.decisionReason,
   });
 
-  // An unknown number gets a neutral label, and no action is offered for it.
-  String get statusName => statusNames[status] ?? 'Nepoznato';
+  String get statusName => statusNames[status] ?? 'Unknown';
   bool get isPending => status == pending;
 
   factory Offer.fromJson(Map<String, dynamic> json) {

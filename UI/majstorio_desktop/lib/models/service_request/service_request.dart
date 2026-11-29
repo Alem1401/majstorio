@@ -1,9 +1,7 @@
 import 'package:majstorio_desktop/models/appointment/appointment.dart';
 import 'package:majstorio_desktop/models/offer/offer.dart';
 
-// One row of the request list. Mirrors ServiceRequestResponse on the backend.
 class ServiceRequest {
-  // The status numbers the API uses for a request.
   static const int completed = 3;
   static const int cancelled = 4;
   static const Map<int, String> statusNames = {
@@ -25,7 +23,6 @@ class ServiceRequest {
   final int status;
   final DateTime createdAtUtc;
   final int offerCount;
-  // Null until an offer is accepted.
   final DateTime? appointmentStartUtc;
 
   ServiceRequest({
@@ -45,7 +42,6 @@ class ServiceRequest {
 
   String get statusName => statusNames[status] ?? 'Unknown';
 
-  // A request can be cancelled until it is completed (or already cancelled).
   bool get canBeCancelled => status != completed && status != cancelled;
 
   factory ServiceRequest.fromJson(Map<String, dynamic> json) {
@@ -68,11 +64,9 @@ class ServiceRequest {
   }
 }
 
-// One recorded status change: who, when, from what and to what.
 class StatusHistoryEntry {
   final String changedByName;
   final DateTime changedAtUtc;
-  // Null on the first entry, when the request was created.
   final int? previousStatus;
   final int newStatus;
   final String? note;
@@ -96,11 +90,9 @@ class StatusHistoryEntry {
   }
 }
 
-// Everything the detail screen shows. Mirrors ServiceRequestDetailResponse on the backend.
 class ServiceRequestDetail {
   final ServiceRequest request;
   final List<Offer> offers;
-  // Null until an offer is accepted.
   final Appointment? appointment;
   final List<StatusHistoryEntry> statusHistory;
 

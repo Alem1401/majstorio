@@ -7,7 +7,6 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace Majstorio.WebAPI.Services.Payments;
 
-// Calls the PayPal sandbox REST API. The HttpClient comes from IHttpClientFactory and the settings from .env (PayPal__*).
 public class PayPalClient : IPayPalClient
 {
     private const string Currency = "EUR";
@@ -100,8 +99,6 @@ public class PayPalClient : IPayPalClient
         return response.Id;
     }
 
-    // The same PayPal-Request-Id on a repeated call returns PayPal's first answer,
-    // so a payment is never charged or refunded twice.
     private async Task<T> PostAsync<T>(string path, object body, Guid requestId)
     {
         var token = await GetTokenAsync();
@@ -126,7 +123,6 @@ public class PayPalClient : IPayPalClient
         return result;
     }
 
-    // PayPal tokens last several hours, so one token is kept in the cache until a minute before it expires.
     private async Task<string> GetTokenAsync()
     {
         if (_cache.TryGetValue(TokenCacheKey, out string? cachedToken) && cachedToken != null)
@@ -154,7 +150,6 @@ public class PayPalClient : IPayPalClient
         return result.AccessToken;
     }
 
-    // PayPal expects "120.00": two decimals and a dot.
     private static string ToPayPalAmount(decimal amount)
     {
         return amount.ToString("0.00", CultureInfo.InvariantCulture);

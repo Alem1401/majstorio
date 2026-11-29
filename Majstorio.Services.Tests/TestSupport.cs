@@ -13,7 +13,6 @@ namespace Majstorio.Services.Tests;
 
 internal static class TestSupport
 {
-    // The in-memory provider has no transactions; the services still open one, so that warning is ignored.
     public static MajstorioDbContext NewInMemoryContext() => new(new DbContextOptionsBuilder<MajstorioDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString())
         .ConfigureWarnings(warnings => warnings.Ignore(InMemoryEventId.TransactionIgnoredWarning)).Options);
@@ -28,7 +27,6 @@ internal static class TestSupport
         return new Mapper(config);
     }
 
-    // The same ASP.NET Identity setup the API uses, on top of the test database.
     public static UserManager<ApplicationUser> NewUserManager(MajstorioDbContext ctx)
     {
         var services = new ServiceCollection();
@@ -51,8 +49,6 @@ internal static class TestSupport
     public static CurrentUser As(ApplicationUser user) => new(user.Id, user.Role);
 }
 
-// One city, one category, a customer with an open request and an approved tradesperson who matches it.
-// Names are random, so the same data can also be added to a migrated SQL Server database next to the seed.
 internal sealed class Scenario
 {
     public MajstorioDbContext Ctx { get; }

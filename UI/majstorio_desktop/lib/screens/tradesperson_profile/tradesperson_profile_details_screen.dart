@@ -11,7 +11,6 @@ import 'package:majstorio_desktop/utils/error_message.dart';
 import 'package:majstorio_desktop/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 
-// The admin edits the city and description of a tradesperson profile.
 class TradespersonProfileDetailsScreen extends StatefulWidget {
   const TradespersonProfileDetailsScreen({super.key, required this.toUpdate});
 
@@ -22,7 +21,6 @@ class TradespersonProfileDetailsScreen extends StatefulWidget {
 }
 
 class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDetailsScreen> {
-  // The same limit as ColumnLengths.LongText on the backend.
   static const maxDescriptionLength = 2000;
 
   late TradespersonProfileProvider _profileProvider;
@@ -30,7 +28,6 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
   final _formKey = GlobalKey<FormState>();
   final _description = TextEditingController();
 
-  // Null until the cities are loaded.
   List<City>? cities;
   int? cityId;
 
@@ -49,7 +46,6 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
     super.dispose();
   }
 
-  // Active cities, plus the current one even when it was deactivated.
   void loadCities() async {
     try {
       var response = await _cityProvider.get(CitySearchRequest(pageSize: 100));

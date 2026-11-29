@@ -19,7 +19,6 @@ class TradespersonProfileProvider extends BaseProvider<TradespersonProfile> {
     return response.statusCode;
   }
 
-  // Approving the profile is what gives its user the Tradesperson role.
   Future<int> approve(TradespersonProfile profile) async {
     var response = await http.post(
       Uri.parse("$baseUrl/TradespersonProfiles/${profile.id}/approve"),
@@ -29,7 +28,6 @@ class TradespersonProfileProvider extends BaseProvider<TradespersonProfile> {
     return response.statusCode;
   }
 
-  // An inactive profile is hidden from customers and cannot send offers.
   Future<int> setActive(TradespersonProfile profile, bool isActive) async {
     var response = await http.put(
       Uri.parse("$baseUrl/TradespersonProfiles/${profile.id}/active"),

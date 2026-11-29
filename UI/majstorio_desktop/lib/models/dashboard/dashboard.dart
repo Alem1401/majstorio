@@ -2,7 +2,6 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'dashboard.g.dart';
 
-// The numbers and the two charts of the home screen. Mirrors DashboardResponse on the backend.
 @JsonSerializable(createToJson: false)
 class Dashboard {
   final int activeUserCount;
@@ -27,7 +26,6 @@ class Dashboard {
       _$DashboardFromJson(json);
 }
 
-// One bar of a chart: a name and how many service requests it has.
 @JsonSerializable(createToJson: false)
 class NameCount {
   final String name;

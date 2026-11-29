@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -26,7 +25,6 @@ import 'account_and_review_test.dart' show profileJson;
 import 'screens_test.dart' show app, signInAs;
 import 'test_data.dart';
 
-// Like app() in screens_test.dart, with the login route and the navigator key, so sign-out can navigate.
 Widget appWithLogin(Widget screen) {
   return MultiProvider(
     providers: [
@@ -49,7 +47,6 @@ Widget appWithLogin(Widget screen) {
   );
 }
 
-// A host screen that opens "screen" and remembers what it popped with.
 class _Host extends StatefulWidget {
   const _Host(this.screen);
   final Widget screen;
@@ -79,8 +76,8 @@ class _HostState extends State<_Host> {
 Finder fieldWithLabel(String label) => find.widgetWithText(TextFormField, label);
 
 Future<void> tapSave(WidgetTester tester) async {
-  await tester.ensureVisible(find.text('Spremi'));
-  await tester.tap(find.text('Spremi'));
+  await tester.ensureVisible(find.text('Save'));
+  await tester.tap(find.text('Save'));
   await tester.pumpAndSettle();
 }
 
@@ -88,8 +85,6 @@ void main() {
   setUp(() {
     AuthSession.clear();
   });
-
-  // ---------------- profile edit ----------------
 
   group('profile edit', () {
     testWidgets('409 on save shows the message under the e-mail field', (tester) async {
@@ -101,10 +96,10 @@ void main() {
       await tester.pumpWidget(app(const ProfileEditScreen()));
       await tester.pumpAndSettle();
 
-      await tester.enterText(fieldWithLabel('E-pošta'), 'zauzeto@majstorio.test');
+      await tester.enterText(fieldWithLabel('E-mail'), 'zauzeto@majstorio.test');
       await tapSave(tester);
 
-      expect(find.descendant(of: fieldWithLabel('E-pošta'), matching: find.text('This email is already in use.')),
+      expect(find.descendant(of: fieldWithLabel('E-mail'), matching: find.text('This email is already in use.')),
           findsOneWidget);
       expect(find.byType(ProfileEditScreen), findsOneWidget);
     });
@@ -127,9 +122,9 @@ void main() {
 
       await tapSave(tester);
 
-      expect(find.descendant(of: fieldWithLabel('E-pošta'), matching: find.text('Email must be a valid email address.')),
+      expect(find.descendant(of: fieldWithLabel('E-mail'), matching: find.text('Email must be a valid email address.')),
           findsOneWidget);
-      expect(find.descendant(of: fieldWithLabel('Telefon (nije obavezno)'), matching: find.text('Phone number is wrong.')),
+      expect(find.descendant(of: fieldWithLabel('Phone (optional)'), matching: find.text('Phone number is wrong.')),
           findsOneWidget);
     });
 
@@ -151,7 +146,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tapSave(tester);
-      expect(find.descendant(of: fieldWithLabel('E-pošta'), matching: find.text('This email is already in use.')),
+      expect(find.descendant(of: fieldWithLabel('E-mail'), matching: find.text('This email is already in use.')),
           findsOneWidget);
       await tapSave(tester);
 
@@ -165,10 +160,10 @@ void main() {
       await tester.pumpWidget(app(const ProfileEditScreen()));
       await tester.pumpAndSettle();
 
-      await tester.enterText(fieldWithLabel('Telefon (nije obavezno)'), '(061) 123 456');
+      await tester.enterText(fieldWithLabel('Phone (optional)'), '(061) 123 456');
       await tapSave(tester);
 
-      expect(find.textContaining('Unesite 6 do 20 cifara'), findsOneWidget);
+      expect(find.textContaining('Enter 6 to 20 digits'), findsOneWidget);
       expect(api.calls.where((call) => call.method == 'PUT'), isEmpty);
     });
 
@@ -182,8 +177,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('061 111 222'), findsOneWidget);
 
-      await tester.enterText(fieldWithLabel('Telefon (nije obavezno)'), '   ');
-      await tester.enterText(fieldWithLabel('Ime'), '  Amra  ');
+      await tester.enterText(fieldWithLabel('Phone (optional)'), '   ');
+      await tester.enterText(fieldWithLabel('First name'), '  Amra  ');
       await tapSave(tester);
 
       var put = api.calls.singleWhere((call) => call.method == 'PUT');
@@ -194,21 +189,21 @@ void main() {
     testWidgets('a load error shows retry, and retry fills the form', (tester) async {
       signInAs(AuthSession.customer);
       var fail = true;
-      FakeApi((request) => fail ? jsonResponse({'message': 'Server pao.'}, 500) : jsonResponse(profileJson()));
+      FakeApi((request) => fail ? jsonResponse({'message': 'The server failed.'}, 500) : jsonResponse(profileJson()));
       await tester.pumpWidget(app(const ProfileEditScreen()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Server pao.'), findsOneWidget);
-      expect(find.text('Spremi'), findsNothing);
+      expect(find.text('The server failed.'), findsOneWidget);
+      expect(find.text('Save'), findsNothing);
       fail = false;
-      await tester.tap(find.text('Pokušaj ponovo'));
+      await tester.tap(find.text('Try again'));
       await tester.pumpAndSettle();
 
       expect(find.text('Amra'), findsOneWidget);
-      expect(find.text('Spremi'), findsOneWidget);
+      expect(find.text('Save'), findsOneWidget);
     });
 
-    testWidgets('"Ukloni" asks first; "Ne" keeps the photo, "Da" deletes it', (tester) async {
+    testWidgets('"Remove" asks first; "No" keeps the photo, "Yes" deletes it', (tester) async {
       signInAs(AuthSession.customer);
       var hasPhoto = true;
       var api = FakeApi((request) {
@@ -221,22 +216,22 @@ void main() {
       await tester.pumpWidget(app(const ProfileEditScreen()));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Ukloni'));
+      await tester.tap(find.text('Remove'));
       await tester.pumpAndSettle();
-      expect(find.text('Ukloniti profilnu fotografiju?'), findsOneWidget);
-      await tester.tap(find.text('Ne'));
+      expect(find.text('Remove the profile photo?'), findsOneWidget);
+      await tester.tap(find.text('No'));
       await tester.pumpAndSettle();
       expect(api.calls.where((call) => call.method == 'DELETE'), isEmpty);
 
-      await tester.tap(find.text('Ukloni'));
+      await tester.tap(find.text('Remove'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Da'));
+      await tester.tap(find.text('Yes'));
       await tester.pumpAndSettle();
 
       var delete = api.calls.singleWhere((call) => call.method == 'DELETE');
       expect(delete.url.path, '/Account/photo');
-      expect(find.text('Ukloni'), findsNothing);
-      expect(find.text('Dodaj fotografiju'), findsOneWidget);
+      expect(find.text('Remove'), findsNothing);
+      expect(find.text('Add photo'), findsOneWidget);
     });
 
     testWidgets('typed text survives a photo removal', (tester) async {
@@ -248,27 +243,25 @@ void main() {
       await tester.pumpWidget(app(const ProfileEditScreen()));
       await tester.pumpAndSettle();
 
-      await tester.enterText(fieldWithLabel('Prezime'), 'Novo');
-      await tester.tap(find.text('Ukloni'));
+      await tester.enterText(fieldWithLabel('Last name'), 'New');
+      await tester.tap(find.text('Remove'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Da'));
+      await tester.tap(find.text('Yes'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Novo'), findsOneWidget);
+      expect(find.text('New'), findsOneWidget);
     });
 
-    testWidgets('no "Ukloni" when there is no photo (null or empty)', (tester) async {
+    testWidgets('no "Remove" when there is no photo (null or empty)', (tester) async {
       signInAs(AuthSession.customer);
       FakeApi((request) => jsonResponse({...profileJson(), 'profileImageUrl': ''}));
       await tester.pumpWidget(app(const ProfileEditScreen()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Ukloni'), findsNothing);
-      expect(find.text('Dodaj fotografiju'), findsOneWidget);
+      expect(find.text('Remove'), findsNothing);
+      expect(find.text('Add photo'), findsOneWidget);
     });
   });
-
-  // ---------------- account screen ----------------
 
   group('account screen', () {
     testWidgets('header shows the full name from /Account', (tester) async {
@@ -278,7 +271,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Amra Hadžić'), findsOneWidget);
-      expect(find.text('mobile · Korisnik'), findsOneWidget);
+      expect(find.text('mobile · Customer'), findsOneWidget);
     });
 
     testWidgets('header falls back to the session user name when /Account fails', (tester) async {
@@ -288,20 +281,20 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('test'), findsOneWidget);
-      expect(find.text('test · Majstor'), findsOneWidget);
+      expect(find.text('test · Tradesperson'), findsOneWidget);
     });
 
-    testWidgets('logout: "Ne" keeps the session and sends nothing', (tester) async {
+    testWidgets('logout: "No" keeps the session and sends nothing', (tester) async {
       signInAs(AuthSession.customer);
       var api = FakeApi((request) => jsonResponse(profileJson()));
       await tester.pumpWidget(appWithLogin(const AccountScreen()));
       await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(find.text('Odjava'), 200, scrollable: find.byType(Scrollable).first);
-      await tester.tap(find.text('Odjava'));
+      await tester.scrollUntilVisible(find.text('Sign out'), 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.text('Sign out'));
       await tester.pumpAndSettle();
-      expect(find.text('Da li se želite odjaviti?'), findsOneWidget);
-      await tester.tap(find.text('Ne'));
+      expect(find.text('Do you want to sign out?'), findsOneWidget);
+      await tester.tap(find.text('No'));
       await tester.pumpAndSettle();
 
       expect(api.calls.where((call) => call.url.path == '/Auth/logout'), isEmpty);
@@ -314,7 +307,7 @@ void main() {
       (name: 'token already invalid (401)', status: 401, warns: false),
       (name: 'server error (500)', status: 500, warns: true),
     ]) {
-      testWidgets('logout "Da" when ${scenario.name}: POST, session cleared, login shown', (tester) async {
+      testWidgets('logout "Yes" when ${scenario.name}: POST, session cleared, login shown', (tester) async {
         signInAs(AuthSession.customer);
         var api = FakeApi((request) {
           if (request.url.path == '/Auth/logout') return http.Response('', scenario.status);
@@ -323,10 +316,10 @@ void main() {
         await tester.pumpWidget(appWithLogin(const AccountScreen()));
         await tester.pumpAndSettle();
 
-        await tester.scrollUntilVisible(find.text('Odjava'), 200, scrollable: find.byType(Scrollable).first);
-        await tester.tap(find.text('Odjava'));
+        await tester.scrollUntilVisible(find.text('Sign out'), 200, scrollable: find.byType(Scrollable).first);
+        await tester.tap(find.text('Sign out'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Da'));
+        await tester.tap(find.text('Yes'));
         await tester.pumpAndSettle();
 
         var logout = api.calls.singleWhere((call) => call.url.path == '/Auth/logout');
@@ -336,7 +329,7 @@ void main() {
         expect(AuthSession.userId, isNull);
         expect(find.text('LOGIN SCREEN'), findsOneWidget);
         expect(find.byType(AccountScreen), findsNothing);
-        expect(find.textContaining('server nije potvrdio'), scenario.warns ? findsOneWidget : findsNothing);
+        expect(find.textContaining('server did not confirm'), scenario.warns ? findsOneWidget : findsNothing);
       });
     }
 
@@ -349,19 +342,17 @@ void main() {
       await tester.pumpWidget(appWithLogin(const AccountScreen()));
       await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(find.text('Odjava'), 200, scrollable: find.byType(Scrollable).first);
-      await tester.tap(find.text('Odjava'));
+      await tester.scrollUntilVisible(find.text('Sign out'), 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(find.text('Sign out'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Da'));
+      await tester.tap(find.text('Yes'));
       await tester.pumpAndSettle();
 
       expect(AuthSession.isLoggedIn, isFalse);
       expect(find.text('LOGIN SCREEN'), findsOneWidget);
-      expect(find.text('Odjavljeni ste na uređaju, ali server nije potvrdio odjavu.'), findsOneWidget);
+      expect(find.text('You are signed out on this device, but the server did not confirm the sign out.'), findsOneWidget);
     });
   });
-
-  // ---------------- providers ----------------
 
   group('providers', () {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -399,8 +390,6 @@ void main() {
       );
     });
   });
-
-  // ---------------- NetworkPicture ----------------
 
   group('NetworkPicture', () {
     NetworkImage imageOf(WidgetTester tester) => tester.widget<Image>(find.byType(Image)).image as NetworkImage;
@@ -440,11 +429,7 @@ void main() {
     });
   });
 
-  // ---------------- phone rule = server rule ----------------
-
   group('validators.phone matches the server', () {
-    // The server's MyProfileUpdateRequestValidator rule, written out here as the reference:
-    // allowed characters, at most 32 characters, 6 to 20 digits (separators not counted).
     bool server(String text) =>
         text.length <= 32 &&
         RegExp(r'^\+?[0-9 /-]+$').hasMatch(text) &&
@@ -477,7 +462,6 @@ void main() {
     for (var entry in table.entries) {
       test('"${entry.key}" -> ${entry.value ? "valid" : "invalid"}', () {
         expect(validate.phone(entry.key) == null, entry.value);
-        // The server validates the trimmed-or-empty value the same way the app does.
         var text = entry.key.trim();
         expect(text.isEmpty || server(text), entry.value);
       });
@@ -489,7 +473,6 @@ void main() {
   });
 }
 
-// A connection failure, as the real client throws it.
 class SocketExceptionLike implements Exception {
   const SocketExceptionLike();
 }

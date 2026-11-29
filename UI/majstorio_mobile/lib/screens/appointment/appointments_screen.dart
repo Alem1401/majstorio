@@ -17,12 +17,6 @@ import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:majstorio_mobile/widgets/pager.dart';
 import 'package:provider/provider.dart';
 
-// The signed-in user's appointments (GET /Appointments/mine), newest start first.
-// - default ("Termini"): every status, with a status filter.
-// - active: true ("Aktivne usluge"): only Confirmed and Pending.
-// - history: true ("Historija"): only Completed and Cancelled.
-// An appointment only knows its offer, so the user's offers are loaded too: the offer gives the request
-// (to open it) and the agreed price. If they cannot be loaded, the appointment is still shown, with a retry.
 class AppointmentsScreen extends StatefulWidget {
   const AppointmentsScreen({super.key, this.active = false, this.history = false});
 
@@ -43,7 +37,6 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
   String? error;
   int? status;
 
-  // Offer id -> offer, for the join described above. Null while not loaded.
   Map<int, Offer>? offersById;
   String? offersError;
 
@@ -60,13 +53,13 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     if (widget.history) {
       return {Appointment.completed: names[Appointment.completed]!, Appointment.cancelled: names[Appointment.cancelled]!};
     }
-    return {null: "Svi", ...names};
+    return {null: "All", ...names};
   }
 
   String get title {
-    if (widget.active) return "Aktivne usluge";
-    if (widget.history) return "Historija poslova";
-    return "Termini";
+    if (widget.active) return "Active jobs";
+    if (widget.history) return "Job history";
+    return "Appointments";
   }
 
   @override
@@ -75,7 +68,6 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     _offerProvider = context.read<OfferProvider>();
     _serviceRequestProvider = context.read<ServiceRequestProvider>();
     status = statusChoices.keys.first;
-    // Accepting, cancelling or completing changes appointments.
     _appointmentProvider.addListener(loadAll);
     _offerProvider.addListener(loadAll);
     _serviceRequestProvider.addListener(loadAll);
@@ -139,7 +131,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
   void openRequest(Appointment appointment) {
     var offer = offersById?[appointment.offerId];
     if (offer == null) {
-      showMessage(context, "Zahtjev ovog termina nije pronađen. Osvježite listu.");
+      showMessage(context, "The request of this appointment was not found. Refresh the list.");
       loadOffers();
       return;
     }
@@ -151,7 +143,6 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   Widget buildAppointmentCard(Appointment appointment) {
     var offer = offersById?[appointment.offerId];
-    // The other person: the customer for a tradesperson, the tradesperson for a customer.
     var otherPerson = AuthSession.isTradesperson ? appointment.customerName : appointment.tradespersonName;
 
     return Card(
@@ -196,7 +187,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     if (error != null) return ErrorView(message: error!, onRetry: loadAll);
     if (appointments.isEmpty) {
       return EmptyView(
-        message: widget.history ? "Još nema završenih ni otkazanih poslova." : "Nema termina.",
+        message: widget.history ? "There are no completed or cancelled jobs yet." : "No appointments.",
         icon: Icons.event_busy_outlined,
       );
     }
@@ -208,8 +199,8 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
             child: Card(
               child: ListTile(
                 leading: const Icon(Icons.warning_amber_outlined, color: AppTheme.danger),
-                title: const Text("Cijene i zahtjevi termina nisu učitani."),
-                trailing: TextButton(onPressed: loadOffers, child: const Text("Ponovo")),
+                title: const Text("The prices and requests of the appointments could not be loaded."),
+                trailing: TextButton(onPressed: loadOffers, child: const Text("Retry")),
               ),
             ),
           ),

@@ -25,11 +25,9 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
   late ServiceRequestProvider _provider;
   var requests = <ServiceRequest>[];
 
-  // The choices of the city and category filters: id -> name.
   var cityNames = <int, String>{};
   var categoryNames = <int, String>{};
 
-  // Filters; null means "not set".
   int? status;
   int? cityId;
   int? categoryId;
@@ -40,7 +38,6 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
   var pageSize = 10;
   var totalCount = 0;
 
-  // Sends the page and the filters to the API. Every filter and the pager call this.
   void loadRequests() async {
     var response = await _provider.get(
       ServiceRequestSearchRequest(
@@ -60,7 +57,6 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
     });
   }
 
-  // A changed filter always starts again from the first page.
   void filterRequests() {
     page = 1;
     loadRequests();
@@ -212,7 +208,6 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
                                       color: AppTheme.ink,
                                       tooltip: 'Details',
                                       onPressed: () async {
-                                        // True when the request was cancelled on the detail screen.
                                         var changed = await Navigator.push<bool>(
                                           context,
                                           MaterialPageRoute(

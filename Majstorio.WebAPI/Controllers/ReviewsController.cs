@@ -8,7 +8,6 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-// Review moderation from the desktop app: list and delete only. Customers rate jobs through MyReviewsController.
 [Authorize(Roles = RoleNames.Administrator)]
 public class ReviewsController : ControllerBase
 {

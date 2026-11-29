@@ -11,7 +11,6 @@ public class RefundConfiguration : IEntityTypeConfiguration<Refund>
         builder.Property(refund => refund.Reason).HasMaxLength(ColumnLengths.LongText).IsRequired();
         builder.Property(refund => refund.PayPalRefundId).HasMaxLength(ColumnLengths.ExternalId);
 
-        // One-to-one: a payment can be refunded in full only once.
         builder.HasOne(refund => refund.Payment)
             .WithOne(payment => payment.Refund)
             .HasForeignKey<Refund>(refund => refund.PaymentId)

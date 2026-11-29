@@ -9,7 +9,6 @@ public interface INewsPostService
 
     Task<Result<NewsPostResponse>> GetNewsPostByIdAsync(int id);
 
-    // The author is the signed-in user, read from the token by the controller.
     Task<Result<NewsPostResponse>> CreateNewsPostAsync(int authorId, NewsPostCreateRequest request);
 
     Task<Result> UpdateNewsPostAsync(NewsPostUpdateRequest request);

@@ -6,11 +6,9 @@ import 'package:majstorio_mobile/models/tradesperson_profile/tradesperson_profil
 import 'package:majstorio_mobile/models/tradesperson_profile/tradesperson_profile_upsert_request.dart';
 import 'package:majstorio_mobile/providers/base_provider.dart';
 
-// Tradesperson search and profile. The API returns 404 for a profile the user may not see.
 class TradespersonProfileProvider extends BaseProvider<TradespersonProfile> {
   TradespersonProfileProvider() : super("TradespersonProfiles", TradespersonProfile.fromJson);
 
-  // Counts the searches by category or city. The API remembers them, so the recommendations change.
   final searches = ValueNotifier<int>(0);
 
   @override
@@ -23,7 +21,6 @@ class TradespersonProfileProvider extends BaseProvider<TradespersonProfile> {
     return result;
   }
 
-  // A customer's application; it is not visible to others until an administrator approves it.
   Future<void> insert(TradespersonProfileUpsertRequest request) async {
     await command("POST", "TradespersonProfiles", request.toJson());
   }

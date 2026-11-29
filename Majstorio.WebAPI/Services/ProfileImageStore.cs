@@ -2,9 +2,6 @@ using System.Text.RegularExpressions;
 
 namespace Majstorio.WebAPI.Services;
 
-// Saves profile photos as files in one folder and reads them back.
-// Only JPEG and PNG are accepted, recognised by the first bytes of the file rather than by its name,
-// and each file gets a new random name, so a client cannot choose where a file is written.
 public sealed partial class ProfileImageStore
 {
     public const long MaxBytes = 2 * 1024 * 1024;
@@ -14,7 +11,6 @@ public sealed partial class ProfileImageStore
 
     private readonly string _folder;
 
-    // The folder comes from ProfileImages__Path; by default "uploads/profile-images" next to the API.
     public ProfileImageStore(IConfiguration configuration, IWebHostEnvironment environment)
     {
         var path = configuration["ProfileImages:Path"];
@@ -25,7 +21,6 @@ public sealed partial class ProfileImageStore
 
     public ProfileImageStore(string folder) => _folder = Path.GetFullPath(folder);
 
-    // Returns the new file name, or an error message for the user when the file is not accepted.
     public async Task<(string? FileName, string? Error)> SaveAsync(Stream content, long length)
     {
         if (length <= 0)
@@ -53,7 +48,6 @@ public sealed partial class ProfileImageStore
         return (fileName, null);
     }
 
-    // The file, or null when the name is not one this store created or the file is gone.
     public (string Path, string ContentType)? Find(string fileName)
     {
         if (!FileNamePattern().IsMatch(fileName))
@@ -76,7 +70,6 @@ public sealed partial class ProfileImageStore
     private static bool StartsWith(byte[] bytes, byte[] start)
         => bytes.Length >= start.Length && bytes.AsSpan(0, start.Length).SequenceEqual(start);
 
-    // A 32-character hex name with .jpg or .png: exactly what SaveAsync creates, so no path can be smuggled in.
     [GeneratedRegex("^[0-9a-f]{32}\\.(jpg|png)$")]
     private static partial Regex FileNamePattern();
 }

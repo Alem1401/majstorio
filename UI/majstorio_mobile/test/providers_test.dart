@@ -12,14 +12,12 @@ import 'package:majstorio_mobile/utils/error_message.dart';
 
 import 'test_data.dart';
 
-// A token whose middle part holds {"sub":"5","unique_name":"mobile"}.
 String fakeToken() {
   var payload = base64Url.encode(utf8.encode(json.encode({'sub': '5', 'unique_name': 'mobile'}))).replaceAll('=', '');
   return 'header.$payload.signature';
 }
 
 void main() {
-  // The 401 handling uses the app's navigator key, which needs the Flutter binding.
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
@@ -80,7 +78,7 @@ void main() {
 
     expect(
       () => ServiceRequestProvider().getById(1),
-      throwsA(isA<ApiException>().having((e) => e.message, 'message', 'Nemate dozvolu za ovu radnju.')),
+      throwsA(isA<ApiException>().having((e) => e.message, 'message', 'You are not allowed to do this.')),
     );
   });
 
@@ -89,7 +87,7 @@ void main() {
 
     expect(
       () => ServiceRequestProvider().cancel(1, null),
-      throwsA(isA<ApiException>().having((e) => e.message, 'message', contains('Osvježite podatke'))),
+      throwsA(isA<ApiException>().having((e) => e.message, 'message', contains('Refresh the data'))),
     );
   });
 
@@ -134,7 +132,7 @@ void main() {
 
     var message = await AuthProvider().login('mobile', 'wrong');
 
-    expect(message, 'Pogrešno korisničko ime ili lozinka.');
+    expect(message, 'Wrong user name or password.');
     expect(AuthSession.isLoggedIn, isFalse);
   });
 }

@@ -8,7 +8,6 @@ namespace Majstorio.Services.Tests;
 
 public class EntityNavigationTests
 {
-    // The only parent-child pairs where deleting the parent removes the children.
     private static readonly HashSet<(string Dependent, string Property)> CascadingForeignKeys =
     [
         (nameof(TradespersonService), nameof(TradespersonService.TradespersonProfileId)),
@@ -142,7 +141,6 @@ public class EntityNavigationTests
         Assert.Equal(customer.Id, loadedReview.CustomerId);
     }
 
-    // The relationships of the Identity tables (claims, logins, tokens) are defined by ASP.NET Identity.
     private static IEnumerable<IForeignKey> ApplicationForeignKeys(MajstorioDbContext ctx) =>
         ctx.Model.GetEntityTypes()
             .Where(entity => entity.ClrType.Namespace != "Microsoft.AspNetCore.Identity")

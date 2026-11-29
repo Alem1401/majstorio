@@ -2,14 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:majstorio_mobile/constants.dart';
 import 'package:majstorio_mobile/theme/app_theme.dart';
 
-// Small building blocks used by many screens.
-
-// A labeled status, for example "Na čekanju" on an offer.
 class StatusChip extends StatelessWidget {
   const StatusChip(this.label, {super.key, this.highlighted = false});
 
   final String label;
-  // Gold background for states that need the user's attention.
   final bool highlighted;
 
   @override
@@ -33,7 +29,6 @@ class StatusChip extends StatelessWidget {
   }
 }
 
-// One line of a detail card: icon, label and value, for example the city of a request.
 class InfoRow extends StatelessWidget {
   const InfoRow({super.key, required this.icon, required this.label, required this.value});
 
@@ -66,7 +61,6 @@ class InfoRow extends StatelessWidget {
   }
 }
 
-// The heading of a section inside a screen: "Ponude", "Historija statusa"...
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.text, {super.key});
 
@@ -84,8 +78,6 @@ class SectionTitle extends StatelessWidget {
   }
 }
 
-// The header at the top of a form card: icon in a gold box, title and a short explanation.
-// The same header the desktop app uses on its details screens.
 class FormHeader extends StatelessWidget {
   const FormHeader({super.key, required this.icon, required this.title, required this.subtitle});
 
@@ -124,7 +116,6 @@ class FormHeader extends StatelessWidget {
   }
 }
 
-// A picture from the API or the web. Shows an icon when there is no URL or the picture cannot be loaded.
 class NetworkPicture extends StatelessWidget {
   const NetworkPicture({
     super.key,
@@ -138,7 +129,6 @@ class NetworkPicture extends StatelessWidget {
   final String? url;
   final double size;
   final IconData icon;
-  // Set both for a picture that is not square (a news image).
   final double? width;
   final double? height;
 
@@ -156,7 +146,6 @@ class NetworkPicture extends StatelessWidget {
     if (link == null || link.isEmpty) {
       return ClipRRect(borderRadius: BorderRadius.circular(12), child: fallback);
     }
-    // A photo uploaded to the API has a relative address ("Account/photos/...") and needs the token.
     var isApiPhoto = !link.startsWith("http://") && !link.startsWith("https://");
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
@@ -172,7 +161,6 @@ class NetworkPicture extends StatelessWidget {
   }
 }
 
-// A small icon with a short text next to it, for the details on list cards (city, date, price).
 class IconText extends StatelessWidget {
   const IconText(this.icon, this.text, {super.key});
 

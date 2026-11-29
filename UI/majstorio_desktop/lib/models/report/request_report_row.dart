@@ -2,10 +2,8 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'request_report_row.g.dart';
 
-// One line of the service requests report. Mirrors RequestReportRowResponse on the backend.
 @JsonSerializable(createToJson: false)
 class RequestReportRow {
-  // The status numbers the API uses for a service request.
   static const Map<int, String> statusNames = {
     0: 'Created',
     1: 'Offer accepted',

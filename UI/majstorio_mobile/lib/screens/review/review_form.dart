@@ -33,9 +33,7 @@ class _ReviewFormState extends State<ReviewForm> {
 
   final commentController = TextEditingController();
   final key = GlobalKey<FormState>();
-  // Null until the user picks a grade, so nobody sends one by accident.
   int? rating;
-  // True while the rating is being sent, so it cannot be sent twice.
   var isSaving = false;
 
   Future<void> save() async {
@@ -43,7 +41,7 @@ class _ReviewFormState extends State<ReviewForm> {
 
     var confirmed = await showConfirmDialog(
       context,
-      "Poslati ocjenu $rating/5? Ocjena se kasnije ne može mijenjati.",
+      "Send the rating $rating/5? It cannot be changed later.",
     );
     if (!confirmed || !mounted) return;
 
@@ -61,13 +59,13 @@ class _ReviewFormState extends State<ReviewForm> {
       );
       if (!mounted) return;
       if (status == 200) {
-        showMessage(context, "Hvala! Ocjena je spremljena.");
+        showMessage(context, "Thank you! The rating was saved.");
         Navigator.pop(context, true);
         return;
       }
       showMessage(
         context,
-        status == 409 ? "Ovaj posao je već ocijenjen." : "Ocjena nije spremljena. Pokušajte ponovo.",
+        status == 409 ? "This job was already rated." : "The rating was not saved. Try again.",
       );
     } catch (e) {
       if (!mounted) return;
@@ -81,7 +79,7 @@ class _ReviewFormState extends State<ReviewForm> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Ocijeni",
+      title: "Rate",
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -92,38 +90,38 @@ class _ReviewFormState extends State<ReviewForm> {
               const SizedBox(height: 16),
               DropdownButtonFormField<int>(
                 initialValue: rating,
-                decoration: const InputDecoration(labelText: "Vaša ocjena"),
+                decoration: const InputDecoration(labelText: "Your rating"),
                 items: const [
-                  DropdownMenuItem(value: 1, child: Text("1 - Loše")),
-                  DropdownMenuItem(value: 2, child: Text("2 - Slabo")),
-                  DropdownMenuItem(value: 3, child: Text("3 - Dobro")),
-                  DropdownMenuItem(value: 4, child: Text("4 - Vrlo dobro")),
-                  DropdownMenuItem(value: 5, child: Text("5 - Odlično")),
+                  DropdownMenuItem(value: 1, child: Text("1 - Poor")),
+                  DropdownMenuItem(value: 2, child: Text("2 - Fair")),
+                  DropdownMenuItem(value: 3, child: Text("3 - Good")),
+                  DropdownMenuItem(value: 4, child: Text("4 - Very good")),
+                  DropdownMenuItem(value: 5, child: Text("5 - Excellent")),
                 ],
                 onChanged: (value) {
                   setState(() {
                     rating = value;
                   });
                 },
-                validator: (value) => value == null ? "Odaberite ocjenu" : null,
+                validator: (value) => value == null ? "Choose a rating" : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: commentController,
                 maxLines: 4,
                 maxLength: 2000,
-                decoration: const InputDecoration(labelText: "Komentar (nije obavezno)"),
+                decoration: const InputDecoration(labelText: "Comment (optional)"),
               ),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: isSaving ? null : save,
-                child: Text(isSaving ? "Slanje..." : "Pošalji ocjenu"),
+                child: Text(isSaving ? "Sending..." : "Send rating"),
               ),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text("Odustani"),
+                child: const Text("Cancel"),
               ),
             ],
           ),

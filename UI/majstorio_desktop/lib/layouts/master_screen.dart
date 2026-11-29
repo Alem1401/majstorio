@@ -16,7 +16,6 @@ import 'package:majstorio_desktop/screens/payment/payments_screen.dart';
 import 'package:majstorio_desktop/providers/auth/auth_provider.dart';
 import 'package:provider/provider.dart';
 
-// The frame shared by every admin screen: top bar, menu and the content of the screen.
 class MasterScreen extends StatelessWidget {
   const MasterScreen({super.key, required this.title, required this.child});
 
@@ -161,7 +160,6 @@ class MasterScreen extends StatelessWidget {
               onPressed: () async {
                 var navigator = Navigator.of(context);
                 await context.read<AuthProvider>().logout();
-                // Removes every open screen, so "back" cannot return to them.
                 navigator.pushNamedAndRemoveUntil(loginRoute, (route) => false);
               },
             ),
@@ -170,7 +168,6 @@ class MasterScreen extends StatelessWidget {
       ),
       appBar: AppBar(
         title: Text(title),
-        // With a previous screen, "Back" is shown next to the menu; otherwise only the menu.
         leadingWidth: Navigator.canPop(context) ? 100 : null,
         leading: Navigator.canPop(context)
             ? const Row(children: [BackButton(), DrawerButton()])

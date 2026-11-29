@@ -31,6 +31,4 @@ class CityProvider extends BaseProvider<City>{
     checkUnauthorized(response);
     return response.statusCode;
   }
-
-  
 }

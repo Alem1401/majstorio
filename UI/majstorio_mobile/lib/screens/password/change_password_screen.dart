@@ -8,8 +8,6 @@ import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 
-// The signed-in user's own password: the old one is required.
-// The API signs the user out everywhere afterwards, so the app returns to the login screen.
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
 
@@ -50,13 +48,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     try {
       await _authProvider.changePassword(_oldPassword.text, _newPassword.text);
       if (!mounted) return;
-      showMessage(context, "Lozinka je promijenjena. Prijavite se novom lozinkom.");
+      showMessage(context, "The password was changed. Sign in with the new password.");
       Navigator.pushNamedAndRemoveUntil(context, loginRoute, (route) => false);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
         isSaving = false;
-        // 400 here means the old password is wrong: show it under that field.
         if (e.statusCode == 400) oldPasswordError = e.message;
       });
       key.currentState?.validate();
@@ -67,7 +64,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Promjena lozinke",
+      title: "Change password",
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
@@ -80,8 +77,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 children: [
                   const FormHeader(
                     icon: Icons.lock_outline,
-                    title: "Promjena lozinke",
-                    subtitle: "Nakon promjene ponovo se prijavljujete.",
+                    title: "Change password",
+                    subtitle: "You will sign in again after the change.",
                   ),
                   const SizedBox(height: 24),
                   const Divider(),
@@ -89,9 +86,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   TextFormField(
                     controller: _oldPassword,
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: "Stara lozinka", prefixIcon: Icon(Icons.lock_outline)),
+                    decoration: const InputDecoration(labelText: "Old password", prefixIcon: Icon(Icons.lock_outline)),
                     validator: (value) {
-                      if (value == null || value.isEmpty) return "Stara lozinka je obavezna";
+                      if (value == null || value.isEmpty) return "Old password is required";
                       return oldPasswordError;
                     },
                   ),
@@ -99,11 +96,11 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   TextFormField(
                     controller: _newPassword,
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: "Nova lozinka", prefixIcon: Icon(Icons.lock_reset)),
+                    decoration: const InputDecoration(labelText: "New password", prefixIcon: Icon(Icons.lock_reset)),
                     validator: (value) {
                       var error = validate.password(value);
                       if (error != null) return error;
-                      if (value == _oldPassword.text) return "Nova lozinka mora biti različita od stare";
+                      if (value == _oldPassword.text) return "The new password must be different from the old one";
                       return null;
                     },
                   ),
@@ -111,8 +108,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   TextFormField(
                     controller: _confirmPassword,
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: "Ponovite novu lozinku", prefixIcon: Icon(Icons.lock_reset)),
-                    validator: (value) => value != _newPassword.text ? "Lozinke se ne podudaraju" : null,
+                    decoration: const InputDecoration(labelText: "Repeat the new password", prefixIcon: Icon(Icons.lock_reset)),
+                    validator: (value) => value != _newPassword.text ? "The passwords do not match" : null,
                   ),
                   const SizedBox(height: 24),
                   SizedBox(
@@ -120,7 +117,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     child: ElevatedButton.icon(
                       onPressed: isSaving ? null : save,
                       icon: const Icon(Icons.check),
-                      label: Text(isSaving ? "Spremanje..." : "Spremi"),
+                      label: Text(isSaving ? "Saving..." : "Save"),
                     ),
                   ),
                 ],

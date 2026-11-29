@@ -21,13 +21,11 @@ public class AppointmentsController : ControllerBase
         _resultMapper = resultMapper;
     }
 
-    // Administrative overview for the desktop app.
     [Authorize(Roles = RoleNames.Administrator)]
     [HttpGet]
     public async Task<IActionResult> Get([FromQuery] AppointmentSearchRequest search)
         => _resultMapper.Map(await _appointmentService.GetAppointmentsAsync(search));
 
-    // Appointments of the signed-in customer's requests, or of the jobs assigned to the signed-in tradesperson.
     [HttpGet("mine")]
     public async Task<IActionResult> GetMine([FromQuery] AppointmentSearchRequest search)
         => _resultMapper.Map(await _appointmentService.GetMyAppointmentsAsync(User.ToCurrentUser(), search));

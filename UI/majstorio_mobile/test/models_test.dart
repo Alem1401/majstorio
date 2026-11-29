@@ -25,12 +25,12 @@ void main() {
     expect(detail.statusHistory.map((entry) => entry.id), [1, 2, 3]);
     expect(detail.acceptedOffer?.price, 80);
     expect(detail.pendingOffers, isEmpty);
-    expect(detail.appointment?.statusName, 'Potvrđen');
+    expect(detail.appointment?.statusName, 'Confirmed');
   });
 
   test('an unknown status gets a neutral label and no action', () {
     var request = ServiceRequest.fromJson(requestJson(status: 9));
-    expect(request.statusName, 'Nepoznato');
+    expect(request.statusName, 'Unknown');
     expect(request.canBeCancelled, isFalse);
   });
 
@@ -52,7 +52,7 @@ void main() {
   });
 
   test('money and durations are shown in the app format', () {
-    expect(formatMoney(120.5), '120,50 €');
+    expect(formatMoney(120.5), '120.50 €');
     expect(formatDuration(90), '1 h 30 min');
     expect(formatDuration(45), '45 min');
     expect(toApiDate(DateTime.utc(2026, 11, 21, 10)), '2026-11-21T10:00:00.000Z');

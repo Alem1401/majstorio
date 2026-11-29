@@ -2,20 +2,18 @@ import 'package:majstorio_mobile/models/appointment/appointment.dart';
 import 'package:majstorio_mobile/models/offer/offer.dart';
 import 'package:majstorio_mobile/utils/formatters.dart';
 
-// One row of the request list. Mirrors ServiceRequestResponse on the backend.
 class ServiceRequest {
-  // The status numbers the API uses for a request.
   static const int created = 0;
   static const int offerAccepted = 1;
   static const int appointmentConfirmed = 2;
   static const int completed = 3;
   static const int cancelled = 4;
   static const Map<int, String> statusNames = {
-    0: 'Kreiran',
-    1: 'Ponuda prihvaćena',
-    2: 'Termin potvrđen',
-    3: 'Završen',
-    4: 'Otkazan',
+    0: 'Created',
+    1: 'Offer accepted',
+    2: 'Appointment confirmed',
+    3: 'Completed',
+    4: 'Cancelled',
   };
 
   final int id;
@@ -25,7 +23,6 @@ class ServiceRequest {
   final String cityName;
   final int serviceCategoryId;
   final String serviceCategoryName;
-  // Set when the customer sent the request to one chosen tradesperson.
   final int? targetTradespersonProfileId;
   final String description;
   final String? address;
@@ -51,11 +48,9 @@ class ServiceRequest {
     required this.createdAtUtc,
   });
 
-  // An unknown number gets a neutral label, and no action is offered for it.
-  String get statusName => statusNames[status] ?? 'Nepoznato';
+  String get statusName => statusNames[status] ?? 'Unknown';
   bool get isKnownStatus => statusNames.containsKey(status);
 
-  // Completed and Cancelled are final: nothing can change the request any more.
   bool get isFinished => status == completed || status == cancelled;
   bool get canBeCancelled => isKnownStatus && !isFinished;
 
@@ -79,12 +74,10 @@ class ServiceRequest {
   }
 }
 
-// One recorded status change: who, when, from what and to what.
 class StatusHistoryEntry {
   final int id;
   final String changedByName;
   final DateTime changedAtUtc;
-  // Null on the first entry, when the request was created.
   final int? previousStatus;
   final int newStatus;
   final String? note;
@@ -98,7 +91,7 @@ class StatusHistoryEntry {
     this.note,
   });
 
-  String get newStatusName => ServiceRequest.statusNames[newStatus] ?? 'Nepoznato';
+  String get newStatusName => ServiceRequest.statusNames[newStatus] ?? 'Unknown';
 
   factory StatusHistoryEntry.fromJson(Map<String, dynamic> json) {
     return StatusHistoryEntry(
@@ -112,12 +105,9 @@ class StatusHistoryEntry {
   }
 }
 
-// Everything the detail screen shows. Mirrors ServiceRequestDetailResponse on the backend.
-// A customer sees all offers on their request; a tradesperson sees only their own.
 class ServiceRequestDetail {
   final ServiceRequest request;
   final List<Offer> offers;
-  // Null until an offer is accepted.
   final Appointment? appointment;
   final List<StatusHistoryEntry> statusHistory;
 
@@ -128,7 +118,6 @@ class ServiceRequestDetail {
     required this.statusHistory,
   });
 
-  // The offer the customer accepted; it holds the agreed price.
   Offer? get acceptedOffer {
     for (var offer in offers) {
       if (offer.status == Offer.accepted) return offer;
@@ -142,7 +131,6 @@ class ServiceRequestDetail {
     var history = ((json['statusHistory'] ?? []) as List)
         .map((entry) => StatusHistoryEntry.fromJson(entry))
         .toList();
-    // The server's order: two changes can share a timestamp, so the id decides.
     history.sort((a, b) => a.id.compareTo(b.id));
     return ServiceRequestDetail(
       request: ServiceRequest.fromJson(json),

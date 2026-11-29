@@ -1,6 +1,4 @@
-// Mirrors PaymentResponse on the backend.
 class Payment {
-  // The status numbers the API uses for a payment.
   static const int paid = 1;
   static const Map<int, String> statusNames = {
     0: 'Pending',
@@ -35,7 +33,6 @@ class Payment {
       id: json['id'],
       customerName: json['customerName'] ?? '',
       tradespersonName: json['tradespersonName'] ?? '',
-      // The refund is always the amount PayPal captured, so that is the amount shown once it is known.
       amount: ((json['capturedAmount'] ?? json['amount']) as num).toDouble(),
       status: json['status'],
       paidAtUtc: json['paidAtUtc'] == null ? null : DateTime.parse(json['paidAtUtc']),

@@ -2,7 +2,6 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'user.g.dart';
 
-// Read only: what is sent is a separate *UpsertRequest.
 @JsonSerializable(createToJson: false)
 class User {
   final int id;
@@ -13,7 +12,6 @@ class User {
   final String lastName;
   final String? profileImageUrl;
   final bool isActive;
-  // Customer, Tradesperson or Administrator.
   final String? role;
 
   User({

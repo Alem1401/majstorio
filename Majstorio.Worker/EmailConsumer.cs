@@ -6,7 +6,6 @@ using RabbitMQ.Client;
 
 namespace Majstorio.Worker;
 
-// Listens on the e-mail queue and sends every message through the SMTP server from .env.
 public sealed class EmailConsumer : QueueConsumer
 {
     private readonly ILogger<EmailConsumer> _logger;
@@ -30,7 +29,6 @@ public sealed class EmailConsumer : QueueConsumer
 
     protected override string QueueName => Setting("RabbitMq:EmailQueue");
 
-    // Must match the routing key the API publishes with.
     protected override string RoutingKey => "email";
 
     protected override async Task HandleAsync(byte[] body, IChannel channel, CancellationToken stoppingToken)

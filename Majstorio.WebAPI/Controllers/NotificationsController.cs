@@ -8,7 +8,6 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-// Every signed-in user sees only their own notifications; who that is comes from the token.
 [Authorize]
 public class NotificationsController : ControllerBase
 {

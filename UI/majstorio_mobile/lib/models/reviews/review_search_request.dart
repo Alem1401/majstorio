@@ -1,6 +1,5 @@
 import 'package:majstorio_mobile/models/base_search_request.dart';
 
-// Filters for GET /Reviews/mine.
 class ReviewSearchRequest extends BaseSearchRequest {
   ReviewSearchRequest({super.page, super.pageSize, this.appointmentId});
 

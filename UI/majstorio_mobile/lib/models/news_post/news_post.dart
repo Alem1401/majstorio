@@ -1,6 +1,5 @@
 import 'package:majstorio_mobile/utils/formatters.dart';
 
-// A news article. Mirrors NewsPostResponse on the backend.
 class NewsPost {
   final int id;
   final String title;

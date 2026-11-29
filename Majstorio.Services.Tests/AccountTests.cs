@@ -12,7 +12,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Registration, password change and password reset.
 public class AccountTests : IDisposable
 {
     private const string Password = "Correct-Horse-1";
@@ -40,7 +39,6 @@ public class AccountTests : IDisposable
     [Fact]
     public async Task Register_AlwaysCreatesACustomer_EvenWhenTheBodyAsksForAnotherRole()
     {
-        // The body is read the same way the API reads it; the request type has no role to bind to.
         var request = JsonSerializer.Deserialize<UserCreateRequest>(
             """
             {"userName":"ana","email":"ana@majstorio.test","password":"Correct-Horse-1",
@@ -101,7 +99,6 @@ public class AccountTests : IDisposable
     {
         var user = await RegisterAsync("ana");
         var token = await RequestTokenAsync(user.Email);
-        // Only a hash of the token is stored, with an expiry a few minutes ahead.
         Assert.NotEqual(token, user.PasswordResetTokenHash);
         Assert.InRange(user.PasswordResetTokenExpiresAtUtc!.Value, DateTime.UtcNow, DateTime.UtcNow.AddMinutes(16));
         var reset = new Majstorio.Model.Requests.Auth.ResetPasswordRequest { Email = user.Email, Token = token, NewPassword = NewPassword };
@@ -163,7 +160,6 @@ public class AccountTests : IDisposable
         Assert.Empty(_publisher.Emails);
     }
 
-    // The token only leaves the server by e-mail, so the test reads it from the sent message.
     private async Task<string> RequestTokenAsync(string email)
     {
         Assert.True((await _auth.CreatePasswordResetTokenAsync(new() { Email = email })).IsSuccess);

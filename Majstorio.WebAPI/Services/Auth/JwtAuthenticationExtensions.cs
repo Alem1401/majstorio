@@ -10,7 +10,6 @@ namespace Majstorio.WebAPI.Services.Auth;
 
 public static class JwtAuthenticationExtensions
 {
-    // Registers token creation and validation from the Jwt__* configuration in one place.
     public static IServiceCollection AddJwtAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<JwtOptions>()
@@ -25,7 +24,6 @@ public static class JwtAuthenticationExtensions
             {
                 var jwt = jwtOptions.Value;
 
-                // Keep the claim names exactly as JwtTokenService writes them.
                 bearer.MapInboundClaims = false;
                 bearer.TokenValidationParameters = new TokenValidationParameters
                 {
@@ -44,7 +42,6 @@ public static class JwtAuthenticationExtensions
                 bearer.Events = new JwtBearerEvents
                 {
                     OnTokenValidated = RejectOutdatedTokenAsync,
-                    // The hub connection cannot send an Authorization header, so its token comes in the query string.
                     OnMessageReceived = context =>
                     {
                         var token = context.Request.Query["access_token"];
@@ -59,7 +56,6 @@ public static class JwtAuthenticationExtensions
         return services;
     }
 
-    // A signed, unexpired token is still refused after logout or deactivation.
     private static async Task RejectOutdatedTokenAsync(TokenValidatedContext context)
     {
         var principal = context.Principal;

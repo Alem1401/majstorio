@@ -16,7 +16,6 @@ import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 
-// The "Profil" tab: who is signed in (photo and name), profile editing, history, news, password change and sign out.
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
 
@@ -31,7 +30,6 @@ class _AccountScreenState extends State<AccountScreen> {
   @override
   void initState() {
     _accountProvider = context.read<AccountProvider>();
-    // A saved profile or a new photo shows here right away.
     _accountProvider.addListener(loadProfile);
     loadProfile();
     super.initState();
@@ -43,7 +41,6 @@ class _AccountScreenState extends State<AccountScreen> {
     super.dispose();
   }
 
-  // The header falls back to the user name from the token when the profile cannot be loaded.
   Future<void> loadProfile() async {
     try {
       var result = await _accountProvider.getMine();
@@ -52,30 +49,28 @@ class _AccountScreenState extends State<AccountScreen> {
         profile = result;
       });
     } catch (e) {
-      // Keep the fallback header.
+      return;
     }
   }
 
-  String get roleName => AuthSession.isTradesperson ? "Majstor" : "Korisnik";
+  String get roleName => AuthSession.isTradesperson ? "Tradesperson" : "Customer";
 
   void open(BuildContext context, Widget screen) {
     Navigator.push(context, MaterialPageRoute(builder: (context) => screen));
   }
 
   void signOut(BuildContext context) async {
-    var confirmed = await showConfirmDialog(context, "Da li se želite odjaviti?");
+    var confirmed = await showConfirmDialog(context, "Do you want to sign out?");
     if (!confirmed || !context.mounted) return;
 
     var navigator = Navigator.of(context);
     var messenger = ScaffoldMessenger.of(context);
     var serverConfirmed = await context.read<AuthProvider>().logout();
     if (!serverConfirmed) {
-      // Signed out on the phone, but the server could not be told.
       messenger.showSnackBar(
-        const SnackBar(content: Text("Odjavljeni ste na uređaju, ali server nije potvrdio odjavu.")),
+        const SnackBar(content: Text("You are signed out on this device, but the server did not confirm the sign out.")),
       );
     }
-    // Removes every open screen, so "back" cannot return to them.
     navigator.pushNamedAndRemoveUntil(loginRoute, (route) => false);
   }
 
@@ -92,7 +87,7 @@ class _AccountScreenState extends State<AccountScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Profil",
+      title: "Profile",
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -127,33 +122,33 @@ class _AccountScreenState extends State<AccountScreen> {
           Card(
             child: Column(
               children: [
-                tile(Icons.edit_outlined, "Uredi profil", () {
+                tile(Icons.edit_outlined, "Edit profile", () {
                   open(context, const ProfileEditScreen());
                 }),
                 const Divider(),
                 if (AuthSession.isCustomer) ...[
-                  tile(Icons.history, "Historija zahtjeva", () {
+                  tile(Icons.history, "Request history", () {
                     open(context, const ServiceRequestsScreen(history: true));
                   }),
                   const Divider(),
-                  tile(Icons.event_outlined, "Moji termini", () {
+                  tile(Icons.event_outlined, "My appointments", () {
                     open(context, const AppointmentsScreen());
                   }),
                   const Divider(),
-                  tile(Icons.handyman_outlined, "Postani majstor", () {
+                  tile(Icons.handyman_outlined, "Become a tradesperson", () {
                     open(context, const TradespersonApplicationScreen());
                   }),
                 ],
                 if (AuthSession.isTradesperson)
-                  tile(Icons.history, "Historija poslova", () {
+                  tile(Icons.history, "Job history", () {
                     open(context, const AppointmentsScreen(history: true));
                   }),
                 const Divider(),
-                tile(Icons.article_outlined, "Novosti", () {
+                tile(Icons.article_outlined, "News", () {
                   open(context, const NewsPostScreen());
                 }),
                 const Divider(),
-                tile(Icons.lock_outline, "Promjena lozinke", () {
+                tile(Icons.lock_outline, "Change password", () {
                   open(context, const ChangePasswordScreen());
                 }),
               ],
@@ -161,7 +156,7 @@ class _AccountScreenState extends State<AccountScreen> {
           ),
           const SizedBox(height: 16),
           Card(
-            child: tile(Icons.logout, "Odjava", () => signOut(context), color: AppTheme.danger),
+            child: tile(Icons.logout, "Sign out", () => signOut(context), color: AppTheme.danger),
           ),
         ],
       ),

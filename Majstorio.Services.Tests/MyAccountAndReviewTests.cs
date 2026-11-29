@@ -14,7 +14,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// The mobile app's own-account and rating actions: who may do what, and what is stored.
 public class MyAccountAndReviewTests : IDisposable
 {
     private readonly MajstorioDbContext _ctx = TestSupport.NewInMemoryContext();
@@ -174,7 +173,6 @@ public class MyAccountAndReviewTests : IDisposable
         }
     }
 
-    // A finished or running job: customer -> request -> offer -> appointment.
     private async Task<(ApplicationUser Customer, Appointment Appointment)> AddJobAsync(AppointmentStatus status)
     {
         var customer = TestSupport.NewUser();

@@ -2,9 +2,6 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-// A failed API call. The screen shows "message"; "statusCode" tells it what kind of failure it was
-// (for example 409 = the record changed in the meantime, so the screen reloads it).
-// "fieldErrors" holds the validation errors per field, so a form can show them under the right input.
 class ApiException implements Exception {
   ApiException(this.statusCode, this.message, {this.fieldErrors = const {}});
 
@@ -16,8 +13,6 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-// Turns a failed answer into a sentence for the user.
-// The API sends { "message": "..." } for business errors and { "errors": { "Field": ["..."] } } for validation.
 String errorMessage(http.Response response) {
   try {
     var body = json.decode(response.body);
@@ -34,12 +29,11 @@ String errorMessage(http.Response response) {
       }
     }
   } catch (e) {
-    // Empty or non-JSON body (401/403 have none): fall back to the status below.
+    return statusMessage(response.statusCode);
   }
   return statusMessage(response.statusCode);
 }
 
-// The validation errors of a 400 answer, keyed by field name in camelCase ("price", "desiredStartUtc").
 Map<String, String> fieldErrors(http.Response response) {
   try {
     var body = json.decode(response.body);
@@ -53,22 +47,21 @@ Map<String, String> fieldErrors(http.Response response) {
       return result;
     }
   } catch (e) {
-    // No field errors in this answer.
+    return {};
   }
   return {};
 }
 
 String statusMessage(int statusCode) {
-  if (statusCode == 400) return "Uneseni podaci nisu ispravni.";
-  if (statusCode == 401) return "Sesija je istekla. Prijavite se ponovo.";
-  if (statusCode == 403) return "Nemate dozvolu za ovu radnju.";
-  if (statusCode == 404) return "Zapis nije dostupan.";
-  if (statusCode == 409) return "Podaci su se u međuvremenu promijenili. Osvježite i pokušajte ponovo.";
-  if (statusCode == 413) return "Datoteka je prevelika.";
-  return "Došlo je do greške na serveru. Pokušajte ponovo.";
+  if (statusCode == 400) return "The entered data is not valid.";
+  if (statusCode == 401) return "Your session has expired. Please sign in again.";
+  if (statusCode == 403) return "You are not allowed to do this.";
+  if (statusCode == 404) return "The record is not available.";
+  if (statusCode == 409) return "The data has changed in the meantime. Refresh and try again.";
+  if (statusCode == 413) return "The file is too large.";
+  return "Something went wrong on the server. Try again.";
 }
 
-// The text to show for any error caught in a screen.
 String exceptionText(Object error) {
   if (error is ApiException) return error.message;
   var text = error.toString();

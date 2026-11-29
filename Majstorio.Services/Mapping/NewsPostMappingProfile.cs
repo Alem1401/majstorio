@@ -11,7 +11,6 @@ public class NewsPostMappingProfile : IRegister
     {
         config.NewConfig<NewsPost, NewsPostResponse>();
 
-        // AuthorId is set by the service from the token; an update leaves it as it is.
         config.NewConfig<NewsPostCreateRequest, NewsPost>()
             .Ignore(destination => destination.Id)
             .Ignore(destination => destination.AuthorId)

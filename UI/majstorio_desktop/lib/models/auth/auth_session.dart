@@ -1,4 +1,3 @@
-// The signed-in administrator. Kept only in memory, so closing the app signs out.
 class AuthSession {
   static String? token;
   static String? role;

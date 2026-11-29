@@ -6,7 +6,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Guards the attributes that decide who may call the endpoints of the request, offer and appointment flow.
 public class ControllerAuthorizationTests
 {
     [Theory]
@@ -109,7 +108,6 @@ public class ControllerAuthorizationTests
         Assert.Equal(role, controller.GetMethod(action)!.GetCustomAttribute<AuthorizeAttribute>()!.Roles);
     }
 
-    // Only customers rate jobs; the account endpoints are for every signed-in user, whatever the role.
     [Fact]
     public void CustomerReviews_AreForCustomers_AndTheAccountIsForAnySignedInUser()
     {

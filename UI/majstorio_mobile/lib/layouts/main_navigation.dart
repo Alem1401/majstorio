@@ -21,13 +21,9 @@ class _Tab {
   final Widget screen;
 }
 
-// The menu of the mobile app: a bottom bar with the main screens of the signed-in role.
-// The desktop app has a drawer instead; on a phone the bottom bar is the expected menu.
-// The tabs stay alive while switching, so each keeps its scroll position and filters.
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key, this.initialIndex = 0});
 
-  // Which tab is open first, for example 2 ("Zahtjevi") after sending a request from a profile.
   final int initialIndex;
 
   @override
@@ -38,26 +34,24 @@ class _MainNavigationState extends State<MainNavigation> {
   late var index = widget.initialIndex;
 
   final _customerTabs = const [
-    _Tab("Početna", Icons.home_outlined, Icons.home, HomeScreen()),
-    _Tab("Pretraga", Icons.search, Icons.search, TradespersonProfilesScreen()),
-    _Tab("Zahtjevi", Icons.assignment_outlined, Icons.assignment, ServiceRequestsScreen()),
-    _Tab("Profil", Icons.person_outline, Icons.person, AccountScreen()),
+    _Tab("Home", Icons.home_outlined, Icons.home, HomeScreen()),
+    _Tab("Search", Icons.search, Icons.search, TradespersonProfilesScreen()),
+    _Tab("Requests", Icons.assignment_outlined, Icons.assignment, ServiceRequestsScreen()),
+    _Tab("Profile", Icons.person_outline, Icons.person, AccountScreen()),
   ];
 
   final _tradespersonTabs = const [
-    _Tab("Radni prostor", Icons.work_outline, Icons.work, OpenRequestsScreen()),
-    _Tab("Ponude", Icons.request_quote_outlined, Icons.request_quote, OffersScreen()),
-    _Tab("Termini", Icons.event_outlined, Icons.event, AppointmentsScreen()),
-    _Tab("Profil", Icons.person_outline, Icons.person, AccountScreen()),
+    _Tab("Workspace", Icons.work_outline, Icons.work, OpenRequestsScreen()),
+    _Tab("Offers", Icons.request_quote_outlined, Icons.request_quote, OffersScreen()),
+    _Tab("Appointments", Icons.event_outlined, Icons.event, AppointmentsScreen()),
+    _Tab("Profile", Icons.person_outline, Icons.person, AccountScreen()),
   ];
 
-  // The number on the bell in the bottom bar.
   var unreadCount = 0;
 
   late NotificationProvider _notificationProvider;
   late LiveNotifications _liveNotifications;
 
-  // The shell exists while the user is signed in, so the live connection lives as long as it does.
   @override
   void initState() {
     super.initState();
@@ -83,11 +77,10 @@ class _MainNavigationState extends State<MainNavigation> {
         unreadCount = count;
       });
     } catch (e) {
-      // The badge is only a hint; when it cannot be loaded the bell is shown without a number.
+      return;
     }
   }
 
-  // The bell is not a tab: it opens the notifications on top, and the number is loaded again on return.
   Future<void> openNotifications() async {
     await Navigator.push(
       context,
@@ -109,7 +102,6 @@ class _MainNavigationState extends State<MainNavigation> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (value) {
-          // The last item is the bell after the tabs.
           if (value == tabs.length) {
             openNotifications();
             return;
@@ -131,7 +123,7 @@ class _MainNavigationState extends State<MainNavigation> {
               label: Text("$unreadCount"),
               child: const Icon(Icons.notifications_outlined),
             ),
-            label: "Obavijesti",
+            label: "Notifications",
           ),
         ],
       ),

@@ -15,7 +15,6 @@ import 'package:majstorio_desktop/utils/report_pdf.dart';
 import 'package:majstorio_desktop/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 
-// The two reports the administrator can choose between.
 enum ReportType { requests, tradespeople }
 
 class ReportsScreen extends StatefulWidget {
@@ -28,11 +27,9 @@ class ReportsScreen extends StatefulWidget {
 class _ReportsScreenState extends State<ReportsScreen> {
   late ReportProvider _reportProvider;
 
-  // The options of the city and category dropdowns, loaded from the API.
   var cities = <City>[];
   var categories = <Category>[];
 
-  // The chosen report and filters.
   ReportType reportType = ReportType.requests;
   DateTime? fromDate;
   DateTime? toDate;
@@ -40,8 +37,6 @@ class _ReportsScreenState extends State<ReportsScreen> {
   int? categoryId;
   int? status;
 
-  // The report that is currently shown; the same headers and rows go into the PDF.
-  // Null until "Show report" is clicked.
   List<String>? headers;
   var rows = <List<String>>[];
   var shownTitle = "";
@@ -81,7 +76,6 @@ class _ReportsScreenState extends State<ReportsScreen> {
       ? "Service requests report"
       : "Tradesperson performance report";
 
-  // A sentence that says which filters were used; it is printed on the PDF.
   String get _filterText {
     var parts = <String>[
       "from ${fromDate == null ? 'the beginning' : _date(fromDate!)}",
@@ -114,7 +108,6 @@ class _ReportsScreenState extends State<ReportsScreen> {
       fromDate: fromDate,
       toDate: toDate,
       cityId: cityId,
-      // The tradesperson report has no category and status filter.
       serviceCategoryId: reportType == ReportType.requests ? categoryId : null,
       status: reportType == ReportType.requests ? status : null,
     );
@@ -201,13 +194,11 @@ class _ReportsScreenState extends State<ReportsScreen> {
       if (!mounted) return;
       showMessage(context, "The report was saved to ${file.path}");
     } catch (e) {
-      // Saving can fail, for example when the folder is not writable; show why instead of crashing.
       if (!mounted) return;
       showMessage(context, "The PDF could not be saved: $e");
     }
   }
 
-  // A filter was changed, so the table no longer matches the filters and is hidden.
   void _filterChanged(VoidCallback change) {
     setState(() {
       change();
@@ -289,7 +280,6 @@ class _ReportsScreenState extends State<ReportsScreen> {
                             _filterChanged(() => cityId = value),
                       ),
                     ),
-                    // Only the service requests report is filtered by category and status.
                     if (reportType == ReportType.requests)
                       SizedBox(
                         width: 240,
@@ -402,7 +392,6 @@ class _ReportsScreenState extends State<ReportsScreen> {
   }
 }
 
-// A button that opens the date picker and shows the picked date; the X clears it.
 class _DateButton extends StatelessWidget {
   const _DateButton({
     required this.label,

@@ -12,9 +12,6 @@ import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:provider/provider.dart';
 
-// "Uredi profil": the signed-in user's photo and personal details.
-// The photo is saved as soon as it is chosen; the details are saved with "Spremi".
-// The user name cannot be changed: it is what the user signs in with.
 class ProfileEditScreen extends StatefulWidget {
   const ProfileEditScreen({super.key});
 
@@ -81,7 +78,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
 
     var bytes = await picked.readAsBytes();
     if (bytes.length > 2 * 1024 * 1024) {
-      if (mounted) showMessage(context, "Fotografija može imati najviše 2 MB.");
+      if (mounted) showMessage(context, "The photo can be at most 2 MB.");
       return;
     }
     setState(() {
@@ -90,8 +87,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     try {
       await _accountProvider.uploadPhoto(bytes, picked.name);
       if (!mounted) return;
-      showMessage(context, "Fotografija je spremljena.");
-      // Only the photo changed; text the user is typing stays in the form.
+      showMessage(context, "The photo was saved.");
       await loadProfile(fillForm: false);
     } catch (e) {
       if (mounted) showMessage(context, exceptionText(e));
@@ -104,7 +100,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   }
 
   void removePhoto() async {
-    var confirmed = await showConfirmDialog(context, "Ukloniti profilnu fotografiju?");
+    var confirmed = await showConfirmDialog(context, "Remove the profile photo?");
     if (!confirmed || !mounted) return;
     setState(() {
       isPhotoBusy = true;
@@ -112,7 +108,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     try {
       await _accountProvider.deletePhoto();
       if (!mounted) return;
-      showMessage(context, "Fotografija je uklonjena.");
+      showMessage(context, "The photo was removed.");
       await loadProfile(fillForm: false);
     } catch (e) {
       if (mounted) showMessage(context, exceptionText(e));
@@ -134,7 +130,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
           children: [
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text("Odaberi iz galerije"),
+              title: const Text("Choose from the gallery"),
               onTap: () {
                 Navigator.pop(context);
                 pickPhoto(ImageSource.gallery);
@@ -142,7 +138,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text("Fotografiši"),
+              title: const Text("Take a photo"),
               onTap: () {
                 Navigator.pop(context);
                 pickPhoto(ImageSource.camera);
@@ -172,14 +168,13 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         ),
       );
       if (!mounted) return;
-      showMessage(context, "Profil je spremljen.");
+      showMessage(context, "The profile was saved.");
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
         isSaving = false;
         serverErrors = e.fieldErrors;
-        // 409 here means the e-mail belongs to another account.
         if (e.statusCode == 409) serverErrors = {...serverErrors, "email": e.message};
       });
       key.currentState?.validate();
@@ -231,20 +226,20 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                         OutlinedButton.icon(
                           onPressed: choosePhotoSource,
                           icon: const Icon(Icons.photo_camera_outlined),
-                          label: Text(hasPhoto ? "Promijeni fotografiju" : "Dodaj fotografiju"),
+                          label: Text(hasPhoto ? "Change photo" : "Add photo"),
                         ),
                         if (hasPhoto)
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(foregroundColor: AppTheme.danger),
                             onPressed: removePhoto,
                             icon: const Icon(Icons.delete_outline),
-                            label: const Text("Ukloni"),
+                            label: const Text("Remove"),
                           ),
                       ],
                     ),
                   const SizedBox(height: 4),
                   const Text(
-                    "JPEG ili PNG, najviše 2 MB.",
+                    "JPEG or PNG, at most 2 MB.",
                     style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
                   ),
                 ],
@@ -261,24 +256,24 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                   children: [
                     const FormHeader(
                       icon: Icons.badge_outlined,
-                      title: "Lični podaci",
-                      subtitle: "Ime, kontakt i e-pošta računa.",
+                      title: "Personal details",
+                      subtitle: "Name, contact and e-mail of the account.",
                     ),
                     const SizedBox(height: 24),
-                    field(_firstName, "Ime", Icons.badge_outlined, "firstName",
-                        (value) => validate.requiredText(value, "Ime je obavezno")),
-                    field(_lastName, "Prezime", Icons.badge_outlined, "lastName",
-                        (value) => validate.requiredText(value, "Prezime je obavezno")),
-                    field(_email, "E-pošta", Icons.email_outlined, "email", validate.email,
+                    field(_firstName, "First name", Icons.badge_outlined, "firstName",
+                        (value) => validate.requiredText(value, "First name is required")),
+                    field(_lastName, "Last name", Icons.badge_outlined, "lastName",
+                        (value) => validate.requiredText(value, "Last name is required")),
+                    field(_email, "E-mail", Icons.email_outlined, "email", validate.email,
                         keyboardType: TextInputType.emailAddress),
-                    field(_phone, "Telefon (nije obavezno)", Icons.phone_outlined, "phoneNumber", validate.phone,
+                    field(_phone, "Phone (optional)", Icons.phone_outlined, "phoneNumber", validate.phone,
                         keyboardType: TextInputType.phone),
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton.icon(
                         onPressed: isSaving ? null : save,
                         icon: const Icon(Icons.save_outlined),
-                        label: Text(isSaving ? "Spremanje..." : "Spremi"),
+                        label: Text(isSaving ? "Saving..." : "Save"),
                       ),
                     ),
                   ],
@@ -301,6 +296,6 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     } else {
       body = buildContent(profile!);
     }
-    return MasterScreen(title: "Uredi profil", child: body);
+    return MasterScreen(title: "Edit profile", child: body);
   }
 }

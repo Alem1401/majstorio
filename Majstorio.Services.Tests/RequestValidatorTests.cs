@@ -35,7 +35,7 @@ public class RequestValidatorTests
         var requiredTextFields = requestType.GetProperties().Where(property =>
             property.PropertyType == typeof(string)
             && nullability.Create(property).ReadState == NullabilityState.NotNull
-            && property.Name != "ImageUrl"); // News post images are optional.
+            && property.Name != "ImageUrl");
 
         foreach (var property in requiredTextFields)
         {
@@ -56,7 +56,6 @@ public class RequestValidatorTests
     public void RequestIds_RejectZeroAndNegativeValues(Type requestType)
     {
         var validator = CreateValidator(requestType);
-        // A [JsonIgnore] id comes from the route and is set by the controller after validation.
         var idFields = requestType.GetProperties().Where(property =>
             property.PropertyType == typeof(int) && property.Name.EndsWith("Id")
             && property.GetCustomAttribute<JsonIgnoreAttribute>() == null);
@@ -136,7 +135,6 @@ public class RequestValidatorTests
 
     private static IValidator CreateValidator(Type requestType)
     {
-        // Uses the same assembly scanner as the API's AddValidatorsFromAssemblyContaining registration.
         var registration = Assert.Single(
             AssemblyScanner.FindValidatorsInAssembly(typeof(CityCreateRequestValidator).Assembly),
             result => result.InterfaceType == typeof(IValidator<>).MakeGenericType(requestType));

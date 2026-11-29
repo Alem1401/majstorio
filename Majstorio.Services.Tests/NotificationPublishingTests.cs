@@ -6,7 +6,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Checks who gets a message (and so a notification) after each status change.
 public class NotificationPublishingTests : IDisposable
 {
     private readonly MajstorioDbContext _ctx = TestSupport.NewInMemoryContext();

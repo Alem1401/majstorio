@@ -1,21 +1,18 @@
 import 'package:majstorio_mobile/utils/formatters.dart';
 
-// The agreed time of the work, created by the API when an offer is accepted. Mirrors AppointmentResponse.
 class Appointment {
-  // The status numbers the API uses for an appointment.
   static const int pending = 0;
   static const int confirmed = 1;
   static const int cancelled = 2;
   static const int completed = 3;
   static const Map<int, String> statusNames = {
-    0: 'Na čekanju',
-    1: 'Potvrđen',
-    2: 'Otkazan',
-    3: 'Završen',
+    0: 'Pending',
+    1: 'Confirmed',
+    2: 'Cancelled',
+    3: 'Completed',
   };
 
   final int id;
-  // The accepted offer. The appointment has no request id, so the app finds the request through this offer.
   final int offerId;
   final String customerName;
   final String tradespersonName;
@@ -23,7 +20,6 @@ class Appointment {
   final DateTime startUtc;
   final DateTime endUtc;
   final int status;
-  // Set by the API once PayPal confirmed the payment; the pay button is hidden then.
   final bool isPaid;
   final bool isRefunded;
 
@@ -40,10 +36,9 @@ class Appointment {
     this.isRefunded = false,
   });
 
-  String get statusName => statusNames[status] ?? 'Nepoznato';
+  String get statusName => statusNames[status] ?? 'Unknown';
   bool get isFinished => status == cancelled || status == completed;
 
-  // The tradesperson can mark the work done once it is confirmed and has started. The API checks this again.
   bool canBeCompleted(DateTime now) => status == confirmed && !startUtc.isAfter(now.toUtc());
 
   factory Appointment.fromJson(Map<String, dynamic> json) {

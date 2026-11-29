@@ -2,7 +2,6 @@ using Majstorio.Services.Enums;
 
 namespace Majstorio.Services.Constants;
 
-// The single source for role names used in tokens, [Authorize(Roles = ...)] attributes and seed data.
 public static class RoleNames
 {
     public const string Customer = nameof(UserRole.Customer);

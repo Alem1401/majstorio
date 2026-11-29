@@ -63,7 +63,6 @@ public class TradespersonProfileService : ITradespersonProfileService
             query = query.Where(profile => profile.Reviews.Average(review => (double?)review.Rating) >= minimum);
         }
 
-        // Busy = a pending or confirmed appointment that overlaps the requested interval.
         if (search.AvailableFromUtc.HasValue && search.AvailableToUtc.HasValue)
         {
             var from = search.AvailableFromUtc.Value;
@@ -73,18 +72,13 @@ public class TradespersonProfileService : ITradespersonProfileService
                 && offer.Appointment.StartUtc < to && offer.Appointment.EndUtc > from));
         }
 
-        // Administrators manage profiles, so they get a plain list; everyone else gets recommendations.
         var page = user.IsAdministrator
             ? await ToResponses(query
-                    // Best rated first; profiles without reviews come last.
                     .OrderByDescending(profile => profile.Reviews.Average(review => (double?)review.Rating))
                     .ThenBy(profile => profile.Id))
                 .ToPagedAsync(search, profiles => profiles)
             : await GetRecommendedPageAsync(user, query, search);
 
-        // The recommender reads these rows, so only the first page of a mobile user's search is logged.
-        // A list without any filter (the home screen) says nothing about the user's interests.
-        // The row is written after ranking, so a new user's first search is still ranked by popularity.
         if (!user.IsAdministrator && search.Page == 1 && HasFilter(search))
         {
             _ctx.SearchLogs.Add(new SearchLog
@@ -120,7 +114,6 @@ public class TradespersonProfileService : ITradespersonProfileService
         var latestReviews = await reviews.Include(review => review.Customer)
             .OrderByDescending(review => review.CreatedAtUtc).Take(LatestReviewCount).ToListAsync();
         var tradespersonName = PersonNames.Full(profile.User);
-        // Response time: how long after a request was created this tradesperson sent an offer.
         var offerTimes = await _ctx.Offers.Where(offer => offer.TradespersonProfileId == id)
             .Select(offer => new { Offered = offer.CreatedAtUtc, Requested = offer.ServiceRequest.CreatedAtUtc })
             .ToListAsync();
@@ -181,7 +174,6 @@ public class TradespersonProfileService : ITradespersonProfileService
         if (!await _ctx.Cities.AnyAsync(city => city.Id == request.CityId && city.IsActive))
             return Result.Failure(ErrorType.NotFound, "City not found or not active.");
 
-        // The owner comes from the token. IsApproved stays false until an administrator approves the profile.
         _ctx.TradespersonProfiles.Add(new TradespersonProfile
         {
             UserId = user.Id,
@@ -198,7 +190,6 @@ public class TradespersonProfileService : ITradespersonProfileService
         if (profile == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // A deactivated city stays on the profiles that already have it, but cannot be newly chosen.
         if (request.CityId != profile.CityId
             && !await _ctx.Cities.AnyAsync(city => city.Id == request.CityId && city.IsActive))
             return Result.Failure(ErrorType.NotFound, "City not found or not active.");
@@ -222,8 +213,6 @@ public class TradespersonProfileService : ITradespersonProfileService
         profile.IsApproved = true;
         profile.ApprovedByUserId = administrator.Id;
         profile.ApprovedAtUtc = DateTime.UtcNow;
-        // The only way to become a tradesperson. Tokens issued so far still carry the old role,
-        // so they are invalidated and the next login returns a token with the new one.
         profile.User.Role = UserRole.Tradesperson;
         profile.User.TokenVersion++;
         await _ctx.SaveChangesAsync();
@@ -236,7 +225,6 @@ public class TradespersonProfileService : ITradespersonProfileService
         if (profile == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // An inactive profile is hidden from search and cannot send offers; its history stays.
         profile.IsActive = request.IsActive;
         await _ctx.SaveChangesAsync();
         return Result.Success();
@@ -246,7 +234,6 @@ public class TradespersonProfileService : ITradespersonProfileService
         !string.IsNullOrWhiteSpace(search.Name) || search.CityId.HasValue || search.ServiceCategoryId.HasValue
         || search.MinimumRating.HasValue || search.AvailableFromUtc.HasValue;
 
-    // Scores every matching profile in memory, then loads the full data of the requested page only.
     private async Task<PagedResponse<TradespersonProfileResponse>> GetRecommendedPageAsync(
         CurrentUser user, IQueryable<TradespersonProfile> query, TradespersonProfileSearchRequest search)
     {
@@ -258,7 +245,6 @@ public class TradespersonProfileService : ITradespersonProfileService
                 profile.TradespersonServices.Where(service => service.IsActive)
                     .Select(service => service.ServiceCategoryId).Distinct().ToList(),
                 profile.Reviews.Average(review => (double?)review.Rating),
-                // With a category filter, popularity counts only the jobs done in that category.
                 profile.Offers.Count(offer => offer.Appointment != null
                     && offer.Appointment.Status == AppointmentStatus.Completed
                     && (categoryId == null || offer.ServiceRequest.ServiceCategoryId == categoryId))))
@@ -288,7 +274,6 @@ public class TradespersonProfileService : ITradespersonProfileService
         };
     }
 
-    // The user's history: searches of the last 30 days and the requests they have not cancelled.
     private async Task<UserPreferences> GetPreferencesAsync(CurrentUser user, TradespersonProfileSearchRequest search)
     {
         var preferences = new UserPreferences();
@@ -298,8 +283,6 @@ public class TradespersonProfileService : ITradespersonProfileService
             .Where(log => log.UserId == user.Id && log.SearchedAtUtc >= searchedAfter)
             .ToListAsync();
 
-        // A search must not influence its own ranking, otherwise page 2 would be ordered differently
-        // from page 1 (which wrote the log) and a new user would never see the popularity ranking.
         var isFiltered = search.CityId.HasValue || search.ServiceCategoryId.HasValue;
         var repeatedAfter = DateTime.UtcNow.AddMinutes(-RepeatedSearchMinutes);
         foreach (var log in searches)
@@ -345,7 +328,6 @@ public class TradespersonProfileService : ITradespersonProfileService
                 .Select(service => service.ServiceCategory.Name).Distinct().ToList()
         });
 
-    // Unapproved or deactivated profiles are visible only to administrators and to their owner.
     private IQueryable<TradespersonProfile> VisibleTo(CurrentUser user)
     {
         var query = _ctx.TradespersonProfiles.AsNoTracking();

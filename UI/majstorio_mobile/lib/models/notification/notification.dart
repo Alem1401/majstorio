@@ -1,6 +1,5 @@
 import 'package:majstorio_mobile/utils/formatters.dart';
 
-// A message for the signed-in user, for example "Nova ponuda". Mirrors NotificationResponse on the backend.
 class AppNotification {
   final int id;
   final int? serviceRequestId;

@@ -1,4 +1,3 @@
-// The signed-in user's own account (GET /Account). Mirrors UserResponse on the backend.
 class UserProfile {
   final int id;
   final String userName;
@@ -6,7 +5,6 @@ class UserProfile {
   final String? phoneNumber;
   final String firstName;
   final String lastName;
-  // Relative to the API ("Account/photos/...") for an uploaded photo; null when there is none.
   final String? profileImageUrl;
   final String role;
 

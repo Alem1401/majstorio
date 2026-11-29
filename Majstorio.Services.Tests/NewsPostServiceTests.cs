@@ -165,7 +165,6 @@ public class NewsPostServiceTests : IDisposable
     [Fact]
     public void Requests_HaveNoAuthorField()
     {
-        // Nothing the client sends can choose the author; it always comes from the token.
         Assert.Null(typeof(NewsPostCreateRequest).GetProperty("AuthorId"));
         Assert.Null(typeof(NewsPostUpdateRequest).GetProperty("AuthorId"));
     }

@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-// The single place where the look of the whole mobile app is defined.
-// Same colors and styles as the desktop admin app, plus the bottom navigation bar used on the phone.
-// Screens read colors from Theme.of(context) or from these constants, never hardcode their own.
 class AppTheme {
   AppTheme._();
 

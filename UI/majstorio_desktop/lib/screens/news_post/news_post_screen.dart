@@ -25,12 +25,10 @@ class _NewsPostScreenState extends State<NewsPostScreen> {
   Timer? _debouncer;
   var news = <NewsPost>[];
 
-  // Paging: which page is shown and how many rows the server has in total.
   var page = 1;
   var pageSize = 10;
   var totalCount = 0;
 
-  // Sends the page and the search text to the API. The search field and the pager both call this.
   void loadNews() async {
     var response = await _provider.get(
       NewsPostSearchRequest(
@@ -46,7 +44,6 @@ class _NewsPostScreenState extends State<NewsPostScreen> {
     });
   }
 
-  // Waits until the admin stops typing, then searches from the first page.
   void searchNews(String searchTerm) {
     _debouncer?.cancel();
     _debouncer = Timer(Duration(milliseconds: 400), () {

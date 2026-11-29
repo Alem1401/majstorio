@@ -21,8 +21,6 @@ public class SeedDataTests : IDisposable
     [Fact]
     public void EveryTable_HasSeedData()
     {
-        // Seed data lives only in the design-time model; the runtime model drops it.
-        // Identity's own claim, login and token tables are not used by the application.
         foreach (var entityType in _ctx.GetService<IDesignTimeModel>().Model.GetEntityTypes()
             .Where(entityType => entityType.ClrType.Namespace != "Microsoft.AspNetCore.Identity"))
         {
@@ -38,10 +36,17 @@ public class SeedDataTests : IDisposable
     [InlineData("electrician", UserRole.Tradesperson)]
     [InlineData("customer", UserRole.Customer)]
     [InlineData("applicant", UserRole.Customer)]
+    [InlineData("painter", UserRole.Tradesperson)]
+    [InlineData("carpenter", UserRole.Tradesperson)]
+    [InlineData("acservice", UserRole.Tradesperson)]
+    [InlineData("plumber", UserRole.Tradesperson)]
+    [InlineData("sara", UserRole.Customer)]
+    [InlineData("tarik", UserRole.Customer)]
+    [InlineData("ena", UserRole.Customer)]
+    [InlineData("applicant2", UserRole.Customer)]
     public async Task SeededAccounts_LogInWithPasswordTest(string userName, UserRole role)
     {
         var userManager = TestSupport.NewUserManager(_ctx);
-        // Found through the normalized user name, the same way login finds it.
         var user = (await userManager.FindByNameAsync(userName.ToUpper()))!;
 
         Assert.Equal(role, user.Role);

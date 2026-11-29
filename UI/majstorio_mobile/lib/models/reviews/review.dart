@@ -1,6 +1,5 @@
 import 'package:majstorio_mobile/utils/formatters.dart';
 
-// A customer's rating of a completed job. Mirrors ReviewResponse on the backend.
 class ReviewResponse {
   ReviewResponse({
     required this.id,

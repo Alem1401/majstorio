@@ -172,6 +172,7 @@ namespace Majstorio.Services.Migrations
                             NormalizedUserName = "MOBILE",
                             PasswordHash = "AQAAAAIAAYagAAAAEEUaas66b6RVrb/BkPRWC9k2DDyWShuBvRbRHGbO9nl8bjEe2lhxB6tIX84UV2Zk3A==",
                             PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/women/44.jpg",
                             Role = 0,
                             SecurityStamp = "seed-security-2",
                             TokenVersion = 0,
@@ -194,6 +195,7 @@ namespace Majstorio.Services.Migrations
                             NormalizedUserName = "TRADESPERSON",
                             PasswordHash = "AQAAAAIAAYagAAAAEKVHL0y2uU7mJAG1c/ej5dj3tirb+WmRl1J33R+2JOwmaj680+5n08/oos99X9ZPKw==",
                             PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/32.jpg",
                             Role = 1,
                             SecurityStamp = "seed-security-3",
                             TokenVersion = 0,
@@ -216,6 +218,7 @@ namespace Majstorio.Services.Migrations
                             NormalizedUserName = "ELECTRICIAN",
                             PasswordHash = "AQAAAAIAAYagAAAAEEOGFmwT/YdSOH6z9Vk3ONFVoc7DUARpncD2vEOATVaJtpyC4OhlemrSnetbuwSIrQ==",
                             PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/45.jpg",
                             Role = 1,
                             SecurityStamp = "seed-security-4",
                             TokenVersion = 0,
@@ -238,6 +241,7 @@ namespace Majstorio.Services.Migrations
                             NormalizedUserName = "CUSTOMER",
                             PasswordHash = "AQAAAAIAAYagAAAAELNVqSykpf11uqqjphmj/0poyeILWPc0JLzdjv1Lhri2dM4m26r/PvlnLewlRKys2w==",
                             PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/women/68.jpg",
                             Role = 0,
                             SecurityStamp = "seed-security-5",
                             TokenVersion = 0,
@@ -260,11 +264,219 @@ namespace Majstorio.Services.Migrations
                             NormalizedUserName = "APPLICANT",
                             PasswordHash = "AQAAAAIAAYagAAAAEOSljwE4MkHByKpBAxJm3ohfuTBQ6PH7ijQpr8e0A7zxLRO0rJgQcGdmFilmlCwzJQ==",
                             PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/52.jpg",
                             Role = 0,
                             SecurityStamp = "seed-security-6",
                             TokenVersion = 0,
                             TwoFactorEnabled = false,
                             UserName = "applicant"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-7",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "painter@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Senad",
+                            IsActive = true,
+                            LastName = "Hodžić",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "PAINTER@MAJSTORIO.TEST",
+                            NormalizedUserName = "PAINTER",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIDx7tDXS7zdhAGfpbQf9EA6peIBEJvyK864fmOizbkcj93F/oTDBObr4dUto/u1IQ==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/60.jpg",
+                            Role = 1,
+                            SecurityStamp = "seed-security-7",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "painter"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-8",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "carpenter@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Mirza",
+                            IsActive = true,
+                            LastName = "Alić",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "CARPENTER@MAJSTORIO.TEST",
+                            NormalizedUserName = "CARPENTER",
+                            PasswordHash = "AQAAAAIAAYagAAAAEB7gLzB8HLBvYD08pSuelrrNHpGPlGHzK/OD4iCarx5M23r5EzceVCmwK3G7Qmm9ZA==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/22.jpg",
+                            Role = 1,
+                            SecurityStamp = "seed-security-8",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "carpenter"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-9",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "acservice@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Adnan",
+                            IsActive = true,
+                            LastName = "Mujić",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ACSERVICE@MAJSTORIO.TEST",
+                            NormalizedUserName = "ACSERVICE",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMPnnh8sY/31zUl6SJb6H/1a2Ic/1l7SoCaohz5vdkkgSpnXrZDrLch8C3l6x6rOjA==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/75.jpg",
+                            Role = 1,
+                            SecurityStamp = "seed-security-9",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "acservice"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-10",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "plumber@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Kenan",
+                            IsActive = true,
+                            LastName = "Softić",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "PLUMBER@MAJSTORIO.TEST",
+                            NormalizedUserName = "PLUMBER",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEJiaDNVqBAapKxxYNMoU/un8p45RK9lcksKjOtZ33qHYpoCKyyJdJSBACfdX4lNwQ==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/11.jpg",
+                            Role = 1,
+                            SecurityStamp = "seed-security-10",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "plumber"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-11",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "sara@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Sara",
+                            IsActive = true,
+                            LastName = "Begović",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "SARA@MAJSTORIO.TEST",
+                            NormalizedUserName = "SARA",
+                            PasswordHash = "AQAAAAIAAYagAAAAEAfoO4XYxx+EyOiHptWWjBiOkgeu9+HUB0SiWjUJpkM7i5WBQCcJZ3b1TxcDsnH63g==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/women/21.jpg",
+                            Role = 0,
+                            SecurityStamp = "seed-security-11",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "sara"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-12",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "tarik@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Tarik",
+                            IsActive = true,
+                            LastName = "Omerović",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "TARIK@MAJSTORIO.TEST",
+                            NormalizedUserName = "TARIK",
+                            PasswordHash = "AQAAAAIAAYagAAAAENpaMjRHIbW/d8VaKol+qqI4j5+6JDv+jpWGCoWZA/qdzEMpHrP072H1nrUwUQE+ng==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/86.jpg",
+                            Role = 0,
+                            SecurityStamp = "seed-security-12",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "tarik"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-13",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "ena@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Ena",
+                            IsActive = true,
+                            LastName = "Kurtović",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ENA@MAJSTORIO.TEST",
+                            NormalizedUserName = "ENA",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFhF1Fqm/Hp82i3I3m0TIsFNr0pVcFwmxJ2M88PnAzr56mQSAMozG6BHSRZ1HSLJiA==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/women/31.jpg",
+                            Role = 0,
+                            SecurityStamp = "seed-security-13",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "ena"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-14",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "applicant2@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Adis",
+                            IsActive = true,
+                            LastName = "Mehmedović",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "APPLICANT2@MAJSTORIO.TEST",
+                            NormalizedUserName = "APPLICANT2",
+                            PasswordHash = "AQAAAAIAAYagAAAAECYg2jQp2GYxzg0zhpixZFN9q5nTBxtcMjPhg1VsEHqJgy/Wvwa6sfymaLCv84XL+g==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/36.jpg",
+                            Role = 0,
+                            SecurityStamp = "seed-security-14",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "applicant2"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-15",
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "inactive@majstorio.test",
+                            EmailConfirmed = false,
+                            FirstName = "Jasmin",
+                            IsActive = false,
+                            LastName = "Halilović",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "INACTIVE@MAJSTORIO.TEST",
+                            NormalizedUserName = "INACTIVE",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFY6dawST4pq0zaHUqVAQKukyhxBUnhzatzaCz6r8JFeL1htOpN2G8ZlS2g9yZEFqg==",
+                            PhoneNumberConfirmed = false,
+                            ProfileImageUrl = "https://randomuser.me/api/portraits/men/90.jpg",
+                            Role = 0,
+                            SecurityStamp = "seed-security-15",
+                            TokenVersion = 0,
+                            TwoFactorEnabled = false,
+                            UserName = "inactive"
                         });
                 });
 
@@ -303,9 +515,9 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 1,
                             CreatedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
-                            EndUtc = new DateTime(2026, 12, 5, 11, 0, 0, 0, DateTimeKind.Utc),
+                            EndUtc = new DateTime(2027, 2, 5, 11, 0, 0, 0, DateTimeKind.Utc),
                             OfferId = 2,
-                            StartUtc = new DateTime(2026, 12, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            StartUtc = new DateTime(2027, 2, 5, 9, 0, 0, 0, DateTimeKind.Utc),
                             Status = 1
                         },
                         new
@@ -325,6 +537,60 @@ namespace Majstorio.Services.Migrations
                             OfferId = 4,
                             StartUtc = new DateTime(2026, 10, 20, 9, 0, 0, 0, DateTimeKind.Utc),
                             Status = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EndUtc = new DateTime(2026, 10, 22, 13, 0, 0, 0, DateTimeKind.Utc),
+                            OfferId = 5,
+                            StartUtc = new DateTime(2026, 10, 22, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EndUtc = new DateTime(2026, 11, 5, 12, 0, 0, 0, DateTimeKind.Utc),
+                            OfferId = 6,
+                            StartUtc = new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAtUtc = new DateTime(2026, 11, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EndUtc = new DateTime(2026, 11, 12, 17, 0, 0, 0, DateTimeKind.Utc),
+                            OfferId = 7,
+                            StartUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAtUtc = new DateTime(2026, 11, 17, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EndUtc = new DateTime(2027, 1, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            OfferId = 10,
+                            StartUtc = new DateTime(2027, 1, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAtUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EndUtc = new DateTime(2026, 11, 20, 14, 0, 0, 0, DateTimeKind.Utc),
+                            OfferId = 12,
+                            StartUtc = new DateTime(2026, 11, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAtUtc = new DateTime(2026, 10, 30, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EndUtc = new DateTime(2026, 11, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            OfferId = 13,
+                            StartUtc = new DateTime(2026, 11, 8, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 3
                         });
                 });
 
@@ -441,21 +707,41 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 1,
                             AuthorId = 1,
-                            Content = "Pronađite provjerenog majstora u svom gradu, uporedite ponude i dogovorite termin na jednom mjestu.",
+                            Content = "Find a trusted tradesperson in your city, compare offers and agree on an appointment in one place.",
                             CreatedAtUtc = new DateTime(2026, 10, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            ImageUrl = "https://picsum.photos/seed/majstorio-welcome/800/450",
+                            ImageUrl = "https://loremflickr.com/800/450/handyman?lock=1001",
                             PublishedAtUtc = new DateTime(2026, 10, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Title = "Dobrodošli u Majstorio"
+                            Title = "Welcome to Majstorio"
                         },
                         new
                         {
                             Id = 2,
                             AuthorId = 1,
-                            Content = "Redovan servis klima uređaja prije zime smanjuje potrošnju struje i produžava vijek uređaja.",
+                            Content = "A regular service before winter lowers power use and makes the unit last longer.",
                             CreatedAtUtc = new DateTime(2026, 10, 20, 9, 0, 0, 0, DateTimeKind.Utc),
-                            ImageUrl = "https://picsum.photos/seed/majstorio-ac/800/450",
+                            ImageUrl = "https://loremflickr.com/800/450/airconditioner?lock=1002",
                             PublishedAtUtc = new DateTime(2026, 10, 20, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Title = "Pripremite klima uređaj za zimu"
+                            Title = "Get your air conditioner ready for winter"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AuthorId = 1,
+                            Content = "Look at the rating, the number of completed jobs and the latest reviews before you accept an offer.",
+                            CreatedAtUtc = new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ImageUrl = "https://loremflickr.com/800/450/tools?lock=1003",
+                            PublishedAtUtc = new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Title = "How to choose a good tradesperson"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AuthorId = 1,
+                            Content = "After the job is completed you can pay in the app. The price is the one from the accepted offer.",
+                            CreatedAtUtc = new DateTime(2026, 11, 18, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ImageUrl = "https://loremflickr.com/800/450/payment?lock=1004",
+                            PublishedAtUtc = new DateTime(2026, 11, 18, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Title = "Pay safely with PayPal"
                         });
                 });
 
@@ -508,45 +794,122 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 1,
                             CreatedAtUtc = new DateTime(2026, 10, 27, 12, 0, 0, 0, DateTimeKind.Utc),
-                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-0e1f2a3b4c01"),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000001"),
                             IsRead = true,
-                            Message = "Termin za zamjenu bojlera potvrđen je za 5. decembar u 9:00.",
+                            Message = "The water heater replacement is confirmed for 5 February 2027.",
                             ServiceRequestId = 2,
-                            Title = "Termin potvrđen",
+                            Title = "Appointment confirmed",
                             UserId = 2
                         },
                         new
                         {
                             Id = 2,
                             CreatedAtUtc = new DateTime(2026, 11, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-0e1f2a3b4c02"),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000002"),
                             IsRead = false,
-                            Message = "Kupac u Mostaru traži zamjenu slavine.",
+                            Message = "A customer in Mostar needs a kitchen tap replaced.",
                             ServiceRequestId = 1,
-                            Title = "Novi zahtjev u vašoj kategoriji",
+                            Title = "New request in your category",
                             UserId = 3
                         },
                         new
                         {
                             Id = 3,
                             CreatedAtUtc = new DateTime(2026, 10, 10, 11, 0, 0, 0, DateTimeKind.Utc),
-                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-0e1f2a3b4c03"),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000003"),
                             IsRead = false,
-                            Message = "Ugradnja lustera je završena. Ocijenite majstora.",
+                            Message = "The light fitting is installed. Rate the tradesperson.",
                             ServiceRequestId = 3,
-                            Title = "Usluga završena",
+                            Title = "Job completed",
                             UserId = 5
                         },
                         new
                         {
                             Id = 4,
                             CreatedAtUtc = new DateTime(2026, 10, 18, 12, 0, 0, 0, DateTimeKind.Utc),
-                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-0e1f2a3b4c04"),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000004"),
                             IsRead = false,
-                            Message = "Iznos od 90 EUR vraćen je na vaš PayPal račun.",
+                            Message = "90.00 EUR was returned to your PayPal account.",
                             ServiceRequestId = 4,
-                            Title = "Povrat novca izvršen",
+                            Title = "Refund completed",
                             UserId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAtUtc = new DateTime(2026, 11, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000005"),
+                            IsRead = false,
+                            Message = "You received a new offer of 80.00 EUR.",
+                            ServiceRequestId = 1,
+                            Title = "New offer",
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAtUtc = new DateTime(2026, 11, 21, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000006"),
+                            IsRead = false,
+                            Message = "You received a new offer of 120.00 EUR.",
+                            ServiceRequestId = 8,
+                            Title = "New offer",
+                            UserId = 12
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAtUtc = new DateTime(2026, 11, 22, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000007"),
+                            IsRead = false,
+                            Message = "You received a new offer of 95.00 EUR.",
+                            ServiceRequestId = 8,
+                            Title = "New offer",
+                            UserId = 12
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAtUtc = new DateTime(2026, 11, 25, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000008"),
+                            IsRead = false,
+                            Message = "A customer in Mostar sent you a request for a blocked sink.",
+                            ServiceRequestId = 9,
+                            Title = "New request for you",
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAtUtc = new DateTime(2026, 11, 20, 14, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000009"),
+                            IsRead = false,
+                            Message = "The tradesperson marked your job as completed.",
+                            ServiceRequestId = 12,
+                            Title = "Job completed",
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAtUtc = new DateTime(2026, 10, 9, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000010"),
+                            IsRead = true,
+                            Message = "A service request you are part of was cancelled.",
+                            ServiceRequestId = 11,
+                            Title = "Request cancelled",
+                            UserId = 8
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAtUtc = new DateTime(2026, 11, 17, 9, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("8a7b6c5d-1e2f-4a3b-8c9d-000000000011"),
+                            IsRead = false,
+                            Message = "Your appointment is confirmed.",
+                            ServiceRequestId = 10,
+                            Title = "Appointment confirmed",
+                            UserId = 11
                         });
                 });
 
@@ -613,7 +976,7 @@ namespace Majstorio.Services.Migrations
                             CreatedAtUtc = new DateTime(2026, 11, 2, 9, 0, 0, 0, DateTimeKind.Utc),
                             DurationMinutes = 60,
                             Price = 80m,
-                            ProposedStartUtc = new DateTime(2026, 12, 10, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ProposedStartUtc = new DateTime(2027, 3, 10, 9, 0, 0, 0, DateTimeKind.Utc),
                             ServiceRequestId = 1,
                             Status = 0,
                             TradespersonProfileId = 1
@@ -624,10 +987,9 @@ namespace Majstorio.Services.Migrations
                             CreatedAtUtc = new DateTime(2026, 10, 26, 9, 0, 0, 0, DateTimeKind.Utc),
                             DecidedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
                             DecidedByUserId = 2,
-                            DecisionReason = "Najbolja ponuda.",
                             DurationMinutes = 120,
                             Price = 250m,
-                            ProposedStartUtc = new DateTime(2026, 12, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ProposedStartUtc = new DateTime(2027, 2, 5, 9, 0, 0, 0, DateTimeKind.Utc),
                             ServiceRequestId = 2,
                             Status = 1,
                             TradespersonProfileId = 1
@@ -655,6 +1017,119 @@ namespace Majstorio.Services.Migrations
                             Price = 90m,
                             ProposedStartUtc = new DateTime(2026, 10, 20, 9, 0, 0, 0, DateTimeKind.Utc),
                             ServiceRequestId = 4,
+                            Status = 1,
+                            TradespersonProfileId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAtUtc = new DateTime(2026, 10, 13, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedByUserId = 11,
+                            DurationMinutes = 240,
+                            Price = 400m,
+                            ProposedStartUtc = new DateTime(2026, 10, 22, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 5,
+                            Status = 1,
+                            TradespersonProfileId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAtUtc = new DateTime(2026, 10, 26, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedByUserId = 12,
+                            DurationMinutes = 180,
+                            Price = 350m,
+                            ProposedStartUtc = new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 6,
+                            Status = 1,
+                            TradespersonProfileId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAtUtc = new DateTime(2026, 11, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedAtUtc = new DateTime(2026, 11, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedByUserId = 13,
+                            DurationMinutes = 480,
+                            Price = 300m,
+                            ProposedStartUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 7,
+                            Status = 1,
+                            TradespersonProfileId = 4
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAtUtc = new DateTime(2026, 11, 21, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DurationMinutes = 120,
+                            Price = 120m,
+                            ProposedStartUtc = new DateTime(2027, 3, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 8,
+                            Status = 0,
+                            TradespersonProfileId = 6
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAtUtc = new DateTime(2026, 11, 22, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DurationMinutes = 90,
+                            Price = 95m,
+                            ProposedStartUtc = new DateTime(2027, 3, 16, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 8,
+                            Status = 0,
+                            TradespersonProfileId = 7
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAtUtc = new DateTime(2026, 11, 16, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedAtUtc = new DateTime(2026, 11, 17, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedByUserId = 11,
+                            DurationMinutes = 60,
+                            Price = 70m,
+                            ProposedStartUtc = new DateTime(2027, 1, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 10,
+                            Status = 1,
+                            TradespersonProfileId = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAtUtc = new DateTime(2026, 10, 6, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedAtUtc = new DateTime(2026, 10, 8, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedByUserId = 8,
+                            DurationMinutes = 90,
+                            Price = 150m,
+                            ProposedStartUtc = new DateTime(2026, 10, 30, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 11,
+                            Status = 3,
+                            TradespersonProfileId = 5
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAtUtc = new DateTime(2026, 11, 11, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedAtUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedByUserId = 2,
+                            DurationMinutes = 300,
+                            Price = 220m,
+                            ProposedStartUtc = new DateTime(2026, 11, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 12,
+                            Status = 1,
+                            TradespersonProfileId = 4
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedAtUtc = new DateTime(2026, 10, 29, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedAtUtc = new DateTime(2026, 10, 30, 9, 0, 0, 0, DateTimeKind.Utc),
+                            DecidedByUserId = 5,
+                            DurationMinutes = 60,
+                            Price = 70m,
+                            ProposedStartUtc = new DateTime(2026, 11, 8, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceRequestId = 13,
                             Status = 1,
                             TradespersonProfileId = 1
                         });
@@ -736,9 +1211,9 @@ namespace Majstorio.Services.Migrations
                             Id = 1,
                             Amount = 120m,
                             AppointmentId = 2,
-                            CaptureRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-1a2b3c4d5e02"),
+                            CaptureRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000001002"),
                             CapturedAmount = 120m,
-                            CreateOrderRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-1a2b3c4d5e01"),
+                            CreateOrderRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000001001"),
                             CreatedAtUtc = new DateTime(2026, 10, 10, 11, 0, 0, 0, DateTimeKind.Utc),
                             Currency = "EUR",
                             PaidAtUtc = new DateTime(2026, 10, 10, 12, 0, 0, 0, DateTimeKind.Utc),
@@ -751,14 +1226,74 @@ namespace Majstorio.Services.Migrations
                             Id = 2,
                             Amount = 90m,
                             AppointmentId = 3,
-                            CaptureRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-1a2b3c4d5e04"),
+                            CaptureRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000002002"),
                             CapturedAmount = 90m,
-                            CreateOrderRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-1a2b3c4d5e03"),
-                            CreatedAtUtc = new DateTime(2026, 10, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreateOrderRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000002001"),
+                            CreatedAtUtc = new DateTime(2026, 10, 15, 8, 0, 0, 0, DateTimeKind.Utc),
                             Currency = "EUR",
                             PaidAtUtc = new DateTime(2026, 10, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             PayPalCaptureId = "SEED-CAPTURE-0002",
                             PayPalOrderId = "SEED-ORDER-0002",
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Amount = 400m,
+                            AppointmentId = 4,
+                            CaptureRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000003002"),
+                            CapturedAmount = 400m,
+                            CreateOrderRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000003001"),
+                            CreatedAtUtc = new DateTime(2026, 10, 22, 14, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "EUR",
+                            PaidAtUtc = new DateTime(2026, 10, 22, 15, 0, 0, 0, DateTimeKind.Utc),
+                            PayPalCaptureId = "SEED-CAPTURE-0003",
+                            PayPalOrderId = "SEED-ORDER-0003",
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Amount = 350m,
+                            AppointmentId = 5,
+                            CaptureRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000004002"),
+                            CapturedAmount = 350m,
+                            CreateOrderRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000004001"),
+                            CreatedAtUtc = new DateTime(2026, 11, 5, 13, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "EUR",
+                            PaidAtUtc = new DateTime(2026, 11, 5, 14, 0, 0, 0, DateTimeKind.Utc),
+                            PayPalCaptureId = "SEED-CAPTURE-0004",
+                            PayPalOrderId = "SEED-ORDER-0004",
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Amount = 300m,
+                            AppointmentId = 6,
+                            CaptureRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000005002"),
+                            CapturedAmount = 300m,
+                            CreateOrderRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000005001"),
+                            CreatedAtUtc = new DateTime(2026, 11, 12, 17, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "EUR",
+                            PaidAtUtc = new DateTime(2026, 11, 12, 18, 0, 0, 0, DateTimeKind.Utc),
+                            PayPalCaptureId = "SEED-CAPTURE-0005",
+                            PayPalOrderId = "SEED-ORDER-0005",
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Amount = 70m,
+                            AppointmentId = 9,
+                            CaptureRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000006002"),
+                            CapturedAmount = 70m,
+                            CreateOrderRequestId = new Guid("6f1c2a4e-0a51-4c8e-9d7b-000000006001"),
+                            CreatedAtUtc = new DateTime(2026, 11, 8, 11, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "EUR",
+                            PaidAtUtc = new DateTime(2026, 11, 8, 12, 0, 0, 0, DateTimeKind.Utc),
+                            PayPalCaptureId = "SEED-CAPTURE-0006",
+                            PayPalOrderId = "SEED-ORDER-0006",
                             Status = 1
                         });
                 });
@@ -828,7 +1363,7 @@ namespace Majstorio.Services.Migrations
                             PayPalRefundId = "SEED-REFUND-0001",
                             PaymentId = 2,
                             ProcessedAtUtc = new DateTime(2026, 10, 18, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Reason = "Termin je otkazan prije izvođenja radova.",
+                            Reason = "The appointment was cancelled before the work started.",
                             RequestedByUserId = 1,
                             Status = 1
                         });
@@ -877,11 +1412,51 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 1,
                             AppointmentId = 2,
-                            Comment = "Brzo, uredno i tačno na vrijeme.",
+                            Comment = "Quick, neat and on time.",
                             CreatedAtUtc = new DateTime(2026, 10, 11, 9, 0, 0, 0, DateTimeKind.Utc),
                             CustomerId = 5,
                             Rating = 5,
                             TradespersonProfileId = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AppointmentId = 4,
+                            Comment = "A beautiful wardrobe, finished a day later than agreed.",
+                            CreatedAtUtc = new DateTime(2026, 10, 23, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 11,
+                            Rating = 4,
+                            TradespersonProfileId = 5
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AppointmentId = 5,
+                            Comment = "Professional installation, everything was cleaned up afterwards.",
+                            CreatedAtUtc = new DateTime(2026, 11, 6, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 12,
+                            Rating = 5,
+                            TradespersonProfileId = 6
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AppointmentId = 6,
+                            Comment = "Good work for a fair price.",
+                            CreatedAtUtc = new DateTime(2026, 11, 13, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 13,
+                            Rating = 4,
+                            TradespersonProfileId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AppointmentId = 9,
+                            Comment = "Fixed the leak in under an hour.",
+                            CreatedAtUtc = new DateTime(2026, 11, 9, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 5,
+                            Rating = 5,
+                            TradespersonProfileId = 1
                         });
                 });
 
@@ -948,7 +1523,7 @@ namespace Majstorio.Services.Migrations
                             Id = 2,
                             CityId = 1,
                             CreatedAtUtc = new DateTime(2026, 10, 11, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Query = "klima",
+                            Query = "air conditioner",
                             SearchedAtUtc = new DateTime(2026, 10, 11, 9, 0, 0, 0, DateTimeKind.Utc),
                             ServiceCategoryId = 5,
                             UserId = 2
@@ -958,10 +1533,58 @@ namespace Majstorio.Services.Migrations
                             Id = 3,
                             CityId = 2,
                             CreatedAtUtc = new DateTime(2026, 9, 30, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Query = "luster",
+                            Query = "light fitting",
                             SearchedAtUtc = new DateTime(2026, 9, 30, 9, 0, 0, 0, DateTimeKind.Utc),
                             ServiceCategoryId = 2,
                             UserId = 5
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CityId = 2,
+                            CreatedAtUtc = new DateTime(2026, 10, 11, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Query = "wardrobe",
+                            SearchedAtUtc = new DateTime(2026, 10, 11, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceCategoryId = 4,
+                            UserId = 11
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CityId = 3,
+                            CreatedAtUtc = new DateTime(2026, 10, 24, 9, 0, 0, 0, DateTimeKind.Utc),
+                            SearchedAtUtc = new DateTime(2026, 10, 24, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceCategoryId = 5,
+                            UserId = 12
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CityId = 1,
+                            CreatedAtUtc = new DateTime(2026, 10, 31, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MinimumRating = 4m,
+                            SearchedAtUtc = new DateTime(2026, 10, 31, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceCategoryId = 3,
+                            UserId = 13
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CityId = 3,
+                            CreatedAtUtc = new DateTime(2026, 11, 19, 9, 0, 0, 0, DateTimeKind.Utc),
+                            SearchedAtUtc = new DateTime(2026, 11, 19, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceCategoryId = 1,
+                            UserId = 12
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CityId = 1,
+                            CreatedAtUtc = new DateTime(2026, 11, 24, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Query = "sink",
+                            SearchedAtUtc = new DateTime(2026, 11, 24, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ServiceCategoryId = 1,
+                            UserId = 13
                         });
                 });
 
@@ -997,35 +1620,35 @@ namespace Majstorio.Services.Migrations
                             Id = 1,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
-                            Name = "Vodoinstalaterski radovi"
+                            Name = "Plumbing"
                         },
                         new
                         {
                             Id = 2,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
-                            Name = "Elektroinstalacije"
+                            Name = "Electrical work"
                         },
                         new
                         {
                             Id = 3,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
-                            Name = "Molersko-farbarski radovi"
+                            Name = "Painting and decorating"
                         },
                         new
                         {
                             Id = 4,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
-                            Name = "Stolarija"
+                            Name = "Carpentry"
                         },
                         new
                         {
                             Id = 5,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
-                            Name = "Klima uređaji"
+                            Name = "Air conditioning"
                         });
                 });
 
@@ -1091,8 +1714,8 @@ namespace Majstorio.Services.Migrations
                             CityId = 1,
                             CreatedAtUtc = new DateTime(2026, 11, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             CustomerId = 2,
-                            Description = "Curi slavina u kuhinji, potrebna zamjena.",
-                            DesiredStartUtc = new DateTime(2026, 12, 10, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "The kitchen tap is leaking and needs replacing.",
+                            DesiredStartUtc = new DateTime(2027, 3, 10, 9, 0, 0, 0, DateTimeKind.Utc),
                             MaximumBudget = 100m,
                             ServiceCategoryId = 1,
                             Status = 0
@@ -1104,8 +1727,8 @@ namespace Majstorio.Services.Migrations
                             CityId = 1,
                             CreatedAtUtc = new DateTime(2026, 10, 25, 9, 0, 0, 0, DateTimeKind.Utc),
                             CustomerId = 2,
-                            Description = "Zamjena bojlera od 80 litara.",
-                            DesiredStartUtc = new DateTime(2026, 12, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Replace an 80 litre water heater.",
+                            DesiredStartUtc = new DateTime(2027, 2, 5, 9, 0, 0, 0, DateTimeKind.Utc),
                             MaximumBudget = 300m,
                             ServiceCategoryId = 1,
                             Status = 2
@@ -1117,7 +1740,7 @@ namespace Majstorio.Services.Migrations
                             CityId = 2,
                             CreatedAtUtc = new DateTime(2026, 10, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             CustomerId = 5,
-                            Description = "Ugradnja lustera u dnevnom boravku.",
+                            Description = "Install a light fitting in the living room.",
                             DesiredStartUtc = new DateTime(2026, 10, 10, 9, 0, 0, 0, DateTimeKind.Utc),
                             MaximumBudget = 150m,
                             ServiceCategoryId = 2,
@@ -1130,11 +1753,129 @@ namespace Majstorio.Services.Migrations
                             CityId = 1,
                             CreatedAtUtc = new DateTime(2026, 10, 12, 9, 0, 0, 0, DateTimeKind.Utc),
                             CustomerId = 2,
-                            Description = "Godišnji servis klima uređaja.",
+                            Description = "Yearly air conditioner service.",
                             DesiredStartUtc = new DateTime(2026, 10, 20, 9, 0, 0, 0, DateTimeKind.Utc),
                             MaximumBudget = 120m,
                             ServiceCategoryId = 5,
                             Status = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "Ferhadija 8",
+                            CityId = 2,
+                            CreatedAtUtc = new DateTime(2026, 10, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 11,
+                            Description = "Build a wardrobe for the bedroom.",
+                            DesiredStartUtc = new DateTime(2026, 10, 22, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 500m,
+                            ServiceCategoryId = 4,
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Address = "Turalibegova 20",
+                            CityId = 3,
+                            CreatedAtUtc = new DateTime(2026, 10, 25, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 12,
+                            Description = "Install a new air conditioner in the bedroom.",
+                            DesiredStartUtc = new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 400m,
+                            ServiceCategoryId = 5,
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Address = "Maršala Tita 100",
+                            CityId = 1,
+                            CreatedAtUtc = new DateTime(2026, 11, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 13,
+                            Description = "Paint two rooms and the hallway.",
+                            DesiredStartUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 350m,
+                            ServiceCategoryId = 3,
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Address = "Turalibegova 20",
+                            CityId = 3,
+                            CreatedAtUtc = new DateTime(2026, 11, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 12,
+                            Description = "The air conditioner smells and needs cleaning.",
+                            DesiredStartUtc = new DateTime(2027, 3, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 150m,
+                            ServiceCategoryId = 5,
+                            Status = 0
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Address = "Maršala Tita 100",
+                            CityId = 1,
+                            CreatedAtUtc = new DateTime(2026, 11, 25, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 13,
+                            Description = "The bathroom sink is blocked.",
+                            DesiredStartUtc = new DateTime(2027, 4, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 120m,
+                            ServiceCategoryId = 1,
+                            Status = 0,
+                            TargetTradespersonProfileId = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Address = "Ferhadija 8",
+                            CityId = 2,
+                            CreatedAtUtc = new DateTime(2026, 11, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 11,
+                            Description = "Replace three sockets in the kitchen.",
+                            DesiredStartUtc = new DateTime(2027, 1, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 100m,
+                            ServiceCategoryId = 2,
+                            Status = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Address = "Titova 45",
+                            CityId = 2,
+                            CreatedAtUtc = new DateTime(2026, 10, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 5,
+                            Description = "Repair a balcony door that does not close.",
+                            DesiredStartUtc = new DateTime(2026, 10, 30, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 200m,
+                            ServiceCategoryId = 4,
+                            Status = 4
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Address = "Kralja Tvrtka 12",
+                            CityId = 1,
+                            CreatedAtUtc = new DateTime(2026, 11, 10, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 2,
+                            Description = "Paint the children's room.",
+                            DesiredStartUtc = new DateTime(2026, 11, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 250m,
+                            ServiceCategoryId = 3,
+                            Status = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Address = "Braće Fejića 3",
+                            CityId = 1,
+                            CreatedAtUtc = new DateTime(2026, 10, 28, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerId = 5,
+                            Description = "A pipe under the sink is leaking.",
+                            DesiredStartUtc = new DateTime(2026, 11, 8, 9, 0, 0, 0, DateTimeKind.Utc),
+                            MaximumBudget = 100m,
+                            ServiceCategoryId = 1,
+                            Status = 3
                         });
                 });
 
@@ -1209,9 +1950,11 @@ namespace Majstorio.Services.Migrations
                         new
                         {
                             Id = 3,
+                            AppointmentId = 1,
                             ChangedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
                             ChangedByUserId = 2,
                             CreatedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
                             NewStatus = 1,
                             PreviousStatus = 0,
                             ServiceRequestId = 2
@@ -1220,9 +1963,9 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 4,
                             AppointmentId = 1,
-                            ChangedAtUtc = new DateTime(2026, 10, 27, 12, 0, 0, 0, DateTimeKind.Utc),
-                            ChangedByUserId = 3,
-                            CreatedAtUtc = new DateTime(2026, 10, 27, 12, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 2,
+                            CreatedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
                             NewAppointmentStatus = 1,
                             NewStatus = 2,
                             PreviousAppointmentStatus = 0,
@@ -1241,9 +1984,11 @@ namespace Majstorio.Services.Migrations
                         new
                         {
                             Id = 6,
+                            AppointmentId = 2,
                             ChangedAtUtc = new DateTime(2026, 10, 3, 9, 0, 0, 0, DateTimeKind.Utc),
                             ChangedByUserId = 5,
                             CreatedAtUtc = new DateTime(2026, 10, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
                             NewStatus = 1,
                             PreviousStatus = 0,
                             ServiceRequestId = 3
@@ -1252,9 +1997,9 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 7,
                             AppointmentId = 2,
-                            ChangedAtUtc = new DateTime(2026, 10, 3, 12, 0, 0, 0, DateTimeKind.Utc),
-                            ChangedByUserId = 4,
-                            CreatedAtUtc = new DateTime(2026, 10, 3, 12, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedAtUtc = new DateTime(2026, 10, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 5,
+                            CreatedAtUtc = new DateTime(2026, 10, 3, 9, 0, 0, 0, DateTimeKind.Utc),
                             NewAppointmentStatus = 1,
                             NewStatus = 2,
                             PreviousAppointmentStatus = 0,
@@ -1286,9 +2031,11 @@ namespace Majstorio.Services.Migrations
                         new
                         {
                             Id = 10,
+                            AppointmentId = 3,
                             ChangedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
                             ChangedByUserId = 2,
                             CreatedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
                             NewStatus = 1,
                             PreviousStatus = 0,
                             ServiceRequestId = 4
@@ -1297,9 +2044,9 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 11,
                             AppointmentId = 3,
-                            ChangedAtUtc = new DateTime(2026, 10, 14, 12, 0, 0, 0, DateTimeKind.Utc),
-                            ChangedByUserId = 3,
-                            CreatedAtUtc = new DateTime(2026, 10, 14, 12, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 2,
+                            CreatedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
                             NewAppointmentStatus = 1,
                             NewStatus = 2,
                             PreviousAppointmentStatus = 0,
@@ -1315,10 +2062,317 @@ namespace Majstorio.Services.Migrations
                             CreatedAtUtc = new DateTime(2026, 10, 18, 9, 0, 0, 0, DateTimeKind.Utc),
                             NewAppointmentStatus = 2,
                             NewStatus = 4,
-                            Note = "Kupac je otkazao termin.",
+                            Note = "I sold the flat.",
                             PreviousAppointmentStatus = 1,
                             PreviousStatus = 2,
                             ServiceRequestId = 4
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ChangedAtUtc = new DateTime(2026, 10, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 11,
+                            CreatedAtUtc = new DateTime(2026, 10, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 5
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AppointmentId = 4,
+                            ChangedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 11,
+                            CreatedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
+                            NewStatus = 1,
+                            PreviousStatus = 0,
+                            ServiceRequestId = 5
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AppointmentId = 4,
+                            ChangedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 11,
+                            CreatedAtUtc = new DateTime(2026, 10, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 1,
+                            NewStatus = 2,
+                            PreviousAppointmentStatus = 0,
+                            PreviousStatus = 1,
+                            ServiceRequestId = 5
+                        },
+                        new
+                        {
+                            Id = 16,
+                            AppointmentId = 4,
+                            ChangedAtUtc = new DateTime(2026, 10, 22, 13, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 8,
+                            CreatedAtUtc = new DateTime(2026, 10, 22, 13, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 3,
+                            NewStatus = 3,
+                            PreviousAppointmentStatus = 1,
+                            PreviousStatus = 2,
+                            ServiceRequestId = 5
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ChangedAtUtc = new DateTime(2026, 10, 25, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 12,
+                            CreatedAtUtc = new DateTime(2026, 10, 25, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 6
+                        },
+                        new
+                        {
+                            Id = 18,
+                            AppointmentId = 5,
+                            ChangedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 12,
+                            CreatedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
+                            NewStatus = 1,
+                            PreviousStatus = 0,
+                            ServiceRequestId = 6
+                        },
+                        new
+                        {
+                            Id = 19,
+                            AppointmentId = 5,
+                            ChangedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 12,
+                            CreatedAtUtc = new DateTime(2026, 10, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 1,
+                            NewStatus = 2,
+                            PreviousAppointmentStatus = 0,
+                            PreviousStatus = 1,
+                            ServiceRequestId = 6
+                        },
+                        new
+                        {
+                            Id = 20,
+                            AppointmentId = 5,
+                            ChangedAtUtc = new DateTime(2026, 11, 5, 12, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 9,
+                            CreatedAtUtc = new DateTime(2026, 11, 5, 12, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 3,
+                            NewStatus = 3,
+                            PreviousAppointmentStatus = 1,
+                            PreviousStatus = 2,
+                            ServiceRequestId = 6
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ChangedAtUtc = new DateTime(2026, 11, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 13,
+                            CreatedAtUtc = new DateTime(2026, 11, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 7
+                        },
+                        new
+                        {
+                            Id = 22,
+                            AppointmentId = 6,
+                            ChangedAtUtc = new DateTime(2026, 11, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 13,
+                            CreatedAtUtc = new DateTime(2026, 11, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
+                            NewStatus = 1,
+                            PreviousStatus = 0,
+                            ServiceRequestId = 7
+                        },
+                        new
+                        {
+                            Id = 23,
+                            AppointmentId = 6,
+                            ChangedAtUtc = new DateTime(2026, 11, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 13,
+                            CreatedAtUtc = new DateTime(2026, 11, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 1,
+                            NewStatus = 2,
+                            PreviousAppointmentStatus = 0,
+                            PreviousStatus = 1,
+                            ServiceRequestId = 7
+                        },
+                        new
+                        {
+                            Id = 24,
+                            AppointmentId = 6,
+                            ChangedAtUtc = new DateTime(2026, 11, 12, 17, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 7,
+                            CreatedAtUtc = new DateTime(2026, 11, 12, 17, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 3,
+                            NewStatus = 3,
+                            PreviousAppointmentStatus = 1,
+                            PreviousStatus = 2,
+                            ServiceRequestId = 7
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ChangedAtUtc = new DateTime(2026, 11, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 12,
+                            CreatedAtUtc = new DateTime(2026, 11, 20, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 8
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ChangedAtUtc = new DateTime(2026, 11, 25, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 13,
+                            CreatedAtUtc = new DateTime(2026, 11, 25, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 9
+                        },
+                        new
+                        {
+                            Id = 27,
+                            ChangedAtUtc = new DateTime(2026, 11, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 11,
+                            CreatedAtUtc = new DateTime(2026, 11, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 10
+                        },
+                        new
+                        {
+                            Id = 28,
+                            AppointmentId = 7,
+                            ChangedAtUtc = new DateTime(2026, 11, 17, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 11,
+                            CreatedAtUtc = new DateTime(2026, 11, 17, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
+                            NewStatus = 1,
+                            PreviousStatus = 0,
+                            ServiceRequestId = 10
+                        },
+                        new
+                        {
+                            Id = 29,
+                            AppointmentId = 7,
+                            ChangedAtUtc = new DateTime(2026, 11, 17, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 11,
+                            CreatedAtUtc = new DateTime(2026, 11, 17, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 1,
+                            NewStatus = 2,
+                            PreviousAppointmentStatus = 0,
+                            PreviousStatus = 1,
+                            ServiceRequestId = 10
+                        },
+                        new
+                        {
+                            Id = 30,
+                            ChangedAtUtc = new DateTime(2026, 10, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 5,
+                            CreatedAtUtc = new DateTime(2026, 10, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 11
+                        },
+                        new
+                        {
+                            Id = 31,
+                            ChangedAtUtc = new DateTime(2026, 10, 9, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 5,
+                            CreatedAtUtc = new DateTime(2026, 10, 9, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 4,
+                            Note = "No longer needed.",
+                            PreviousStatus = 0,
+                            ServiceRequestId = 11
+                        },
+                        new
+                        {
+                            Id = 32,
+                            ChangedAtUtc = new DateTime(2026, 11, 10, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 2,
+                            CreatedAtUtc = new DateTime(2026, 11, 10, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 12
+                        },
+                        new
+                        {
+                            Id = 33,
+                            AppointmentId = 8,
+                            ChangedAtUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 2,
+                            CreatedAtUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
+                            NewStatus = 1,
+                            PreviousStatus = 0,
+                            ServiceRequestId = 12
+                        },
+                        new
+                        {
+                            Id = 34,
+                            AppointmentId = 8,
+                            ChangedAtUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 2,
+                            CreatedAtUtc = new DateTime(2026, 11, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 1,
+                            NewStatus = 2,
+                            PreviousAppointmentStatus = 0,
+                            PreviousStatus = 1,
+                            ServiceRequestId = 12
+                        },
+                        new
+                        {
+                            Id = 35,
+                            AppointmentId = 8,
+                            ChangedAtUtc = new DateTime(2026, 11, 20, 14, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 7,
+                            CreatedAtUtc = new DateTime(2026, 11, 20, 14, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 3,
+                            NewStatus = 3,
+                            PreviousAppointmentStatus = 1,
+                            PreviousStatus = 2,
+                            ServiceRequestId = 12
+                        },
+                        new
+                        {
+                            Id = 36,
+                            ChangedAtUtc = new DateTime(2026, 10, 28, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 5,
+                            CreatedAtUtc = new DateTime(2026, 10, 28, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewStatus = 0,
+                            ServiceRequestId = 13
+                        },
+                        new
+                        {
+                            Id = 37,
+                            AppointmentId = 9,
+                            ChangedAtUtc = new DateTime(2026, 10, 30, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 5,
+                            CreatedAtUtc = new DateTime(2026, 10, 30, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 0,
+                            NewStatus = 1,
+                            PreviousStatus = 0,
+                            ServiceRequestId = 13
+                        },
+                        new
+                        {
+                            Id = 38,
+                            AppointmentId = 9,
+                            ChangedAtUtc = new DateTime(2026, 10, 30, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 5,
+                            CreatedAtUtc = new DateTime(2026, 10, 30, 9, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 1,
+                            NewStatus = 2,
+                            PreviousAppointmentStatus = 0,
+                            PreviousStatus = 1,
+                            ServiceRequestId = 13
+                        },
+                        new
+                        {
+                            Id = 39,
+                            AppointmentId = 9,
+                            ChangedAtUtc = new DateTime(2026, 11, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            ChangedByUserId = 3,
+                            CreatedAtUtc = new DateTime(2026, 11, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            NewAppointmentStatus = 3,
+                            NewStatus = 3,
+                            PreviousAppointmentStatus = 1,
+                            PreviousStatus = 2,
+                            ServiceRequestId = 13
                         });
                 });
 
@@ -1375,7 +2429,7 @@ namespace Majstorio.Services.Migrations
                             ApprovedByUserId = 1,
                             CityId = 1,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Vodoinstalater s 12 godina iskustva. Popravke, zamjena bojlera i servis klima uređaja.",
+                            Description = "Plumber with 12 years of experience. Repairs, water heater replacement and air conditioner service.",
                             IsActive = true,
                             IsApproved = true,
                             UserId = 3
@@ -1387,7 +2441,7 @@ namespace Majstorio.Services.Migrations
                             ApprovedByUserId = 1,
                             CityId = 2,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Licencirani električar. Instalacije, rasvjeta i zamjena utičnica.",
+                            Description = "Licensed electrician. Installations, lighting and socket replacement.",
                             IsActive = true,
                             IsApproved = true,
                             UserId = 4
@@ -1397,10 +2451,68 @@ namespace Majstorio.Services.Migrations
                             Id = 3,
                             CityId = 1,
                             CreatedAtUtc = new DateTime(2026, 10, 28, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Moler i farbar, unutrašnji i vanjski radovi.",
+                            Description = "Painter and decorator, indoor and outdoor work.",
                             IsActive = true,
                             IsApproved = false,
                             UserId = 6
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ApprovedAtUtc = new DateTime(2026, 9, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ApprovedByUserId = 1,
+                            CityId = 1,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Painter with 15 years of experience. Walls, ceilings and facades.",
+                            IsActive = true,
+                            IsApproved = true,
+                            UserId = 7
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ApprovedAtUtc = new DateTime(2026, 9, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ApprovedByUserId = 1,
+                            CityId = 2,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Carpenter. Custom furniture, doors and windows.",
+                            IsActive = true,
+                            IsApproved = true,
+                            UserId = 8
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ApprovedAtUtc = new DateTime(2026, 9, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ApprovedByUserId = 1,
+                            CityId = 3,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Air conditioner installation and service, small electrical repairs.",
+                            IsActive = true,
+                            IsApproved = true,
+                            UserId = 9
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ApprovedAtUtc = new DateTime(2026, 9, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ApprovedByUserId = 1,
+                            CityId = 3,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Plumber for bathrooms and kitchens, air conditioner cleaning.",
+                            IsActive = true,
+                            IsApproved = true,
+                            UserId = 10
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CityId = 4,
+                            CreatedAtUtc = new DateTime(2026, 11, 22, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Carpenter for kitchen cabinets and wardrobes.",
+                            IsActive = true,
+                            IsApproved = false,
+                            UserId = 14
                         });
                 });
 
@@ -1458,12 +2570,12 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 1,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Otklanjanje curenja, zamjena slavina i bojlera.",
+                            Description = "Fixing leaks, replacing taps and water heaters.",
                             EstimatedDurationMinutes = 90,
                             IsActive = true,
                             MaximumPrice = 300m,
                             MinimumPrice = 30m,
-                            Name = "Popravka slavina i bojlera",
+                            Name = "Tap and water heater repair",
                             ServiceCategoryId = 1,
                             TradespersonProfileId = 1
                         },
@@ -1471,12 +2583,12 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 2,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Čišćenje, dopuna plina i redovni servis.",
+                            Description = "Cleaning, gas refill and regular service.",
                             EstimatedDurationMinutes = 60,
                             IsActive = true,
                             MaximumPrice = 150m,
                             MinimumPrice = 50m,
-                            Name = "Servis klima uređaja",
+                            Name = "Air conditioner service",
                             ServiceCategoryId = 5,
                             TradespersonProfileId = 1
                         },
@@ -1484,12 +2596,12 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 3,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Zamjena i ugradnja utičnica, prekidača i osigurača.",
+                            Description = "Replacing and installing sockets, switches and fuses.",
                             EstimatedDurationMinutes = 45,
                             IsActive = true,
                             MaximumPrice = 80m,
                             MinimumPrice = 20m,
-                            Name = "Zamjena utičnica i prekidača",
+                            Name = "Socket and switch replacement",
                             ServiceCategoryId = 2,
                             TradespersonProfileId = 2
                         },
@@ -1497,12 +2609,12 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 4,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Montaža lustera, LED traka i vanjske rasvjete.",
+                            Description = "Mounting light fittings, LED strips and outdoor lights.",
                             EstimatedDurationMinutes = 120,
                             IsActive = true,
                             MaximumPrice = 200m,
                             MinimumPrice = 40m,
-                            Name = "Ugradnja rasvjete",
+                            Name = "Lighting installation",
                             ServiceCategoryId = 2,
                             TradespersonProfileId = 2
                         },
@@ -1510,14 +2622,131 @@ namespace Majstorio.Services.Migrations
                         {
                             Id = 5,
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Gletovanje i krečenje prostorija.",
+                            Description = "Plastering and painting rooms.",
                             EstimatedDurationMinutes = 480,
                             IsActive = true,
                             MaximumPrice = 600m,
                             MinimumPrice = 100m,
-                            Name = "Krečenje stanova",
+                            Name = "Flat painting",
                             ServiceCategoryId = 3,
                             TradespersonProfileId = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Walls and ceilings, two coats.",
+                            EstimatedDurationMinutes = 480,
+                            IsActive = true,
+                            MaximumPrice = 700m,
+                            MinimumPrice = 120m,
+                            Name = "Interior painting",
+                            ServiceCategoryId = 3,
+                            TradespersonProfileId = 4
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Cleaning and painting of house facades.",
+                            EstimatedDurationMinutes = 960,
+                            IsActive = true,
+                            MaximumPrice = 2500m,
+                            MinimumPrice = 400m,
+                            Name = "Facade painting",
+                            ServiceCategoryId = 3,
+                            TradespersonProfileId = 4
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Wardrobes, shelves and tables made to measure.",
+                            EstimatedDurationMinutes = 480,
+                            IsActive = true,
+                            MaximumPrice = 1500m,
+                            MinimumPrice = 150m,
+                            Name = "Custom furniture",
+                            ServiceCategoryId = 4,
+                            TradespersonProfileId = 5
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Adjusting hinges, locks and seals.",
+                            EstimatedDurationMinutes = 90,
+                            IsActive = true,
+                            MaximumPrice = 200m,
+                            MinimumPrice = 30m,
+                            Name = "Door and window repair",
+                            ServiceCategoryId = 4,
+                            TradespersonProfileId = 5
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Installing indoor and outdoor units.",
+                            EstimatedDurationMinutes = 180,
+                            IsActive = true,
+                            MaximumPrice = 450m,
+                            MinimumPrice = 150m,
+                            Name = "Air conditioner installation",
+                            ServiceCategoryId = 5,
+                            TradespersonProfileId = 6
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Small repairs of sockets and lights.",
+                            EstimatedDurationMinutes = 60,
+                            IsActive = true,
+                            MaximumPrice = 120m,
+                            MinimumPrice = 25m,
+                            Name = "Electrical repairs",
+                            ServiceCategoryId = 2,
+                            TradespersonProfileId = 6
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sinks, showers and toilets.",
+                            EstimatedDurationMinutes = 120,
+                            IsActive = true,
+                            MaximumPrice = 400m,
+                            MinimumPrice = 40m,
+                            Name = "Bathroom plumbing",
+                            ServiceCategoryId = 1,
+                            TradespersonProfileId = 7
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Cleaning and disinfection of indoor units.",
+                            EstimatedDurationMinutes = 60,
+                            IsActive = true,
+                            MaximumPrice = 90m,
+                            MinimumPrice = 40m,
+                            Name = "Air conditioner cleaning",
+                            ServiceCategoryId = 5,
+                            TradespersonProfileId = 7
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Making and installing kitchen cabinets.",
+                            EstimatedDurationMinutes = 960,
+                            IsActive = true,
+                            MaximumPrice = 2000m,
+                            MinimumPrice = 300m,
+                            Name = "Kitchen cabinets",
+                            ServiceCategoryId = 4,
+                            TradespersonProfileId = 8
                         });
                 });
 

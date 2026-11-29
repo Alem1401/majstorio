@@ -2,13 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:majstorio_desktop/models/auth/auth_session.dart';
 
-// The API address. Override it when starting the app:
-//   flutter run -d windows --dart-define=API_BASE_URL=http://localhost:5000
 const String baseUrl = String.fromEnvironment(
   "API_BASE_URL",
   defaultValue: "http://localhost:5000",
 );
-
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
@@ -20,7 +17,6 @@ Map<String, String> authHeaders() {
     if (AuthSession.token != null) "Authorization": "Bearer ${AuthSession.token}",
   };
 }
-
 
 void checkUnauthorized(http.Response response) {
   if (response.statusCode != 401) return;

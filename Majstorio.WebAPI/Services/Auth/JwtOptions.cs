@@ -2,12 +2,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Majstorio.WebAPI.Services.Auth;
 
-// Bound from the Jwt__* entries in .env; nothing here is hardcoded.
 public sealed class JwtOptions
 {
     public const string SectionName = "Jwt";
 
-    // HMAC-SHA256 needs a key of at least 256 bits.
     public const int MinimumKeyLength = 32;
 
     [Required]

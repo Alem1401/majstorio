@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:majstorio_mobile/theme/app_theme.dart';
 
-// The three states every screen that loads data can be in, besides showing the data:
-// still loading, failed (with a retry button), or loaded but empty.
-
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
 
@@ -40,7 +37,7 @@ class ErrorView extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
-                label: const Text("Pokušaj ponovo"),
+                label: const Text("Try again"),
               ),
             ],
           ],
@@ -51,7 +48,7 @@ class ErrorView extends StatelessWidget {
 }
 
 class EmptyView extends StatelessWidget {
-  const EmptyView({super.key, this.message = "Nema rezultata.", this.icon = Icons.inbox_outlined});
+  const EmptyView({super.key, this.message = "No results.", this.icon = Icons.inbox_outlined});
 
   final String message;
   final IconData icon;

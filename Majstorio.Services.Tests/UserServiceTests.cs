@@ -114,7 +114,6 @@ public class UserServiceTests : IDisposable
         sameUserName.UserName = first.UserName;
         Assert.Equal(ErrorType.Conflict, (await _service.UpdateUserAsync(sameUserName)).ErrorType);
 
-        // Saving a user with their own unchanged email and user name is allowed.
         Assert.True((await _service.UpdateUserAsync(Request(second))).IsSuccess);
     }
 

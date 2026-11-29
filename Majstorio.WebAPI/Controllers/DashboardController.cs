@@ -7,7 +7,6 @@ namespace Majstorio.WebAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-// The dashboard is part of the desktop administration.
 [Authorize(Roles = RoleNames.Administrator)]
 public class DashboardController : ControllerBase
 {

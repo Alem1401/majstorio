@@ -9,7 +9,6 @@ public class StatusHistoryConfiguration : IEntityTypeConfiguration<StatusHistory
     {
         builder.Property(history => history.Note).HasMaxLength(ColumnLengths.LongText);
 
-        // History rows belong to their request and go with it.
         builder.HasOne(history => history.ServiceRequest)
             .WithMany(request => request.StatusHistories)
             .HasForeignKey(history => history.ServiceRequestId)

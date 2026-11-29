@@ -15,9 +15,6 @@ import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:majstorio_mobile/widgets/pager.dart';
 import 'package:provider/provider.dart';
 
-// "Radni prostor" for a tradesperson: open requests (status Created) the API lets them see —
-// requests in their city and categories, plus requests they own or already offered on.
-// Each row says whether an offer was already sent. Opening a row shows the request with the offer actions.
 class OpenRequestsScreen extends StatefulWidget {
   const OpenRequestsScreen({super.key});
 
@@ -30,7 +27,6 @@ class _OpenRequestsScreenState extends State<OpenRequestsScreen> {
   late OfferProvider _offerProvider;
 
   var requests = <ServiceRequest>[];
-  // The requests this tradesperson already sent an offer for.
   var offeredRequestIds = <int>{};
   var isLoading = true;
   String? error;
@@ -64,7 +60,6 @@ class _OpenRequestsScreenState extends State<OpenRequestsScreen> {
       error = null;
     });
     try {
-      // Both calls run at the same time.
       var requestsCall = _serviceRequestProvider.get(
         ServiceRequestSearchRequest(page: page, pageSize: pageSize, status: ServiceRequest.created),
       );
@@ -113,11 +108,11 @@ class _OpenRequestsScreenState extends State<OpenRequestsScreen> {
                     ),
                   ),
                   if (isOwn)
-                    const StatusChip("Vaš zahtjev")
+                    const StatusChip("Your request")
                   else if (isOffered)
-                    const StatusChip("Ponuda poslana")
+                    const StatusChip("Offer sent")
                   else
-                    const StatusChip("Nova", highlighted: true),
+                    const StatusChip("New", highlighted: true),
                 ],
               ),
               const SizedBox(height: 6),
@@ -130,9 +125,9 @@ class _OpenRequestsScreenState extends State<OpenRequestsScreen> {
                   IconText(Icons.person_outline, request.customerName),
                   IconText(Icons.place_outlined, request.cityName),
                   IconText(Icons.schedule, formatDateTime(request.desiredStartUtc)),
-                  IconText(Icons.euro, "do ${formatMoney(request.maximumBudget)}"),
+                  IconText(Icons.euro, "up to ${formatMoney(request.maximumBudget)}"),
                   if (request.targetTradespersonProfileId != null)
-                    const IconText(Icons.person_pin_outlined, "Upućen vama"),
+                    const IconText(Icons.person_pin_outlined, "Sent to you"),
                 ],
               ),
             ],
@@ -146,7 +141,7 @@ class _OpenRequestsScreenState extends State<OpenRequestsScreen> {
     if (isLoading && requests.isEmpty) return const LoadingView();
     if (error != null) return ErrorView(message: error!, onRetry: loadRequests);
     if (requests.isEmpty) {
-      return const EmptyView(message: "Trenutno nema novih zahtjeva za vas.", icon: Icons.work_outline);
+      return const EmptyView(message: "There are no new requests for you right now.", icon: Icons.work_outline);
     }
     return Column(
       children: [
@@ -170,7 +165,7 @@ class _OpenRequestsScreenState extends State<OpenRequestsScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Radni prostor",
+      title: "Workspace",
       child: RefreshIndicator(
         onRefresh: loadRequests,
         child: ListView(
@@ -180,8 +175,8 @@ class _OpenRequestsScreenState extends State<OpenRequestsScreen> {
               child: ListTile(
                 minTileHeight: 56,
                 leading: const Icon(Icons.engineering_outlined, color: AppTheme.ink),
-                title: const Text("Aktivne usluge"),
-                subtitle: const Text("Dogovoreni poslovi koji su u toku"),
+                title: const Text("Active jobs"),
+                subtitle: const Text("Agreed jobs in progress"),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {
                   Navigator.push(
@@ -191,7 +186,7 @@ class _OpenRequestsScreenState extends State<OpenRequestsScreen> {
                 },
               ),
             ),
-            const SectionTitle("Novi zahtjevi"),
+            const SectionTitle("New requests"),
             buildResults(),
           ],
         ),

@@ -3,8 +3,6 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Majstorio.Services.Database;
 
-// A user account. ASP.NET Identity (IdentityUser) provides Id, UserName, Email, PhoneNumber,
-// PasswordHash and its security columns; the rest belongs to Majstorio.
 public class ApplicationUser : IdentityUser<int>
 {
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
@@ -17,7 +15,6 @@ public class ApplicationUser : IdentityUser<int>
     public string? PasswordResetTokenHash { get; set; }
     public DateTime? PasswordResetTokenExpiresAtUtc { get; set; }
 
-    // A user has at most one tradesperson profile; null for customers and administrators.
     public TradespersonProfile? TradespersonProfile { get; set; }
 
     public ICollection<TradespersonProfile> ApprovedTradespersonProfiles { get; set; } = new List<TradespersonProfile>();

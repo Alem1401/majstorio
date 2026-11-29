@@ -19,14 +19,12 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
   late AppointmentProvider _provider;
   var appointments = <Appointment>[];
 
-  // Null shows appointments in every status.
   int? status;
 
   var page = 1;
   var pageSize = 10;
   var totalCount = 0;
 
-  // Sends the page and the status filter to the API. The filter and the pager both call this.
   void loadAppointments() async {
     var response = await _provider.get(
       AppointmentSearchRequest(page: page, pageSize: pageSize, status: status),

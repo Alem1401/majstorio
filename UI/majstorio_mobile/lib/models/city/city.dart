@@ -1,4 +1,3 @@
-// A city a request or a tradesperson belongs to. Mirrors CityResponse on the backend.
 class City {
   final int id;
   final String name;

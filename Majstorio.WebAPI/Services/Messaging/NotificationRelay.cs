@@ -6,8 +6,6 @@ using RabbitMQ.Client.Events;
 
 namespace Majstorio.WebAPI.Services.Messaging;
 
-// Listens for "notification created" from the Worker and pushes it to that user's phone through the hub.
-// It lives in the API because the phones are connected to the API; the notification itself is made by the Worker.
 public class NotificationRelay : BackgroundService
 {
     private const string CreatedRoutingKey = "notification.created";
@@ -26,7 +24,6 @@ public class NotificationRelay : BackgroundService
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        // If RabbitMQ is not up yet or the connection drops, log why and connect again.
         while (!stoppingToken.IsCancellationRequested)
         {
             try
@@ -51,7 +48,6 @@ public class NotificationRelay : BackgroundService
         await using var channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken);
 
         await channel.ExchangeDeclareAsync(exchange, ExchangeType.Direct, durable: true, cancellationToken: stoppingToken);
-        // A temporary queue with a generated name: a push is only useful while the API is running.
         var queue = (await channel.QueueDeclareAsync(cancellationToken: stoppingToken)).QueueName;
         await channel.QueueBindAsync(queue, exchange, CreatedRoutingKey, cancellationToken: stoppingToken);
 
@@ -61,7 +57,6 @@ public class NotificationRelay : BackgroundService
             var userId = Encoding.UTF8.GetString(delivery.Body.ToArray());
             await _hub.Clients.User(userId).SendAsync("notificationCreated", stoppingToken);
         };
-        // No ack is needed: the notification is already saved, and the phone loads missed ones when it connects.
         await channel.BasicConsumeAsync(queue, autoAck: true, consumer: consumer, cancellationToken: stoppingToken);
 
         while (connection.IsOpen)

@@ -10,7 +10,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Services;
 
-// Notifications are written by the Worker; here a user only reads their own and marks them read.
 public class NotificationService : INotificationService
 {
     private const string NotFoundMessage = "Notification not found.";
@@ -42,7 +41,6 @@ public class NotificationService : INotificationService
 
     public async Task<Result> MarkAsReadAsync(CurrentUser user, int id)
     {
-        // Another user's notification is reported as not found, so ids cannot be probed.
         var notification = await _ctx.Notifications
             .FirstOrDefaultAsync(notification => notification.Id == id && notification.UserId == user.Id);
         if (notification == null)

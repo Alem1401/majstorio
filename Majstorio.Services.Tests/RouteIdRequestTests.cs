@@ -6,7 +6,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Update requests carry the record's id, but only the controller may set it, from the URL.
 public class RouteIdRequestTests
 {
     public static IEnumerable<object[]> UpdateRequestTypes() => typeof(CityCreateRequest).Assembly.GetTypes()

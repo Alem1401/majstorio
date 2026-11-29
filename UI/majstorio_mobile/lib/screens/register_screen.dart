@@ -8,7 +8,6 @@ import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:majstorio_mobile/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 
-// Creates a customer account. Tradesperson accounts are approved by the administrator on the desktop.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -28,7 +27,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   late AuthProvider _authProvider;
 
   var isSaving = false;
-  // Errors the API returned for single fields, shown under those fields.
   var serverErrors = <String, String>{};
 
   @override
@@ -66,7 +64,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
       );
       if (!mounted) return;
-      showMessage(context, "Račun je kreiran. Prijavite se.");
+      showMessage(context, "The account was created. Sign in.");
       Navigator.pop(context, _userName.text.trim());
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -104,7 +102,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: "Registracija",
+      title: "Registration",
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
@@ -117,27 +115,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 children: [
                   const FormHeader(
                     icon: Icons.person_add_alt_1_outlined,
-                    title: "Novi račun",
-                    subtitle: "Unesite podatke za korisnički račun.",
+                    title: "New account",
+                    subtitle: "Enter the details of the account.",
                   ),
                   const SizedBox(height: 24),
                   const Divider(),
                   const SizedBox(height: 24),
-                  field(_firstName, "Ime", Icons.badge_outlined, "firstName",
-                      validator: (value) => validate.requiredText(value, "Ime je obavezno")),
-                  field(_lastName, "Prezime", Icons.badge_outlined, "lastName",
-                      validator: (value) => validate.requiredText(value, "Prezime je obavezno")),
-                  field(_userName, "Korisničko ime", Icons.person_outline, "userName",
-                      validator: (value) => validate.requiredText(value, "Korisničko ime je obavezno")),
-                  field(_email, "E-pošta", Icons.email_outlined, "email",
+                  field(_firstName, "First name", Icons.badge_outlined, "firstName",
+                      validator: (value) => validate.requiredText(value, "First name is required")),
+                  field(_lastName, "Last name", Icons.badge_outlined, "lastName",
+                      validator: (value) => validate.requiredText(value, "Last name is required")),
+                  field(_userName, "User name", Icons.person_outline, "userName",
+                      validator: (value) => validate.requiredText(value, "User name is required")),
+                  field(_email, "E-mail", Icons.email_outlined, "email",
                       validator: validate.email, keyboardType: TextInputType.emailAddress),
-                  field(_phone, "Telefon (nije obavezno)", Icons.phone_outlined, "phoneNumber",
+                  field(_phone, "Phone (optional)", Icons.phone_outlined, "phoneNumber",
                       validator: validate.phone, keyboardType: TextInputType.phone),
-                  field(_password, "Lozinka", Icons.lock_outline, "password",
+                  field(_password, "Password", Icons.lock_outline, "password",
                       validator: validate.password, obscure: true),
-                  field(_confirmPassword, "Ponovite lozinku", Icons.lock_outline, "confirmPassword",
+                  field(_confirmPassword, "Repeat the password", Icons.lock_outline, "confirmPassword",
                       obscure: true, validator: (value) {
-                    if (value != _password.text) return "Lozinke se ne podudaraju";
+                    if (value != _password.text) return "The passwords do not match";
                     return null;
                   }),
                   const SizedBox(height: 8),
@@ -146,7 +144,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: ElevatedButton.icon(
                       onPressed: isSaving ? null : register,
                       icon: const Icon(Icons.check),
-                      label: Text(isSaving ? "Spremanje..." : "Registruj se"),
+                      label: Text(isSaving ? "Saving..." : "Register"),
                     ),
                   ),
                 ],

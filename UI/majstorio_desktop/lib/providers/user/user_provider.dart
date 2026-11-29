@@ -8,8 +8,6 @@ import 'dart:convert';
 class UserProvider extends BaseProvider<User> {
   UserProvider() : super("Users", User.fromJson);
 
-  //Future<int> post(User user) will be implemented as a  register endpoint
-  
   Future<int> delete(User user) async {
     var response = await http.delete(Uri.parse("$baseUrl/Users/${user.id}"), headers: authHeaders());
     checkUnauthorized(response);

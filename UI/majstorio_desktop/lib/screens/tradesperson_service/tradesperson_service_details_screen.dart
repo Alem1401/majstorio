@@ -10,7 +10,6 @@ import 'package:majstorio_desktop/utils/error_message.dart';
 import 'package:majstorio_desktop/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 
-// The form for adding or editing one service of a tradesperson.
 class TradespersonServiceDetailsScreen extends StatefulWidget {
   const TradespersonServiceDetailsScreen({super.key, required this.tradespersonProfileId, this.toUpdate});
 
@@ -31,7 +30,6 @@ class _TradespersonServiceDetailsScreenState extends State<TradespersonServiceDe
   final _maximumPrice = TextEditingController();
   final _duration = TextEditingController();
 
-  // Null until the categories are loaded.
   List<Category>? categories;
   int? categoryId;
   var isActive = true;
@@ -63,7 +61,6 @@ class _TradespersonServiceDetailsScreenState extends State<TradespersonServiceDe
     super.dispose();
   }
 
-  // Active categories, plus the current one even when it was deactivated.
   void loadCategories() async {
     try {
       var response = await _categoryProvider.get(CategorySearchRequest(pageSize: 100));
@@ -81,7 +78,6 @@ class _TradespersonServiceDetailsScreenState extends State<TradespersonServiceDe
     }
   }
 
-  // Accepts both "12.50" and "12,50"; null when the text is not a price with at most 2 decimals.
   double? parsePrice(String? value) {
     var text = (value ?? "").trim().replaceAll(",", ".");
     if (!RegExp(r'^\d+(\.\d{1,2})?$').hasMatch(text)) return null;

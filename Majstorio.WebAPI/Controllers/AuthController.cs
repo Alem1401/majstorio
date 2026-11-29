@@ -23,7 +23,6 @@ public class AuthController : ControllerBase
         _resultMapper = resultMapper;
     }
 
-    // The request has no role field: every registered account is a Customer.
     [AllowAnonymous]
     [HttpPost("register")]
     public async Task<IActionResult> Register([FromBody] UserCreateRequest request)
@@ -50,7 +49,6 @@ public class AuthController : ControllerBase
     {
         await _authService.CreatePasswordResetTokenAsync(request);
 
-        // The answer is the same whether or not the e-mail belongs to an account.
         return Ok(new ForgotPasswordResponse
         {
             Message = "If an account with that e-mail exists, a password reset token was sent to it."

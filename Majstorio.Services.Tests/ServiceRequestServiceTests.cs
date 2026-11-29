@@ -48,7 +48,6 @@ public class ServiceRequestServiceTests : IDisposable
     [Fact]
     public void CreateRequest_HasNoCustomerOrStatusField()
     {
-        // Nothing the client sends can choose the owner or the initial status.
         var names = typeof(ServiceRequestCreateRequest).GetProperties().Select(property => property.Name);
 
         Assert.DoesNotContain("CustomerId", names);

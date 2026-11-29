@@ -20,7 +20,6 @@ class ReportProvider extends ChangeNotifier {
     return rows.map((row) => TradespersonReportRow.fromJson(row)).toList();
   }
 
-  // Both reports return a plain JSON list of rows.
   Future<List<dynamic>> _getRows(String route, ReportFilter filter) async {
     var response = await http.get(
       Uri.parse(

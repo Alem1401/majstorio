@@ -3,7 +3,6 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Majstorio.Services.Auth;
 
-// ASP.NET Identity stores the accounts and hashes the passwords. Signing in still returns our JWT.
 public static class IdentitySetup
 {
     public const int MinimumPasswordLength = 4;
@@ -17,7 +16,6 @@ public static class IdentitySetup
                 options.Password.RequireLowercase = false;
                 options.Password.RequireUppercase = false;
                 options.Password.RequireNonAlphanumeric = false;
-                // Any characters are allowed in a user name.
                 options.User.AllowedUserNameCharacters = string.Empty;
             })
             .AddEntityFrameworkStores<MajstorioDbContext>();

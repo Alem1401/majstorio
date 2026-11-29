@@ -1,4 +1,3 @@
-// What PUT /Account accepts: only personal details. The user name and the role cannot be changed here.
 class ProfileUpdateRequest {
   final String email;
   final String? phoneNumber;

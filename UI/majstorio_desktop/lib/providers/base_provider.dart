@@ -11,7 +11,6 @@ class BaseProvider<T> extends ChangeNotifier {
   String route;
   final T Function(Map<String, dynamic>) fromJson;
 
-  // One page of the list. The request carries the page, the page size and the filters that are set.
   Future<PagedResult<T>> get(BaseSearchRequest request) async {
     var response = await http.get(
       Uri.parse("$baseUrl/$route").replace(queryParameters: request.toQueryParameters()),

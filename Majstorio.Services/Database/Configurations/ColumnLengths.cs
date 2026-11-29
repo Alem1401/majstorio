@@ -1,6 +1,5 @@
 namespace Majstorio.Services.Database.Configurations;
 
-// Shared column sizes so the configurations and the validators agree on one set of limits.
 public static class ColumnLengths
 {
     public const int Name = 100;

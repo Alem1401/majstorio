@@ -14,8 +14,6 @@ import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:majstorio_mobile/widgets/pager.dart';
 import 'package:provider/provider.dart';
 
-// The customer's requests ("Zahtjevi"), newest first, filtered by one status at a time.
-// With history: true it shows only finished requests (Completed and Cancelled): the customer's history.
 class ServiceRequestsScreen extends StatefulWidget {
   const ServiceRequestsScreen({super.key, this.history = false});
 
@@ -33,7 +31,6 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
   var isLoading = true;
   String? error;
 
-  // The API filters by one status; null means every status (only on the main list).
   int? status;
 
   var page = 1;
@@ -41,20 +38,18 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
   var totalCount = 0;
   var _loadNumber = 0;
 
-  // The statuses the chips offer.
   Map<int?, String> get statusChoices => widget.history
       ? {
           ServiceRequest.completed: ServiceRequest.statusNames[ServiceRequest.completed]!,
           ServiceRequest.cancelled: ServiceRequest.statusNames[ServiceRequest.cancelled]!,
         }
-      : {null: "Svi", ...ServiceRequest.statusNames};
+      : {null: "All", ...ServiceRequest.statusNames};
 
   @override
   void initState() {
     _serviceRequestProvider = context.read<ServiceRequestProvider>();
     _offerProvider = context.read<OfferProvider>();
     status = widget.history ? ServiceRequest.completed : null;
-    // Any change to a request or an offer can change this list.
     _serviceRequestProvider.addListener(loadRequests);
     _offerProvider.addListener(loadRequests);
     loadRequests();
@@ -99,7 +94,6 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
       MaterialPageRoute(builder: (context) => const ServiceRequestFormScreen()),
     );
     if (created == true) {
-      // The new request is the newest one: show the first page without a filter so it is visible at the top.
       setState(() {
         status = null;
       });
@@ -142,7 +136,7 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
                 children: [
                   IconText(Icons.place_outlined, request.cityName),
                   IconText(Icons.schedule, formatDateTime(request.desiredStartUtc)),
-                  IconText(Icons.euro, "do ${formatMoney(request.maximumBudget)}"),
+                  IconText(Icons.euro, "up to ${formatMoney(request.maximumBudget)}"),
                 ],
               ),
             ],
@@ -157,7 +151,7 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
     if (error != null) return ErrorView(message: error!, onRetry: loadRequests);
     if (requests.isEmpty) {
       return EmptyView(
-        message: status == null ? "Još nemate zahtjeva." : "Nema zahtjeva sa ovim statusom.",
+        message: status == null ? "You have no requests yet." : "There are no requests with this status.",
         icon: Icons.assignment_outlined,
       );
     }
@@ -183,7 +177,7 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
   @override
   Widget build(BuildContext context) {
     return MasterScreen(
-      title: widget.history ? "Historija zahtjeva" : "Zahtjevi",
+      title: widget.history ? "Request history" : "Requests",
       floatingActionButton: widget.history
           ? null
           : FloatingActionButton.extended(
@@ -191,7 +185,7 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
               foregroundColor: Colors.white,
               onPressed: openCreate,
               icon: const Icon(Icons.add),
-              label: const Text("Novi zahtjev"),
+              label: const Text("New request"),
             ),
       child: RefreshIndicator(
         onRefresh: loadRequests,

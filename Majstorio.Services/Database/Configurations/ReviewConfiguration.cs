@@ -9,7 +9,6 @@ public class ReviewConfiguration : IEntityTypeConfiguration<Review>
     {
         builder.Property(review => review.Comment).HasMaxLength(ColumnLengths.LongText);
 
-        // One-to-one: an appointment has zero or one review.
         builder.HasOne(review => review.Appointment)
             .WithOne(appointment => appointment.Review)
             .HasForeignKey<Review>(review => review.AppointmentId)

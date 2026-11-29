@@ -91,7 +91,6 @@ public class ServiceCategoryService : IServiceCategoryService
         if (category == null)
             return Result.Failure(ErrorType.NotFound, NotFoundMessage);
 
-        // Categories that records still point to are deactivated instead, so existing data stays intact.
         var isUsed = await _ctx.TradespersonServices.AnyAsync(service => service.ServiceCategoryId == category.Id)
             || await _ctx.ServiceRequests.AnyAsync(serviceRequest => serviceRequest.ServiceCategoryId == category.Id)
             || await _ctx.SearchLogs.AnyAsync(log => log.ServiceCategoryId == category.Id);

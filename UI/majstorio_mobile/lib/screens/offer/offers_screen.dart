@@ -12,8 +12,6 @@ import 'package:majstorio_mobile/widgets/load_state.dart';
 import 'package:majstorio_mobile/widgets/pager.dart';
 import 'package:provider/provider.dart';
 
-// "Ponude" for a tradesperson: the offers they sent, newest first, filtered by status.
-// Opening an offer shows its request, where a pending offer can be edited or withdrawn.
 class OffersScreen extends StatefulWidget {
   const OffersScreen({super.key});
 
@@ -109,7 +107,7 @@ class _OffersScreenState extends State<OffersScreen> {
               ),
               if (offer.decisionReason != null && offer.decisionReason!.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text("Razlog: ${offer.decisionReason}", style: const TextStyle(color: AppTheme.textMuted)),
+                Text("Reason: ${offer.decisionReason}", style: const TextStyle(color: AppTheme.textMuted)),
               ],
             ],
           ),
@@ -123,7 +121,7 @@ class _OffersScreenState extends State<OffersScreen> {
     if (error != null) return ErrorView(message: error!, onRetry: loadOffers);
     if (offers.isEmpty) {
       return EmptyView(
-        message: status == null ? "Još niste poslali ponudu." : "Nema ponuda sa ovim statusom.",
+        message: status == null ? "You have not sent an offer yet." : "There are no offers with this status.",
         icon: Icons.request_quote_outlined,
       );
     }
@@ -147,9 +145,9 @@ class _OffersScreenState extends State<OffersScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var choices = <int?, String>{null: "Sve", ...Offer.statusNames};
+    var choices = <int?, String>{null: "All", ...Offer.statusNames};
     return MasterScreen(
-      title: "Ponude",
+      title: "Offers",
       child: RefreshIndicator(
         onRefresh: loadOffers,
         child: ListView(

@@ -4,8 +4,6 @@ namespace Majstorio.Model.Requests.TradespersonService;
 
 public class TradespersonServiceUpdateRequest
 {
-    // Filled in by the controller from the route (PUT /TradespersonServices/{id}).
-    // [JsonIgnore]: an id sent in the body is never read, so the client cannot pick another record.
     [JsonIgnore]
     public int Id { get; set; }
     public int ServiceCategoryId { get; set; }

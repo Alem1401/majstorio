@@ -11,7 +11,6 @@ public class ReviewMappingProfile : IRegister
     {
         config.NewConfig<Review, ReviewResponse>();
 
-        // TradespersonProfileId and CustomerId are derived by the service from the appointment.
         config.NewConfig<ReviewCreateRequest, Review>()
             .Ignore(destination => destination.Id)
             .Ignore(destination => destination.CreatedAtUtc)

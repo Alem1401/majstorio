@@ -2,10 +2,8 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'appointment.g.dart';
 
-// Read only: what is sent is a separate *UpsertRequest.
 @JsonSerializable(createToJson: false)
 class Appointment {
-  // The status numbers the API uses for an appointment.
   static const Map<int, String> statusNames = {
     0: 'Pending',
     1: 'Confirmed',

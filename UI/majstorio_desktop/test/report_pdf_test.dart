@@ -16,10 +16,8 @@ void main() {
       ],
     );
 
-    // Every PDF file starts with these characters.
     expect(String.fromCharCodes(bytes.take(5)), "%PDF-");
 
-    // Lets the PDF be opened by hand when PDF_TEST_OUTPUT is set.
     final output = Platform.environment['PDF_TEST_OUTPUT'];
     if (output != null) {
       File(output).writeAsBytesSync(bytes);

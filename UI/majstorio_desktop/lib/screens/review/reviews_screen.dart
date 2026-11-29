@@ -20,20 +20,17 @@ class ReviewsScreen extends StatefulWidget {
 }
 
 class _ReviewsScreenState extends State<ReviewsScreen> {
-  // The ratings the filter offers.
   static const ratingNames = {1: "1 star", 2: "2 stars", 3: "3 stars", 4: "4 stars", 5: "5 stars"};
 
   late ReviewProvider _provider;
   var reviews = <Review>[];
 
-  // Null shows reviews with every rating.
   int? rating;
 
   var page = 1;
   var pageSize = 10;
   var totalCount = 0;
 
-  // Sends the page and the rating filter to the API. The filter and the pager both call this.
   void loadReviews() async {
     var response = await _provider.get(
       ReviewSearchRequest(page: page, pageSize: pageSize, rating: rating),

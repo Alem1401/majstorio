@@ -7,7 +7,6 @@ import 'package:majstorio_desktop/models/auth/auth_session.dart';
 import 'package:majstorio_desktop/models/auth/login_response.dart';
 
 class AuthProvider extends ChangeNotifier {
-  // Returns null when the sign-in worked, otherwise the message to show.
   Future<String?> login(String userName, String password) async {
     http.Response response;
     try {
@@ -21,7 +20,6 @@ class AuthProvider extends ChangeNotifier {
     }
 
     if (response.statusCode != 200) {
-      // 401 = wrong user name or password, 403 = deactivated account.
       try {
         return json.decode(response.body)["message"] ?? "Sign in failed.";
       } catch (e) {
@@ -39,13 +37,13 @@ class AuthProvider extends ChangeNotifier {
     return null;
   }
 
-  // Tells the API to invalidate the token, then forgets it. The local sign-out happens even when the call fails.
   Future<void> logout() async {
     try {
       await http.post(Uri.parse("$baseUrl/Auth/logout"), headers: authHeaders());
     } catch (e) {
-      // Nothing to do: the token is dropped below either way.
+      return;
+    } finally {
+      AuthSession.clear();
     }
-    AuthSession.clear();
   }
 }

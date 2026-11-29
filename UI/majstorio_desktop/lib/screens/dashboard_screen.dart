@@ -16,7 +16,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   late DashboardProvider _provider;
   DateTime now = DateTime.now();
 
-  // Null while the numbers are loading.
   Dashboard? dashboard;
   String? error;
 
@@ -209,7 +208,6 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-// A simple horizontal bar chart: one row per item, the longest bar is the largest count.
 class _BarChartCard extends StatelessWidget {
   const _BarChartCard({required this.title, required this.items});
 
@@ -218,7 +216,6 @@ class _BarChartCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The API sends the items sorted, so the first one has the largest count.
     final max = items.isEmpty ? 1 : items.first.count;
 
     return Card(

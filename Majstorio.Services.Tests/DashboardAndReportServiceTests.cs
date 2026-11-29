@@ -31,14 +31,12 @@ public class DashboardAndReportServiceTests : IDisposable
         {
             User = NewUser("dino", "Dino", "Begic"), City = _sarajevo, IsApproved = true
         };
-        // An application that waits for approval; inactive users are not counted as active.
         var applicant = new TradespersonProfile
         {
             User = NewUser("haris", "Haris", "Delic", isActive: false), City = _mostar, IsApproved = false
         };
         _ctx.TradespersonProfiles.AddRange(emir, dino, applicant);
 
-        // Emir: two offers in October, one completed job with a 4 and a 5 star review overall.
         var completed = NewRequest(customer, _mostar, _plumbing, RequestStatus.Completed, October);
         var completedOffer = NewOffer(completed, emir, October);
         completedOffer.Appointment = new Appointment

@@ -27,8 +27,6 @@ using Xunit;
 
 namespace Majstorio.Services.Tests;
 
-// Real HTTP requests through the real AccountController and MyReviewsController: JWT authentication,
-// the validation filter, the result mapper, an in-memory database and a ProfileImageStore in a temp folder.
 public class AccountAndReviewHttpTests : IAsyncLifetime
 {
     private const string SigningKey = "test-signing-key-that-is-long-enough-for-hs256";
@@ -91,8 +89,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
         if (Directory.Exists(_folder)) Directory.Delete(_folder, recursive: true);
     }
 
-    // ---------- authentication and roles ----------
-
     [Theory]
     [InlineData("GET", "/Account")]
     [InlineData("PUT", "/Account")]
@@ -104,7 +100,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
     public async Task Anonymous_IsUnauthorizedOnEveryRoute(string method, string path)
     {
         var request = new HttpRequestMessage(new HttpMethod(method), path);
-        // The photo upload only matches a multipart body; any other body gets 415 before authentication runs.
         if (path == "/Account/photo" && method == "POST")
             request.Content = new MultipartFormDataContent { { new ByteArrayContent(Png(64)), "file", "a.png" } };
         else if (method is "PUT" or "POST")
@@ -175,8 +170,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Unauthorized, (await _client.SendAsync(request)).StatusCode);
     }
 
-    // ---------- PUT /Account ----------
-
     [Fact]
     public async Task PutAccount_InvalidBody_Returns400WithFieldErrors_AndChangesNothing()
     {
@@ -242,8 +235,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
         using var body = await ReadJsonAsync(response);
         Assert.False(string.IsNullOrWhiteSpace(body.RootElement.GetProperty("message").GetString()));
     }
-
-    // ---------- photo upload ----------
 
     [Fact]
     public async Task UploadPhoto_WithoutAFile_Returns400WithMessage()
@@ -335,7 +326,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
         var user = await AddUserAsync();
         var bytes = kind == "png" ? Png(500) : Jpeg(500);
 
-        // The name the client sends does not decide the type: a JPEG called .png is still a JPEG.
         var upload = await UploadAsync(user, bytes, "upload.png");
         Assert.Equal(HttpStatusCode.OK, upload.StatusCode);
 
@@ -383,7 +373,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
     [Fact]
     public async Task ReplacingAnExternalPhoto_LeavesOtherFilesAlone()
     {
-        // The seed points to an outside address whose last part looks like a stored name; that file belongs to nobody.
         const string lookalike = "0123456789abcdef0123456789abcdef.jpg";
         Directory.CreateDirectory(_folder);
         await File.WriteAllBytesAsync(Path.Combine(_folder, lookalike), Jpeg(10));
@@ -459,7 +448,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
     [InlineData("0123456789abcdef0123456789abcdef.png")]
     public async Task GetPhoto_OddOrForeignNames_Return404(string fileName)
     {
-        // A file that exists next to the store must never be reachable through a crafted name.
         Directory.CreateDirectory(_folder);
         await File.WriteAllTextAsync(Path.Combine(_folder, "x.jpg"), "not a photo");
         await File.WriteAllTextAsync(Path.Combine(_folder, "0123456789abcdef0123456789abcdef.gif"), "gif");
@@ -469,8 +457,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
-
-    // ---------- Reviews/mine ----------
 
     [Fact]
     public async Task MyReviews_CreateThenFindByAppointment_AndSecondAttemptIs409()
@@ -545,8 +531,6 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.BadRequest,
             (await _client.SendAsync(Authorized(HttpMethod.Get, "/Reviews/mine" + query, customer))).StatusCode);
     }
-
-    // ---------- helpers ----------
 
     private static byte[] Png(int length)
     {
