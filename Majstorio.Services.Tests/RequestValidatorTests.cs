@@ -94,6 +94,17 @@ public class RequestValidatorTests
     }
 
     [Fact]
+    public void TradespersonProfileCreate_RequiresACityAndADescription()
+    {
+        var validator = new TradespersonProfileCreateRequestValidator();
+
+        Assert.True(validator.Validate(new TradespersonProfileCreateRequest { CityId = 1, Description = "Plumbing" }).IsValid);
+        Assert.False(validator.Validate(new TradespersonProfileCreateRequest { CityId = 0, Description = "Plumbing" }).IsValid);
+        Assert.False(validator.Validate(new TradespersonProfileCreateRequest { CityId = 1, Description = "   " }).IsValid);
+        Assert.False(validator.Validate(new TradespersonProfileCreateRequest { CityId = 1, Description = new string('a', 2001) }).IsValid);
+    }
+
+    [Fact]
     public void TradespersonSearch_AvailabilityNeedsBothDatesInOrder()
     {
         var validator = new TradespersonProfileSearchRequestValidator();

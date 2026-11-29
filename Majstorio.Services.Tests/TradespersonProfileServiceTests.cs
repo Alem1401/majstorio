@@ -21,6 +21,50 @@ public class TradespersonProfileServiceTests : IDisposable
     public void Dispose() => _ctx.Dispose();
 
     [Fact]
+    public async Task Create_SavesAnUnapprovedProfileForTheSignedInCustomer()
+    {
+        var result = await _service.CreateProfileAsync(TestSupport.As(_s.Customer),
+            new() { CityId = _s.City.Id, Description = "  Plumbing  " });
+
+        Assert.True(result.IsSuccess);
+        var profile = _ctx.TradespersonProfiles.Single(profile => profile.UserId == _s.Customer.Id);
+        Assert.False(profile.IsApproved);
+        Assert.True(profile.IsActive);
+        Assert.Equal(_s.City.Id, profile.CityId);
+        Assert.Equal("Plumbing", profile.Description);
+        // The role changes only when an administrator approves the profile.
+        Assert.Equal(UserRole.Customer, _s.Customer.Role);
+    }
+
+    [Fact]
+    public async Task Create_RefusesASecondApplication()
+    {
+        var customer = TestSupport.As(_s.Customer);
+        await _service.CreateProfileAsync(customer, new() { CityId = _s.City.Id, Description = "Plumbing" });
+
+        var result = await _service.CreateProfileAsync(customer, new() { CityId = _s.City.Id, Description = "Again" });
+
+        Assert.Equal(ErrorType.Conflict, result.ErrorType);
+        Assert.Single(_ctx.TradespersonProfiles, profile => profile.UserId == _s.Customer.Id);
+    }
+
+    [Fact]
+    public async Task Create_RefusesAMissingOrInactiveCity()
+    {
+        var inactive = new City { Name = "Closed city", IsActive = false };
+        _ctx.Cities.Add(inactive);
+        await _ctx.SaveChangesAsync();
+        var customer = TestSupport.As(_s.Customer);
+
+        var closed = await _service.CreateProfileAsync(customer, new() { CityId = inactive.Id, Description = "Plumbing" });
+        var missing = await _service.CreateProfileAsync(customer, new() { CityId = 999999, Description = "Plumbing" });
+
+        Assert.Equal(ErrorType.NotFound, closed.ErrorType);
+        Assert.Equal(ErrorType.NotFound, missing.ErrorType);
+        Assert.DoesNotContain(_ctx.TradespersonProfiles, profile => profile.UserId == _s.Customer.Id);
+    }
+
+    [Fact]
     public async Task List_HidesUnapprovedAndInactiveProfilesFromEveryoneButAdministrators()
     {
         var applicant = _s.AddProfile(isApproved: false);

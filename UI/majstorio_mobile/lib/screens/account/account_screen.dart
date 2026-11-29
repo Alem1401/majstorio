@@ -10,6 +10,7 @@ import 'package:majstorio_mobile/screens/appointment/appointments_screen.dart';
 import 'package:majstorio_mobile/screens/news_post/news_post_screen.dart';
 import 'package:majstorio_mobile/screens/password/change_password_screen.dart';
 import 'package:majstorio_mobile/screens/service_request/service_requests_screen.dart';
+import 'package:majstorio_mobile/screens/tradesperson_profile/tradesperson_application_screen.dart';
 import 'package:majstorio_mobile/theme/app_theme.dart';
 import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:majstorio_mobile/widgets/dialogs.dart';
@@ -137,6 +138,10 @@ class _AccountScreenState extends State<AccountScreen> {
                   const Divider(),
                   tile(Icons.event_outlined, "Moji termini", () {
                     open(context, const AppointmentsScreen());
+                  }),
+                  const Divider(),
+                  tile(Icons.handyman_outlined, "Postani majstor", () {
+                    open(context, const TradespersonApplicationScreen());
                   }),
                 ],
                 if (AuthSession.isTradesperson)

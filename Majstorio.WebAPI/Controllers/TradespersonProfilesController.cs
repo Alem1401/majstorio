@@ -29,6 +29,11 @@ public class TradespersonProfilesController : ControllerBase
     public async Task<IActionResult> GetById(int id)
         => _resultMapper.Map(await _profileService.GetProfileByIdAsync(User.ToCurrentUser(), id));
 
+    [Authorize(Roles = RoleNames.Customer)]
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] TradespersonProfileCreateRequest request)
+        => _resultMapper.Map(await _profileService.CreateProfileAsync(User.ToCurrentUser(), request));
+
     [Authorize(Roles = RoleNames.Administrator)]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, [FromBody] TradespersonProfileUpdateRequest request)

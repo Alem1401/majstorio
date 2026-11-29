@@ -205,6 +205,7 @@ All require a token.
 | --- | --- | --- | --- |
 | `GET` | `/TradespersonProfiles?name=&cityId=&serviceCategoryId=&minimumRating=` | signed in | Approved, active profiles with rating, number of jobs, price range and categories, best rated first. Administrators also see unapproved and inactive profiles and can filter with `isApproved` and `isActive`. |
 | `GET` | `/TradespersonProfiles/{id}` | signed in | Detail with services, prices and the latest reviews. |
+| `POST` | `/TradespersonProfiles` | Customer | Body `{ cityId, description }`. Applies to become a tradesperson, once per user. The profile waits for approval. |
 | `PUT` | `/TradespersonProfiles/{id}` | Administrator | Body `{ cityId, description }`. |
 | `POST` | `/TradespersonProfiles/{id}/approve` | Administrator | Approves the profile and gives its user the Tradesperson role. |
 | `PUT` | `/TradespersonProfiles/{id}/active` | Administrator | Body `{ isActive }`. An inactive profile is hidden and cannot send offers. |

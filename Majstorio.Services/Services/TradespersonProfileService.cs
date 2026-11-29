@@ -165,6 +165,25 @@ public class TradespersonProfileService : ITradespersonProfileService
         });
     }
 
+    public async Task<Result> CreateProfileAsync(CurrentUser user, TradespersonProfileCreateRequest request)
+    {
+        if (await _ctx.TradespersonProfiles.AnyAsync(profile => profile.UserId == user.Id))
+            return Result.Failure(ErrorType.Conflict, "You have already applied to become a tradesperson.");
+
+        if (!await _ctx.Cities.AnyAsync(city => city.Id == request.CityId && city.IsActive))
+            return Result.Failure(ErrorType.NotFound, "City not found or not active.");
+
+        // The owner comes from the token. IsApproved stays false until an administrator approves the profile.
+        _ctx.TradespersonProfiles.Add(new TradespersonProfile
+        {
+            UserId = user.Id,
+            CityId = request.CityId,
+            Description = request.Description.Trim()
+        });
+        await _ctx.SaveChangesAsync();
+        return Result.Success();
+    }
+
     public async Task<Result> UpdateProfileAsync(TradespersonProfileUpdateRequest request)
     {
         var profile = await _ctx.TradespersonProfiles.FirstOrDefaultAsync(profile => profile.Id == request.Id);

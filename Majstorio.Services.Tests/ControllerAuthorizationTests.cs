@@ -98,6 +98,7 @@ public class ControllerAuthorizationTests
     }
 
     [Theory]
+    [InlineData(typeof(TradespersonProfilesController), nameof(TradespersonProfilesController.Create), RoleNames.Customer)]
     [InlineData(typeof(TradespersonProfilesController), nameof(TradespersonProfilesController.Approve), RoleNames.Administrator)]
     [InlineData(typeof(TradespersonProfilesController), nameof(TradespersonProfilesController.SetActive), RoleNames.Administrator)]
     [InlineData(typeof(OffersController), nameof(OffersController.Create), RoleNames.Tradesperson)]
