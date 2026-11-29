@@ -4,7 +4,7 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using FluentValidation;
-using Majstorio.Common.Services;
+using Majstorio.Services.Auth;
 using Majstorio.Services.Database;
 using Majstorio.Services.Enums;
 using Majstorio.Services.Mapping;
@@ -69,7 +69,7 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
         builder.Services.AddDbContext<MajstorioDbContext>(options => options
             .UseInMemoryDatabase(_databaseName)
             .ConfigureWarnings(warnings => warnings.Ignore(InMemoryEventId.TransactionIgnoredWarning)));
-        builder.Services.AddSingleton<ICryptoService, CryptoService>();
+        builder.Services.AddMajstorioIdentity();
         builder.Services.AddSingleton<IMessagePublisher, FakeMessagePublisher>();
         builder.Services.AddScoped<IAuthService, AuthService>();
         builder.Services.AddScoped<IUserService, UserService>();

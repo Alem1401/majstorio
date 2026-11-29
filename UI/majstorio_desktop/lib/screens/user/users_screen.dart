@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/user/user.dart';
 import 'package:majstorio_desktop/models/user/user_search_request.dart';
@@ -146,11 +147,14 @@ class _UsersScreenState extends State<UsersScreen> {
                                       color: AppTheme.danger,
                                       tooltip: 'Delete',
                                       onPressed: () async {
-                                        var confirmed = await showConfirmDialog(
-                                          context,
-                                          "Are you sure you want to delete ${element.userName}, this action can't be undone !",
+                                        var confirmed = await showDialog<bool>(
+                                          context: context,
+                                          builder: (context) => ConfirmDialog(
+                                            title: "Delete user",
+                                            description: "Delete ${element.userName}? This cannot be undone.",
+                                          ),
                                         );
-                                        if (!confirmed) return;
+                                        if (confirmed != true) return;
                                         var statusCode = await _provider.delete(element);
                                         if (!context.mounted) return;
                                         if (statusCode == 200) {

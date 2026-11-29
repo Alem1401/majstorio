@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/utils/validators.dart' as validate;
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/city/city.dart';
 import 'package:majstorio_desktop/models/city/city_upsert_request.dart';
@@ -25,16 +26,10 @@ class _CityDetailsScreenState extends State<CityDetailsScreen> {
   void initState() {
     _cityProvider = context.read<CityProvider>();
     if(widget.toUpdate != null){
-      
-      loadCity();
       isActive = widget.toUpdate!.isActive;
       _cityName.text= widget.toUpdate!.name;
     }
     super.initState();
-  }
-
-  void loadCity(){
-
   }
 
   var isActive = true;
@@ -111,12 +106,7 @@ class _CityDetailsScreenState extends State<CityDetailsScreen> {
                           labelText: "City name",
                           prefixIcon: Icon(Icons.place_outlined),
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "The text is required";
-                          }
-                          return null;
-                        },
+                        validator: (value) => validate.requiredText(value, "City name", maxLength: 100),
                       ),
                       const SizedBox(height: 16),
                       Row(
@@ -145,6 +135,7 @@ class _CityDetailsScreenState extends State<CityDetailsScreen> {
                                 var statusCode = await _cityProvider.update(widget.toUpdate!.id, request);
                                if (!context.mounted) return;
                                if (statusCode == 200) {
+                                 showMessage(context, "The city was updated.");
                                  Navigator.pop(context, true);
                                } else {
                                  // For example: the name is already used.
@@ -157,6 +148,7 @@ class _CityDetailsScreenState extends State<CityDetailsScreen> {
                                  var statusCode = await _cityProvider.post(request);
                                  if (!context.mounted) return;
                                  if (statusCode == 200) {
+                                   showMessage(context, "The city was added.");
                                    Navigator.pop(context, true);
                                  } else {
                                    // For example: the name is already used.

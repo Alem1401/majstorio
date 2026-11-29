@@ -1,12 +1,12 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Majstorio.Common.Services;
 using Majstorio.Model.Requests.User;
 using Majstorio.Model.Results;
 using Majstorio.Services.Database;
 using Majstorio.Services.Enums;
 using Majstorio.Services.Services;
 using Majstorio.WebAPI.Services.Auth;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
@@ -19,15 +19,16 @@ public class AccountTests : IDisposable
     private const string NewPassword = "Battery-Staple-2";
 
     private readonly MajstorioDbContext _ctx = TestSupport.NewInMemoryContext();
-    private readonly CryptoService _crypto = new();
+    private readonly UserManager<ApplicationUser> _userManager;
     private readonly FakeMessagePublisher _publisher = new();
     private readonly UserService _users;
     private readonly AuthService _auth;
 
     public AccountTests()
     {
-        _users = new UserService(_ctx, TestSupport.NewMapper(), _crypto);
-        _auth = new AuthService(_ctx, _crypto, new JwtTokenService(Microsoft.Extensions.Options.Options.Create(new JwtOptions
+        _userManager = TestSupport.NewUserManager(_ctx);
+        _users = new UserService(_ctx, TestSupport.NewMapper(), _userManager);
+        _auth = new AuthService(_ctx, _userManager, new JwtTokenService(Microsoft.Extensions.Options.Options.Create(new JwtOptions
         {
             Issuer = "Majstorio", Audience = "Majstorio.Clients",
             Key = "test-signing-key-that-is-long-enough-for-hs256", ExpiryMinutes = 60
@@ -53,7 +54,7 @@ public class AccountTests : IDisposable
         Assert.Equal(UserRole.Customer, user.Role);
         Assert.True(user.IsActive);
         Assert.NotEqual(Password, user.PasswordHash);
-        Assert.True(_crypto.VerifyPassword(Password, user.PasswordHash, user.PasswordSalt));
+        Assert.True(await _userManager.CheckPasswordAsync(user, Password));
         Assert.DoesNotContain("Role", typeof(UserCreateRequest).GetProperties().Select(property => property.Name));
     }
 

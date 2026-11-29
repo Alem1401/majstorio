@@ -94,6 +94,22 @@ public class RequestValidatorTests
     }
 
     [Fact]
+    public void Registration_ChecksLengthsAndThePhoneNumber()
+    {
+        var validator = new Majstorio.Services.Validators.User.UserCreateRequestValidator();
+        Majstorio.Model.Requests.User.UserCreateRequest Request(string firstName = "Ana", string? phone = null) => new()
+        {
+            UserName = "ana", Email = "ana@majstorio.test", Password = "test", FirstName = firstName, LastName = "Anic",
+            PhoneNumber = phone
+        };
+
+        Assert.True(validator.Validate(Request()).IsValid);
+        Assert.True(validator.Validate(Request(phone: "+387 61 123 456")).IsValid);
+        Assert.False(validator.Validate(Request(phone: "abc")).IsValid);
+        Assert.False(validator.Validate(Request(firstName: new string('a', 101))).IsValid);
+    }
+
+    [Fact]
     public void TradespersonProfileCreate_RequiresACityAndADescription()
     {
         var validator = new TradespersonProfileCreateRequestValidator();

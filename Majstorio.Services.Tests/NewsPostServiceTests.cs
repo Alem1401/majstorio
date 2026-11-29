@@ -258,7 +258,7 @@ public class NewsPostServiceTests : IDisposable
         var author = new ApplicationUser
         {
             UserName = Guid.NewGuid().ToString(), IsActive = isActive,
-            PasswordHash = "test-hash", PasswordSalt = "test-salt"
+            PasswordHash = "test-hash", SecurityStamp = "test-stamp", Email = "user@majstorio.test"
         };
         _ctx.ApplicationUsers.Add(author);
         await _ctx.SaveChangesAsync();

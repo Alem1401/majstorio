@@ -150,6 +150,6 @@ public class DashboardAndReportServiceTests : IDisposable
     private static ApplicationUser NewUser(string userName, string firstName, string lastName, bool isActive = true) => new()
     {
         UserName = userName, Email = $"{userName}@example.com", FirstName = firstName, LastName = lastName,
-        PasswordHash = "hash", PasswordSalt = "salt", IsActive = isActive
+        PasswordHash = "hash", SecurityStamp = "test-stamp", IsActive = isActive
     };
 }

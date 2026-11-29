@@ -151,7 +151,7 @@ public class ReviewServiceTests : IDisposable
 
     private static ApplicationUser NewUser() => new()
     {
-        UserName = Guid.NewGuid().ToString(), PasswordHash = "test-hash", PasswordSalt = "test-salt"
+        UserName = Guid.NewGuid().ToString(), PasswordHash = "test-hash", SecurityStamp = "test-stamp", Email = "user@majstorio.test"
     };
 
     public void Dispose() => _ctx.Dispose();

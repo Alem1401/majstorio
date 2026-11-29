@@ -1,4 +1,3 @@
-using Majstorio.Common.Services;
 using Majstorio.Model.Requests.User;
 using Majstorio.Model.Results;
 using Majstorio.Services.Database;
@@ -23,7 +22,7 @@ public class UserServiceTests : IDisposable
             .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
         var config = new TypeAdapterConfig();
         new UserMappingProfile().Register(config);
-        _service = new UserService(_ctx, new Mapper(config), new CryptoService());
+        _service = new UserService(_ctx, new Mapper(config), TestSupport.NewUserManager(_ctx));
     }
 
     public void Dispose() => _ctx.Dispose();
@@ -59,7 +58,6 @@ public class UserServiceTests : IDisposable
         Assert.Equal("Changed", stored.FirstName);
         Assert.Equal(UserRole.Administrator, stored.Role);
         Assert.Equal("hash", stored.PasswordHash);
-        Assert.Equal("salt", stored.PasswordSalt);
     }
 
     [Fact]
@@ -139,7 +137,7 @@ public class UserServiceTests : IDisposable
         var user = new ApplicationUser
         {
             UserName = userName, Email = $"{userName}@example.com", FirstName = userName, LastName = "Test",
-            PasswordHash = "hash", PasswordSalt = "salt", Role = role, IsActive = isActive
+            PasswordHash = "hash", SecurityStamp = "test-stamp", Role = role, IsActive = isActive
         };
         _ctx.ApplicationUsers.Add(user);
         await _ctx.SaveChangesAsync();

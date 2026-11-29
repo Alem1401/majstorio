@@ -170,6 +170,11 @@ class MasterScreen extends StatelessWidget {
       ),
       appBar: AppBar(
         title: Text(title),
+        // With a previous screen, "Back" is shown next to the menu; otherwise only the menu.
+        leadingWidth: Navigator.canPop(context) ? 100 : null,
+        leading: Navigator.canPop(context)
+            ? const Row(children: [BackButton(), DrawerButton()])
+            : null,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(2),
           child: Container(height: 2, color: AppTheme.gold),

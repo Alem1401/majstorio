@@ -1,4 +1,3 @@
-using Majstorio.Common.Services;
 using Majstorio.Model.Requests.User;
 using Majstorio.Model.Results;
 using Majstorio.Services.Auth;
@@ -29,7 +28,7 @@ public class MyAccountAndReviewTests : IDisposable
         new UserMappingProfile().Register(config);
         var mapper = new Mapper(config);
         _reviews = new ReviewService(_ctx, mapper);
-        _users = new UserService(_ctx, mapper, new CryptoService());
+        _users = new UserService(_ctx, mapper, TestSupport.NewUserManager(_ctx));
     }
 
     public void Dispose() => _ctx.Dispose();

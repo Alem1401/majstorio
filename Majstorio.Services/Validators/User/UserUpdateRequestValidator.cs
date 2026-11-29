@@ -16,13 +16,19 @@ public class UserUpdateRequestValidator : AbstractValidator<UserUpdateRequest>
         RuleFor(request => request.Email)
             .Cascade(CascadeMode.Stop)
             .NotEmpty().WithMessage("Email is required.")
+            .MaximumLength(ColumnLengths.Email)
+            .WithMessage($"Email can have at most {ColumnLengths.Email} characters.")
             .EmailAddress().WithMessage("Email must be a valid email address, for example name@example.com.");
         RuleFor(request => request.PhoneNumber)
-            .Matches(@"^\+?[0-9 /-]{6,20}$")
-            .When(request => !string.IsNullOrWhiteSpace(request.PhoneNumber))
-            .WithMessage("Phone number can contain 6 to 20 digits, spaces, / or -, with an optional leading +, for example +387 61 123 456.");
-        RuleFor(request => request.FirstName).NotEmpty().WithMessage("First name is required.");
-        RuleFor(request => request.LastName).NotEmpty().WithMessage("Last name is required.");
+            .Must(PhoneNumber.IsValid).WithMessage(PhoneNumber.Message);
+        RuleFor(request => request.FirstName)
+            .NotEmpty().WithMessage("First name is required.")
+            .MaximumLength(ColumnLengths.Name)
+            .WithMessage($"First name can have at most {ColumnLengths.Name} characters.");
+        RuleFor(request => request.LastName)
+            .NotEmpty().WithMessage("Last name is required.")
+            .MaximumLength(ColumnLengths.Name)
+            .WithMessage($"Last name can have at most {ColumnLengths.Name} characters.");
         RuleFor(request => request.Role)
             .IsEnumName(typeof(UserRole), caseSensitive: false)
             .When(request => request.Role != null)

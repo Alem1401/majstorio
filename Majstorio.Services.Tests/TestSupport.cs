@@ -4,6 +4,8 @@ using Majstorio.Services.Enums;
 using Majstorio.Services.Mapping;
 using Mapster;
 using MapsterMapper;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
@@ -26,13 +28,23 @@ internal static class TestSupport
         return new Mapper(config);
     }
 
+    // The same ASP.NET Identity setup the API uses, on top of the test database.
+    public static UserManager<ApplicationUser> NewUserManager(MajstorioDbContext ctx)
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddSingleton(ctx);
+        services.AddMajstorioIdentity();
+        return services.BuildServiceProvider().GetRequiredService<UserManager<ApplicationUser>>();
+    }
+
     public static ApplicationUser NewUser(UserRole role = UserRole.Customer)
     {
         var name = Guid.NewGuid().ToString("N");
         return new ApplicationUser
         {
             UserName = name, Email = $"{name}@majstorio.test", FirstName = "Test", LastName = name[..6],
-            PasswordHash = "test-hash", PasswordSalt = "test-salt", Role = role
+            PasswordHash = "test-hash", SecurityStamp = "test-stamp", Role = role
         };
     }
 

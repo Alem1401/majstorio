@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/utils/validators.dart' as validate;
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/user/user.dart';
 import 'package:majstorio_desktop/models/user/user_upsert_request.dart';
@@ -55,13 +56,6 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
     _email.dispose();
     _phoneNumber.dispose();
     super.dispose();
-  }
-
-  String? _required(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return "The text is required";
-    }
-    return null;
   }
 
   @override
@@ -127,7 +121,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                           labelText: "Username",
                           prefixIcon: Icon(Icons.alternate_email),
                         ),
-                        validator: _required,
+                        validator: (value) => validate.requiredText(value, "Username", maxLength: 100),
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
@@ -136,7 +130,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                           labelText: "First name",
                           prefixIcon: Icon(Icons.badge_outlined),
                         ),
-                        validator: _required,
+                        validator: (value) => validate.requiredText(value, "First name", maxLength: 100),
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
@@ -145,7 +139,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                           labelText: "Last name",
                           prefixIcon: Icon(Icons.badge_outlined),
                         ),
-                        validator: _required,
+                        validator: (value) => validate.requiredText(value, "Last name", maxLength: 100),
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
@@ -154,15 +148,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                           labelText: "Email",
                           prefixIcon: Icon(Icons.email_outlined),
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "The text is required";
-                          }
-                          if (!value.contains("@")) {
-                            return "Enter a valid email";
-                          }
-                          return null;
-                        },
+                        validator: validate.email,
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
@@ -171,6 +157,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                           labelText: "Phone number",
                           prefixIcon: Icon(Icons.phone_outlined),
                         ),
+                        validator: validate.phone,
                       ),
                       const SizedBox(height: 16),
                       DropdownButtonFormField<String>(
@@ -224,7 +211,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                 email: _email.text,
                                 phoneNumber: _phoneNumber.text.trim().isEmpty
                                     ? null
-                                    : _phoneNumber.text,
+                                    : _phoneNumber.text.trim(),
                                 firstName: _firstName.text,
                                 lastName: _lastName.text,
                                 profileImageUrl:
@@ -238,6 +225,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                               );
                               if (!context.mounted) return;
                               if (statusCode == 200) {
+                                showMessage(context, "The user was updated.");
                                 Navigator.pop(context, true);
                               } else {
                                 // For example: the name is already used.

@@ -134,8 +134,6 @@ class _TradespersonServiceDetailsScreenState extends State<TradespersonServiceDe
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const BackButton(),
-                      const SizedBox(height: 16),
                       if (categories == null)
                         const LinearProgressIndicator()
                       else

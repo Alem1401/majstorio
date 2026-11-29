@@ -1,6 +1,6 @@
 using DotNetEnv;
 using FluentValidation;
-using Majstorio.Common.Services;
+using Majstorio.Services.Auth;
 using Majstorio.Services.Database;
 using Majstorio.Services.Services;
 using Majstorio.Services.Mapping;
@@ -54,7 +54,7 @@ builder.Services.AddSingleton<ProfileImageStore>();
 
 builder.Services.AddDbContext<MajstorioDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-builder.Services.AddSingleton<ICryptoService, CryptoService>();
+builder.Services.AddMajstorioIdentity();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICityService, CityService>();
 builder.Services.AddScoped<INewsPostService, NewsPostService>();

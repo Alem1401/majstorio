@@ -1,4 +1,3 @@
-using Majstorio.Common.Services;
 using Majstorio.Services.Database;
 using Majstorio.Services.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -23,7 +22,9 @@ public class SeedDataTests : IDisposable
     public void EveryTable_HasSeedData()
     {
         // Seed data lives only in the design-time model; the runtime model drops it.
-        foreach (var entityType in _ctx.GetService<IDesignTimeModel>().Model.GetEntityTypes())
+        // Identity's own claim, login and token tables are not used by the application.
+        foreach (var entityType in _ctx.GetService<IDesignTimeModel>().Model.GetEntityTypes()
+            .Where(entityType => entityType.ClrType.Namespace != "Microsoft.AspNetCore.Identity"))
         {
             var rowCount = entityType.GetSeedData().Count();
             Assert.True(rowCount > 0, $"{entityType.ClrType.Name} has no seed data.");
@@ -39,11 +40,13 @@ public class SeedDataTests : IDisposable
     [InlineData("applicant", UserRole.Customer)]
     public async Task SeededAccounts_LogInWithPasswordTest(string userName, UserRole role)
     {
-        var user = await _ctx.ApplicationUsers.SingleAsync(user => user.UserName == userName);
+        var userManager = TestSupport.NewUserManager(_ctx);
+        // Found through the normalized user name, the same way login finds it.
+        var user = (await userManager.FindByNameAsync(userName.ToUpper()))!;
 
         Assert.Equal(role, user.Role);
         Assert.True(user.IsActive);
-        Assert.True(new CryptoService().VerifyPassword("test", user.PasswordHash, user.PasswordSalt));
+        Assert.True(await userManager.CheckPasswordAsync(user, "test"));
     }
 
     [Fact]

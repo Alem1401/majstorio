@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/review/review.dart';
 import 'package:majstorio_desktop/models/review/review_search_request.dart';
@@ -124,11 +125,14 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                       color: AppTheme.danger,
                                       tooltip: 'Delete',
                                       onPressed: () async {
-                                        var confirmed = await showConfirmDialog(
-                                          context,
-                                          "Are you sure you want to delete the review by ${review.customerName}, this action can't be undone !",
+                                        var confirmed = await showDialog<bool>(
+                                          context: context,
+                                          builder: (context) => ConfirmDialog(
+                                            title: "Delete review",
+                                            description: "Delete the review by ${review.customerName}? This cannot be undone.",
+                                          ),
                                         );
-                                        if (!confirmed) return;
+                                        if (confirmed != true) return;
                                         var statusCode = await _provider.delete(review);
                                         if (!context.mounted) return;
                                         if (statusCode == 200) {

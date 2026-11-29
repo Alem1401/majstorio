@@ -50,6 +50,10 @@ public class SqlServerSchemaTests
 
         Assert.Equal(
         [
+            // The Identity tables belong to their account.
+            "FK_AspNetUserClaims_ApplicationUsers_UserId",
+            "FK_AspNetUserLogins_ApplicationUsers_UserId",
+            "FK_AspNetUserTokens_ApplicationUsers_UserId",
             "FK_Notifications_ServiceRequests_ServiceRequestId",
             "FK_StatusHistories_ServiceRequests_ServiceRequestId",
             "FK_TradespersonServices_TradespersonProfiles_TradespersonProfileId",
