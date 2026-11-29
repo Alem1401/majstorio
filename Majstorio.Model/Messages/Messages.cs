@@ -14,4 +14,11 @@ namespace Majstorio.Model.Messages
         public string Title { get; set; } = string.Empty;
         public string Message { get; set; } = string.Empty;
     }
+
+    public class EmailMessage
+    {
+        public string ToEmail { get; set; } = string.Empty;
+        public string Subject { get; set; } = string.Empty;
+        public string Body { get; set; } = string.Empty;
+    }
 }

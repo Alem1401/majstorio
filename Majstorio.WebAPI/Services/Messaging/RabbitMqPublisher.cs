@@ -9,6 +9,8 @@ namespace Majstorio.WebAPI.Services.Messaging;
 public sealed class RabbitMqPublisher : IMessagePublisher, IAsyncDisposable
 {
     public const string RoutingKey = "notification";
+    // Must match the routing key the Worker's e-mail consumer listens on.
+    private const string EmailRoutingKey = "email";
 
     private readonly IConfiguration _configuration;
     private readonly ILogger<RabbitMqPublisher> _logger;
@@ -22,27 +24,26 @@ public sealed class RabbitMqPublisher : IMessagePublisher, IAsyncDisposable
         _logger = logger;
     }
 
-    public async Task PublishAsync(NotificationMessage message)
+    public Task PublishAsync(NotificationMessage message) => SendAsync(RoutingKey, message);
+
+    public Task PublishEmailAsync(EmailMessage message) => SendAsync(EmailRoutingKey, message);
+
+    private async Task SendAsync<T>(string routingKey, T message)
     {
-        
+        // A channel must not be used by two requests at the same time.
         await _lock.WaitAsync();
         try
         {
             var channel = await GetChannelAsync();
             var body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(message));
-            var properties = new BasicProperties
-            {
-                Persistent = true,
-                MessageId = message.EventId.ToString(),
-                ContentType = "application/json"
-            };
-            await channel.BasicPublishAsync(Exchange, RoutingKey, false, properties, body);
+            var properties = new BasicProperties { Persistent = true, ContentType = "application/json" };
+            await channel.BasicPublishAsync(Exchange, routingKey, false, properties, body);
         }
         catch (Exception exception)
         {
-          
-            _logger.LogError(exception, "Could not publish notification {EventId} for user {UserId}.",
-                message.EventId, message.UserId);
+            // The business change is already saved, so a broker problem is logged instead of failing the request.
+            // The message itself is not logged, because an e-mail contains a reset token.
+            _logger.LogError(exception, "Could not publish a message with routing key {RoutingKey}.", routingKey);
         }
         finally
         {

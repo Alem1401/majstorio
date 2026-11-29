@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Majstorio.Common.Services;
 using Majstorio.Model.Requests.User;
 using Majstorio.Model.Results;
@@ -19,6 +20,7 @@ public class AccountTests : IDisposable
 
     private readonly MajstorioDbContext _ctx = TestSupport.NewInMemoryContext();
     private readonly CryptoService _crypto = new();
+    private readonly FakeMessagePublisher _publisher = new();
     private readonly UserService _users;
     private readonly AuthService _auth;
 
@@ -29,7 +31,7 @@ public class AccountTests : IDisposable
         {
             Issuer = "Majstorio", Audience = "Majstorio.Clients",
             Key = "test-signing-key-that-is-long-enough-for-hs256", ExpiryMinutes = 60
-        }), TimeProvider.System));
+        }), TimeProvider.System), _publisher);
     }
 
     public void Dispose() => _ctx.Dispose();
@@ -97,7 +99,7 @@ public class AccountTests : IDisposable
     public async Task ResetPassword_WithTheIssuedToken_WorksExactlyOnce()
     {
         var user = await RegisterAsync("ana");
-        var token = (await _auth.CreatePasswordResetTokenAsync(new() { Email = user.Email })).Value!;
+        var token = await RequestTokenAsync(user.Email);
         // Only a hash of the token is stored, with an expiry a few minutes ahead.
         Assert.NotEqual(token, user.PasswordResetTokenHash);
         Assert.InRange(user.PasswordResetTokenExpiresAtUtc!.Value, DateTime.UtcNow, DateTime.UtcNow.AddMinutes(16));
@@ -117,7 +119,7 @@ public class AccountTests : IDisposable
     public async Task ResetPassword_WithAWrongOrExpiredToken_IsRejected()
     {
         var user = await RegisterAsync("ana");
-        var token = (await _auth.CreatePasswordResetTokenAsync(new() { Email = user.Email })).Value!;
+        var token = await RequestTokenAsync(user.Email);
 
         var wrong = await _auth.ResetPasswordAsync(new() { Email = user.Email, Token = "not-the-token", NewPassword = NewPassword });
         var wrongAccount = await _auth.ResetPasswordAsync(new() { Email = "nobody@majstorio.test", Token = token, NewPassword = NewPassword });
@@ -136,8 +138,8 @@ public class AccountTests : IDisposable
     public async Task ForgotPassword_NewRequestReplacesThePreviousToken()
     {
         var user = await RegisterAsync("ana");
-        var first = (await _auth.CreatePasswordResetTokenAsync(new() { Email = user.Email })).Value!;
-        var second = (await _auth.CreatePasswordResetTokenAsync(new() { Email = user.Email })).Value!;
+        var first = await RequestTokenAsync(user.Email);
+        var second = await RequestTokenAsync(user.Email);
 
         Assert.NotEqual(first, second);
         Assert.Equal(ErrorType.Validation,
@@ -146,7 +148,7 @@ public class AccountTests : IDisposable
     }
 
     [Fact]
-    public async Task ForgotPassword_UnknownOrDeactivatedAccount_SucceedsWithoutAToken()
+    public async Task ForgotPassword_UnknownOrDeactivatedAccount_SucceedsWithoutSendingAnEmail()
     {
         var user = await RegisterAsync("ana");
         user.IsActive = false;
@@ -156,9 +158,17 @@ public class AccountTests : IDisposable
         var deactivated = await _auth.CreatePasswordResetTokenAsync(new() { Email = user.Email });
 
         Assert.True(unknown.IsSuccess);
-        Assert.Null(unknown.Value);
         Assert.True(deactivated.IsSuccess);
-        Assert.Null(deactivated.Value);
+        Assert.Empty(_publisher.Emails);
+    }
+
+    // The token only leaves the server by e-mail, so the test reads it from the sent message.
+    private async Task<string> RequestTokenAsync(string email)
+    {
+        Assert.True((await _auth.CreatePasswordResetTokenAsync(new() { Email = email })).IsSuccess);
+        var sent = _publisher.Emails[^1];
+        Assert.Equal(email, sent.ToEmail);
+        return Regex.Match(sent.Body, "[0-9A-F]{64}").Value;
     }
 
     private async Task<ApplicationUser> RegisterAsync(string userName)

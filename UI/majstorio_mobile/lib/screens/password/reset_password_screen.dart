@@ -9,10 +9,9 @@ import 'package:provider/provider.dart';
 
 // Step 2 of resetting a forgotten password: e-mail, the token from step 1 and the new password.
 class ResetPasswordScreen extends StatefulWidget {
-  const ResetPasswordScreen({super.key, this.email, this.token});
+  const ResetPasswordScreen({super.key, this.email});
 
   final String? email;
-  final String? token;
 
   @override
   State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
@@ -32,7 +31,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   void initState() {
     _authProvider = context.read<AuthProvider>();
     _email.text = widget.email ?? "";
-    _token.text = widget.token ?? "";
     super.initState();
   }
 
@@ -82,7 +80,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   const FormHeader(
                     icon: Icons.lock_reset,
                     title: "Nova lozinka",
-                    subtitle: "Unesite token i novu lozinku.",
+                    subtitle: "Unesite token iz e-pošte i novu lozinku.",
                   ),
                   const SizedBox(height: 24),
                   const Divider(),

@@ -31,7 +31,7 @@ public class AuthServiceTests : IDisposable
             Key = "test-signing-key-that-is-long-enough-for-hs256",
             ExpiryMinutes = 60
         }), TimeProvider.System);
-        _service = new AuthService(_ctx, _crypto, tokenService);
+        _service = new AuthService(_ctx, _crypto, tokenService, new FakeMessagePublisher());
     }
 
     [Fact]

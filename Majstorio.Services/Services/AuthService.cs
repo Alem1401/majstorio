@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using Majstorio.Common.Services;
+using Majstorio.Model.Messages;
 using Majstorio.Model.Requests.Auth;
 using Majstorio.Model.Responses.Auth;
 using Majstorio.Model.Results;
@@ -21,12 +22,15 @@ public class AuthService : IAuthService
     private readonly MajstorioDbContext _ctx;
     private readonly ICryptoService _cryptoService;
     private readonly ITokenService _tokenService;
+    private readonly IMessagePublisher _publisher;
 
-    public AuthService(MajstorioDbContext ctx, ICryptoService cryptoService, ITokenService tokenService)
+    public AuthService(MajstorioDbContext ctx, ICryptoService cryptoService, ITokenService tokenService,
+        IMessagePublisher publisher)
     {
         _ctx = ctx;
         _cryptoService = cryptoService;
         _tokenService = tokenService;
+        _publisher = publisher;
     }
 
     public async Task<Result<LoginResponse>> LoginAsync(LoginRequest request)
@@ -74,11 +78,11 @@ public class AuthService : IAuthService
         return Result.Success();
     }
 
-    public async Task<Result<string?>> CreatePasswordResetTokenAsync(ForgotPasswordRequest request)
+    public async Task<Result> CreatePasswordResetTokenAsync(ForgotPasswordRequest request)
     {
         var user = await _ctx.ApplicationUsers.FirstOrDefaultAsync(user => user.Email == request.Email && user.IsActive);
         if (user == null)
-            return Result<string?>.Success(null);
+            return Result.Success();
 
         // Only a hash is stored, so a copy of the database cannot be used to reset passwords.
         // A new request replaces the previous token.
@@ -86,7 +90,17 @@ public class AuthService : IAuthService
         user.PasswordResetTokenHash = HashResetToken(token);
         user.PasswordResetTokenExpiresAtUtc = DateTime.UtcNow.Add(ResetTokenLifetime);
         await _ctx.SaveChangesAsync();
-        return Result<string?>.Success(token);
+
+        // The Worker sends the e-mail, so the request does not wait for the mail server.
+        await _publisher.PublishEmailAsync(new EmailMessage
+        {
+            ToEmail = user.Email,
+            Subject = "Majstorio password reset",
+            Body = $"Your password reset token:\n\n{token}\n\n"
+                + $"It expires in {ResetTokenLifetime.TotalMinutes} minutes and can be used once. "
+                + "If you did not ask for it, ignore this e-mail."
+        });
+        return Result.Success();
     }
 
     public async Task<Result> ResetPasswordAsync(ResetPasswordRequest request)

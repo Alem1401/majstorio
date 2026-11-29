@@ -15,15 +15,12 @@ public class AuthController : ControllerBase
     private readonly IAuthService _authService;
     private readonly IUserService _userService;
     private readonly ResultToStatusCodeMapper _resultMapper;
-    private readonly IWebHostEnvironment _environment;
 
-    public AuthController(IAuthService authService, IUserService userService,
-        ResultToStatusCodeMapper resultMapper, IWebHostEnvironment environment)
+    public AuthController(IAuthService authService, IUserService userService, ResultToStatusCodeMapper resultMapper)
     {
         _authService = authService;
         _userService = userService;
         _resultMapper = resultMapper;
-        _environment = environment;
     }
 
     // The request has no role field: every registered account is a Customer.
@@ -51,14 +48,12 @@ public class AuthController : ControllerBase
     [HttpPost("forgot-password")]
     public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request)
     {
-        var result = await _authService.CreatePasswordResetTokenAsync(request);
+        await _authService.CreatePasswordResetTokenAsync(request);
 
         // The answer is the same whether or not the e-mail belongs to an account.
-        // The project has no e-mail delivery, so the token is returned only in the Development environment.
         return Ok(new ForgotPasswordResponse
         {
-            Message = "If an account with that e-mail exists, a password reset token was issued.",
-            ResetToken = _environment.IsDevelopment() ? result.Value : null
+            Message = "If an account with that e-mail exists, a password reset token was sent to it."
         });
     }
 

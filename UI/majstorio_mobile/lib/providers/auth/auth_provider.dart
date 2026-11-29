@@ -79,9 +79,8 @@ class AuthProvider extends BaseProvider<void> {
     AuthSession.clear();
   }
 
-  // Asks for a reset token. The answer is the same whether the e-mail exists or not.
-  // No e-mail is sent yet: in Development the API returns the token itself, so it can be entered by hand.
-  Future<String?> forgotPassword(String email) async {
+  // Asks the API to e-mail a reset token. The answer is the same whether the e-mail exists or not.
+  Future<void> forgotPassword(String email) async {
     var response = await send(
       BaseProvider.client.post(
         url("Auth/forgot-password"),
@@ -93,8 +92,6 @@ class AuthProvider extends BaseProvider<void> {
     if (response.statusCode != 200) {
       throw ApiException(response.statusCode, errorMessage(response), fieldErrors: fieldErrors(response));
     }
-    if (response.body.isEmpty) return null;
-    return json.decode(response.body)["resetToken"];
   }
 
   // The token is valid once, for 15 minutes.

@@ -12,9 +12,9 @@ public interface IAuthService
     // Requires the current password; afterwards every token issued so far stops working.
     Task<Result> ChangePasswordAsync(int userId, ChangePasswordRequest request);
 
-    // Issues a one-time reset token that expires shortly. The value is null when no active account has
-    // that e-mail; the caller must answer the same way in both cases.
-    Task<Result<string?>> CreatePasswordResetTokenAsync(ForgotPasswordRequest request);
+    // E-mails a one-time reset token that expires shortly. It also succeeds when no active account has
+    // that e-mail, so the answer does not reveal which accounts exist.
+    Task<Result> CreatePasswordResetTokenAsync(ForgotPasswordRequest request);
 
     // Sets a new password when the token matches and has not expired; the token cannot be used again.
     Task<Result> ResetPasswordAsync(ResetPasswordRequest request);

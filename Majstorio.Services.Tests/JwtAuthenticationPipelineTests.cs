@@ -41,6 +41,7 @@ public class JwtAuthenticationPipelineTests : IAsyncLifetime
         });
         builder.Services.AddDbContext<MajstorioDbContext>(options => options.UseInMemoryDatabase(_databaseName));
         builder.Services.AddSingleton<ICryptoService, CryptoService>();
+        builder.Services.AddSingleton<IMessagePublisher, FakeMessagePublisher>();
         builder.Services.AddScoped<IAuthService, AuthService>();
         builder.Services.AddJwtAuthentication(builder.Configuration);
 

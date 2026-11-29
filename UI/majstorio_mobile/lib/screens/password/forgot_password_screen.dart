@@ -8,9 +8,8 @@ import 'package:majstorio_mobile/utils/validators.dart' as validate;
 import 'package:majstorio_mobile/widgets/common.dart';
 import 'package:provider/provider.dart';
 
-// Step 1 of resetting a forgotten password: ask for a one-time token.
-// The answer does not say whether the e-mail exists. No e-mail is sent yet; in Development
-// the API returns the token, which is shown here so it can be used on the next screen.
+// Step 1 of resetting a forgotten password: ask for a one-time token, which arrives by e-mail.
+// The answer does not say whether the e-mail exists.
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -25,7 +24,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   var isSending = false;
   var isSent = false;
-  String? developmentToken;
   String? error;
 
   @override
@@ -47,12 +45,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       error = null;
     });
     try {
-      var token = await _authProvider.forgotPassword(_email.text.trim());
+      await _authProvider.forgotPassword(_email.text.trim());
       if (!mounted) return;
       setState(() {
         isSending = false;
         isSent = true;
-        developmentToken = token;
       });
     } catch (e) {
       if (!mounted) return;
@@ -67,10 +64,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ResetPasswordScreen(
-          email: _email.text.trim(),
-          token: developmentToken,
-        ),
+        builder: (context) => ResetPasswordScreen(email: _email.text.trim()),
       ),
     );
   }
@@ -113,24 +107,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   if (isSent) ...[
                     const SizedBox(height: 16),
                     const Text(
-                      "Ako račun sa ovom e-poštom postoji, izdat je token za reset lozinke. "
+                      "Ako račun sa ovom e-poštom postoji, na nju je poslan token za reset lozinke. "
                       "Token vrijedi 15 minuta i može se iskoristiti samo jednom.",
                     ),
-                    if (developmentToken != null) ...[
-                      const SizedBox(height: 12),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppTheme.goldSoft,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: SelectableText(
-                          "Razvojni token: $developmentToken",
-                          style: const TextStyle(color: AppTheme.ink),
-                        ),
-                      ),
-                    ],
                   ],
                   const SizedBox(height: 24),
                   SizedBox(

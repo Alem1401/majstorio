@@ -16,5 +16,6 @@ if (string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("Default
 builder.Services.AddDbContext<MajstorioDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddHostedService<NotificationConsumer>();
+builder.Services.AddHostedService<EmailConsumer>();
 
 await builder.Build().RunAsync();

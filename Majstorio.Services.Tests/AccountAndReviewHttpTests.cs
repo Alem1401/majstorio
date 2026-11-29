@@ -70,6 +70,7 @@ public class AccountAndReviewHttpTests : IAsyncLifetime
             .UseInMemoryDatabase(_databaseName)
             .ConfigureWarnings(warnings => warnings.Ignore(InMemoryEventId.TransactionIgnoredWarning)));
         builder.Services.AddSingleton<ICryptoService, CryptoService>();
+        builder.Services.AddSingleton<IMessagePublisher, FakeMessagePublisher>();
         builder.Services.AddScoped<IAuthService, AuthService>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<IReviewService, ReviewService>();

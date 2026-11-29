@@ -10,7 +10,7 @@ The application is under development.
 - The API covers the core flow: registration and login, service requests, offers, accepting an offer with appointment confirmation, completing and cancelling, and the status history. It also has the administrative data: cities, service categories, users, tradesperson profiles, news posts, reviews, the dashboard and the two reports.
 - PayPal sandbox payment of a completed job (mobile) and a full refund (desktop) are implemented.
 - The tradesperson search and the mobile home screen use an explainable recommender (content-based filtering with cosine similarity, popularity ranking for new users), described in `recommender-dokumentacija.md`.
-- Not implemented yet: e-mail delivery of the password reset token.
+- The password reset token is e-mailed by the worker through the SMTP server set in `.env`.
 - The Flutter desktop app is in `UI/majstorio_desktop` (administrators). The Flutter Android app is in `UI/majstorio_mobile` (customers and tradespeople), including ratings and profile editing with a photo.
 
 ## Technologies
@@ -102,11 +102,12 @@ All of them are listed with example values in `.env.example`.
 | `Jwt__Issuer`, `Jwt__Audience` | API | Written into every token and checked on every request. |
 | `Jwt__Key` | API | Secret that signs the tokens. At least 32 characters. Changing it invalidates all tokens. |
 | `Jwt__ExpiryMinutes` | API | Lifetime of an access token, 1 to 1440. |
-| `ASPNETCORE_ENVIRONMENT` | API | `Development` enables Scalar and returns the password reset token in the response. |
+| `ASPNETCORE_ENVIRONMENT` | API | `Development` enables Scalar. |
 | `ASPNETCORE_URLS` / `ASPNETCORE_HTTP_PORTS` | API | Address the API listens on (local run / container). |
 | `MSSQL_SA_PASSWORD`, `DATABASE_*`, `ACCEPT_EULA`, `MSSQL_PID` | Compose | SQL Server container settings; also used to build the connection string. |
 | `RabbitMq__*` | Compose, API, worker | Broker host, port, user, password, virtual host, exchange and queue. |
 | `*_IMAGE`, `HOST_BIND_ADDRESS`, `*_HOST_PORT`, `API_CONTAINER_PORT` | Compose | Pinned image tags and published ports. |
+| `Smtp__*` | Worker | Mail server that sends the password reset token: host, port, SSL, user name, password and sender address. The worker does not start without them. |
 | `ProfileImages__Path` | API (optional) | Folder for uploaded profile photos. Defaults to `uploads/profile-images` next to the API; in Docker it is the `profile-images` volume. |
 | `PayPal__*` | API | PayPal sandbox app credentials and the return and cancel addresses (see `.env.example`). |
 | `MAJSTORIO_TEST_SQLSERVER` | Tests (optional) | SQL Server for the concurrency tests instead of LocalDB. |
@@ -147,7 +148,7 @@ Lists are paged with `page` and `pageSize` (at most 100) and return `{ items, to
 | `POST` | `/Auth/login` | anyone | Returns the access token. |
 | `POST` | `/Auth/logout` | signed in | Invalidates every token of the user. |
 | `POST` | `/Auth/change-password` | signed in | Body `{ oldPassword, newPassword }`. The old password must be correct. Log in again afterwards. |
-| `POST` | `/Auth/forgot-password` | anyone | Body `{ email }`. Issues a one-time reset token valid for 15 minutes. The answer is the same for unknown e-mails. There is no e-mail delivery, so the token is returned in `resetToken` only in the Development environment. |
+| `POST` | `/Auth/forgot-password` | anyone | Body `{ email }`. E-mails a one-time reset token valid for 15 minutes. The answer is the same for unknown e-mails. |
 | `POST` | `/Auth/reset-password` | anyone | Body `{ email, token, newPassword }`. The token works once. |
 
 ### Service requests (`/ServiceRequests`)
