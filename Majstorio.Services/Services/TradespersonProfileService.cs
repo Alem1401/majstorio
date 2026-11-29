@@ -46,7 +46,8 @@ public class TradespersonProfileService : ITradespersonProfileService
         if (!string.IsNullOrWhiteSpace(search.Name))
         {
             var name = search.Name.Trim();
-            query = query.Where(profile => profile.User.FirstName.Contains(name) || profile.User.LastName.Contains(name));
+            query = query.Where(profile => profile.User.FirstName.Contains(name)
+                || profile.User.LastName.Contains(name) || profile.City.Name.Contains(name));
         }
 
         if (search.CityId.HasValue)
@@ -119,6 +120,10 @@ public class TradespersonProfileService : ITradespersonProfileService
         var latestReviews = await reviews.Include(review => review.Customer)
             .OrderByDescending(review => review.CreatedAtUtc).Take(LatestReviewCount).ToListAsync();
         var tradespersonName = PersonNames.Full(profile.User);
+        // Response time: how long after a request was created this tradesperson sent an offer.
+        var offerTimes = await _ctx.Offers.Where(offer => offer.TradespersonProfileId == id)
+            .Select(offer => new { Offered = offer.CreatedAtUtc, Requested = offer.ServiceRequest.CreatedAtUtc })
+            .ToListAsync();
 
         return Result<TradespersonProfileDetailResponse>.Success(new TradespersonProfileDetailResponse
         {
@@ -133,6 +138,9 @@ public class TradespersonProfileService : ITradespersonProfileService
             IsActive = profile.IsActive,
             AverageRating = reviewCount == 0 ? null : await reviews.AverageAsync(review => (double)review.Rating),
             ReviewCount = reviewCount,
+            AverageResponseHours = offerTimes.Count == 0
+                ? null
+                : offerTimes.Average(time => (time.Offered - time.Requested).TotalHours),
             CompletedJobs = await _ctx.Appointments.CountAsync(appointment =>
                 appointment.Offer.TradespersonProfileId == id && appointment.Status == AppointmentStatus.Completed),
             MinimumPrice = profile.TradespersonServices.Min(service => (decimal?)service.MinimumPrice),

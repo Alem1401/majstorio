@@ -356,7 +356,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                     onChanged: searchProfiles,
                     textInputAction: TextInputAction.search,
                     decoration: const InputDecoration(
-                      labelText: "Ime majstora",
+                      labelText: "Ime majstora ili grad",
                       prefixIcon: Icon(Icons.search),
                     ),
                   ),

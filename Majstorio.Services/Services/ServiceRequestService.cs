@@ -37,6 +37,8 @@ public class ServiceRequestService : IServiceRequestService
             .Include(request => request.Customer)
             .Include(request => request.City)
             .Include(request => request.ServiceCategory)
+            .Include(request => request.Offers).ThenInclude(offer => offer.Appointment)
+            .AsSplitQuery()
             .AsQueryable();
 
         if (search.Status.HasValue)
@@ -60,7 +62,7 @@ public class ServiceRequestService : IServiceRequestService
         var page = await query
             .OrderByDescending(request => request.CreatedAtUtc)
             .ThenByDescending(request => request.Id)
-            .ToPagedAsync(search, requests => requests.Select(ToResponse<ServiceRequestResponse>).ToList());
+            .ToPagedAsync(search, requests => requests.Select(request => ToListResponse(request, user)).ToList());
 
         return Result<PagedResponse<ServiceRequestResponse>>.Success(page);
     }
@@ -233,6 +235,19 @@ public class ServiceRequestService : IServiceRequestService
             return Result.Failure(ErrorType.NotFound, "City not found or not active.");
 
         return Result.Success();
+    }
+
+    private ServiceRequestResponse ToListResponse(ServiceRequest request, CurrentUser user)
+    {
+        var response = ToResponse<ServiceRequestResponse>(request);
+        // Only the administrator gets these: a tradesperson must not learn about other offers.
+        if (user.IsAdministrator)
+        {
+            response.OfferCount = request.Offers.Count;
+            response.AppointmentStartUtc = request.Offers
+                .FirstOrDefault(offer => offer.Appointment != null)?.Appointment!.StartUtc;
+        }
+        return response;
     }
 
     private T ToResponse<T>(ServiceRequest request) where T : ServiceRequestResponse

@@ -66,6 +66,7 @@ public class DashboardAndReportServiceTests : IDisposable
         var dashboard = (await new DashboardService(_ctx).GetDashboardAsync()).Value!;
 
         Assert.Equal(3, dashboard.ActiveUserCount);
+        Assert.Equal(await _ctx.TradespersonProfiles.CountAsync(profile => profile.IsApproved), dashboard.TradespersonCount);
         Assert.Equal(1, dashboard.PendingTradespersonCount);
         Assert.Equal(2, dashboard.ActiveRequestCount);
         Assert.Equal(1, dashboard.CompletedServiceCount);

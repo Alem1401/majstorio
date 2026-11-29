@@ -100,6 +100,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
           children: [
             Expanded(
               child: _StatCard(
+                value: data.tradespersonCount,
+                label: "Professionals",
+                icon: Icons.handyman_outlined,
+              ),
+            ),
+            const SizedBox(width: 20),
+            Expanded(
+              child: _StatCard(
                 value: data.pendingTradespersonCount,
                 label: "Pending Professionals",
                 icon: Icons.hourglass_empty,

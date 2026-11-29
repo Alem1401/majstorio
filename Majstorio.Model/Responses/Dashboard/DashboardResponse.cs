@@ -4,6 +4,7 @@ namespace Majstorio.Model.Responses.Dashboard;
 public class DashboardResponse
 {
     public int ActiveUserCount { get; set; }
+    public int TradespersonCount { get; set; }
     public int PendingTradespersonCount { get; set; }
     public int ActiveRequestCount { get; set; }
     public int CompletedServiceCount { get; set; }

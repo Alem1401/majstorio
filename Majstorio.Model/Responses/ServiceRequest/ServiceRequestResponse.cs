@@ -18,4 +18,7 @@ public class ServiceRequestResponse
     // 0 = Created, 1 = OfferAccepted, 2 = AppointmentConfirmed, 3 = Completed, 4 = Cancelled.
     public int Status { get; set; }
     public DateTime CreatedAtUtc { get; set; }
+    // Filled only in the administrator's list.
+    public int OfferCount { get; set; }
+    public DateTime? AppointmentStartUtc { get; set; }
 }

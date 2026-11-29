@@ -58,6 +58,15 @@ public class OfferService : IOfferService
             return Result.Failure(ErrorType.Conflict, "You already have an offer for this request.");
         }
 
+        var customerId = await _ctx.ServiceRequests.Where(serviceRequest => serviceRequest.Id == offer.ServiceRequestId)
+            .Select(serviceRequest => serviceRequest.CustomerId).FirstAsync();
+        await _publisher.PublishAsync(new NotificationMessage
+        {
+            UserId = customerId,
+            ServiceRequestId = offer.ServiceRequestId,
+            Title = "New offer",
+            Message = $"You received a new offer of {offer.Price:0.00} EUR."
+        });
         return Result.Success();
     }
 
@@ -207,6 +216,14 @@ public class OfferService : IOfferService
             ServiceRequestId = serviceRequest.Id,
             Title = "Offer accepted",
             Message = "Your offer was accepted and the appointment is confirmed."
+        });
+
+        await _publisher.PublishAsync(new NotificationMessage
+        {
+            UserId = serviceRequest.CustomerId,
+            ServiceRequestId = serviceRequest.Id,
+            Title = "Appointment confirmed",
+            Message = "Your appointment is confirmed."
         });
 
         // The other tradespeople are told their offer was closed, and why.

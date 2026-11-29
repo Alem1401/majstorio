@@ -8,6 +8,7 @@ part of 'dashboard.dart';
 
 Dashboard _$DashboardFromJson(Map<String, dynamic> json) => Dashboard(
   activeUserCount: (json['activeUserCount'] as num).toInt(),
+  tradespersonCount: (json['tradespersonCount'] as num).toInt(),
   pendingTradespersonCount: (json['pendingTradespersonCount'] as num).toInt(),
   activeRequestCount: (json['activeRequestCount'] as num).toInt(),
   completedServiceCount: (json['completedServiceCount'] as num).toInt(),

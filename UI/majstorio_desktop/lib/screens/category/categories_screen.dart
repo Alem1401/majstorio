@@ -133,6 +133,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           child: DataTable(
                             columns: const [
                               DataColumn(label: Text('Name')),
+                              DataColumn(label: Text('Tradespeople')),
                               DataColumn(label: Text('Active')),
                               DataColumn(label: Text('Update')),
                               DataColumn(label: Text("Delete")),
@@ -141,6 +142,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                               return DataRow(
                                 cells: [
                                   DataCell(Text(category.name)),
+                                  DataCell(Text("${category.tradespersonCount}")),
                                   DataCell(
                                     Checkbox(
                                       value: category.isActive,

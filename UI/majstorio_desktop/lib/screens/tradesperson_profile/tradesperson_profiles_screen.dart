@@ -123,7 +123,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                       searchProfiles(val);
                     },
                     decoration: const InputDecoration(
-                      labelText: 'Search Tradespeople',
+                      labelText: 'Search by name or city',
                       prefixIcon: Icon(Icons.search),
                     ),
                   ),

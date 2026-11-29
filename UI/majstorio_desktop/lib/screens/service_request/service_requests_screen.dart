@@ -188,6 +188,8 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
                               DataColumn(label: Text("City")),
                               DataColumn(label: Text("Budget")),
                               DataColumn(label: Text("Created")),
+                              DataColumn(label: Text("Offers")),
+                              DataColumn(label: Text("Appointment")),
                               DataColumn(label: Text("Status")),
                               DataColumn(label: Text("Details")),
                             ],
@@ -199,6 +201,10 @@ class _ServiceRequestsScreenState extends State<ServiceRequestsScreen> {
                                   DataCell(Text(request.cityName)),
                                   DataCell(Text("${request.maximumBudget.toStringAsFixed(2)} EUR")),
                                   DataCell(Text(formatDateTime(request.createdAtUtc))),
+                                  DataCell(Text("${request.offerCount}")),
+                                  DataCell(Text(request.appointmentStartUtc == null
+                                      ? "-"
+                                      : formatDateTime(request.appointmentStartUtc!))),
                                   DataCell(Text(request.statusName)),
                                   DataCell(
                                     IconButton(

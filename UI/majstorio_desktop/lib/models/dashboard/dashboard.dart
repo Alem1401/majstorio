@@ -6,6 +6,7 @@ part 'dashboard.g.dart';
 @JsonSerializable(createToJson: false)
 class Dashboard {
   final int activeUserCount;
+  final int tradespersonCount;
   final int pendingTradespersonCount;
   final int activeRequestCount;
   final int completedServiceCount;
@@ -14,6 +15,7 @@ class Dashboard {
 
   Dashboard({
     required this.activeUserCount,
+    required this.tradespersonCount,
     required this.pendingTradespersonCount,
     required this.activeRequestCount,
     required this.completedServiceCount,

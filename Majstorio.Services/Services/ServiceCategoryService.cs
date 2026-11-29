@@ -26,7 +26,9 @@ public class ServiceCategoryService : IServiceCategoryService
     public async Task<Result<PagedResponse<ServiceCategoryResponse>>> GetServiceCategoriesAsync(
         ServiceCategorySearchRequest search)
     {
-        var query = _ctx.ServiceCategories.AsNoTracking();
+        var query = _ctx.ServiceCategories.AsNoTracking()
+            .Include(category => category.TradespersonServices).ThenInclude(service => service.TradespersonProfile)
+            .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(search.Name))
         {
@@ -47,6 +49,7 @@ public class ServiceCategoryService : IServiceCategoryService
     public async Task<Result<ServiceCategoryResponse>> GetServiceCategoryByIdAsync(int id)
     {
         var category = await _ctx.ServiceCategories.AsNoTracking()
+            .Include(category => category.TradespersonServices).ThenInclude(service => service.TradespersonProfile)
             .FirstOrDefaultAsync(category => category.Id == id);
         if (category == null)
             return Result<ServiceCategoryResponse>.Failure(ErrorType.NotFound, NotFoundMessage);

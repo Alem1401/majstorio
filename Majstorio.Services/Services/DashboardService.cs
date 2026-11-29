@@ -23,6 +23,7 @@ public class DashboardService : IDashboardService
         var response = new DashboardResponse
         {
             ActiveUserCount = await _ctx.ApplicationUsers.CountAsync(user => user.IsActive),
+            TradespersonCount = await _ctx.TradespersonProfiles.CountAsync(profile => profile.IsApproved),
             // A profile that is active but not approved yet is an application waiting for the administrator.
             PendingTradespersonCount = await _ctx.TradespersonProfiles
                 .CountAsync(profile => profile.IsActive && !profile.IsApproved),

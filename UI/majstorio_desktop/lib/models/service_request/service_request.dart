@@ -24,6 +24,9 @@ class ServiceRequest {
   final double maximumBudget;
   final int status;
   final DateTime createdAtUtc;
+  final int offerCount;
+  // Null until an offer is accepted.
+  final DateTime? appointmentStartUtc;
 
   ServiceRequest({
     required this.id,
@@ -36,6 +39,8 @@ class ServiceRequest {
     required this.maximumBudget,
     required this.status,
     required this.createdAtUtc,
+    this.offerCount = 0,
+    this.appointmentStartUtc,
   });
 
   String get statusName => statusNames[status] ?? 'Unknown';
@@ -55,6 +60,10 @@ class ServiceRequest {
       maximumBudget: (json['maximumBudget'] as num).toDouble(),
       status: json['status'],
       createdAtUtc: DateTime.parse(json['createdAtUtc']),
+      offerCount: json['offerCount'] ?? 0,
+      appointmentStartUtc: json['appointmentStartUtc'] == null
+          ? null
+          : DateTime.parse(json['appointmentStartUtc']),
     );
   }
 }

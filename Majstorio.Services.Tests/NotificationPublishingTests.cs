@@ -25,10 +25,26 @@ public class NotificationPublishingTests : IDisposable
 
         Assert.True((await Offers().AcceptOfferAsync(TestSupport.As(_s.Customer), winner.Id)).IsSuccess);
 
-        Assert.Equal(2, _publisher.Sent.Count);
+        Assert.Equal(3, _publisher.Sent.Count);
+        Assert.Contains(_publisher.Sent, message => message.UserId == _s.Customer.Id
+            && message.Title == "Appointment confirmed");
         Assert.Contains(_publisher.Sent, message => message.UserId == _s.Profile.UserId && message.Title == "Offer accepted");
         Assert.Contains(_publisher.Sent, message => message.UserId == loser.TradespersonProfile.UserId
             && message.Title == "Offer not accepted");
+    }
+
+    [Fact]
+    public async Task CreateOffer_TellsTheCustomer()
+    {
+        var result = await Offers().CreateOfferAsync(TestSupport.As(_s.Profile.User), new()
+        {
+            ServiceRequestId = _s.Request.Id, Price = 55m, ProposedStartUtc = _s.Start, DurationMinutes = 60
+        });
+
+        Assert.True(result.IsSuccess);
+        var message = Assert.Single(_publisher.Sent);
+        Assert.Equal(_s.Customer.Id, message.UserId);
+        Assert.Equal("New offer", message.Title);
     }
 
     [Fact]

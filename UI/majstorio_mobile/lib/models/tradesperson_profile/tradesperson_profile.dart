@@ -137,8 +137,15 @@ class TradespersonProfileDetail {
   final TradespersonProfile profile;
   final List<TradespersonService> services;
   final List<ProfileReview> latestReviews;
+  // Null until the tradesperson has sent an offer.
+  final double? averageResponseHours;
 
-  TradespersonProfileDetail({required this.profile, required this.services, required this.latestReviews});
+  TradespersonProfileDetail({
+    required this.profile,
+    required this.services,
+    required this.latestReviews,
+    this.averageResponseHours,
+  });
 
   // The categories the customer can choose from when sending this tradesperson a request.
   Map<int, String> get serviceCategories => {
@@ -148,6 +155,7 @@ class TradespersonProfileDetail {
   factory TradespersonProfileDetail.fromJson(Map<String, dynamic> json) {
     return TradespersonProfileDetail(
       profile: TradespersonProfile.fromJson(json),
+      averageResponseHours: (json['averageResponseHours'] as num?)?.toDouble(),
       services: ((json['services'] ?? []) as List)
           .map((service) => TradespersonService.fromJson(service))
           .toList(),

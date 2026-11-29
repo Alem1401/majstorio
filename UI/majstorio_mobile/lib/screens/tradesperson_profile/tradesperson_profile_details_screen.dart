@@ -63,6 +63,11 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
     return null;
   }
 
+  String responseTime(double? hours) {
+    if (hours == null) return "–";
+    return hours < 1 ? "< 1 h" : "${hours.round()} h";
+  }
+
   Widget buildMetric(IconData icon, String value, String label) {
     return Expanded(
       child: Card(
@@ -113,7 +118,7 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
                       ),
                       if (profile.isApproved) ...[
                         const SizedBox(height: 8),
-                        const StatusChip("Odobren profil", highlighted: true),
+                        const StatusChip("Provjeren profil", highlighted: true),
                       ],
                     ],
                   ),
@@ -128,12 +133,12 @@ class _TradespersonProfileDetailsScreenState extends State<TradespersonProfileDe
             buildMetric(
               Icons.star_outline,
               profile.averageRating == null ? "–" : profile.averageRating!.toStringAsFixed(1),
-              "Ocjena",
+              "Ocjena (${profile.reviewCount})",
             ),
             const SizedBox(width: 8),
-            buildMetric(Icons.reviews_outlined, "${profile.reviewCount}", "Recenzija"),
-            const SizedBox(width: 8),
             buildMetric(Icons.task_alt, "${profile.completedJobs}", "Završenih poslova"),
+            const SizedBox(width: 8),
+            buildMetric(Icons.schedule, responseTime(detail.averageResponseHours), "Vrijeme odgovora"),
           ],
         ),
         if (profile.description.isNotEmpty) ...[
