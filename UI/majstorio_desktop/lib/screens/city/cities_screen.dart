@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/city/city_search_request.dart';
 import 'package:majstorio_desktop/models/city/city.dart';
@@ -175,42 +176,19 @@ class _CitiesScreenState extends State<CitiesScreen> {
                                       color: AppTheme.danger,
                                       tooltip: 'Delete',
                                       onPressed: () async {
-                                        var result = await showDialog<bool>(
+                                        var confirmed = await showDialog<bool>(
                                           context: context,
-                                          builder: (context) {
-                                            return AlertDialog(
-                                              title: Text("Confirmation"),
-                                              content: Text(
-                                                "Are you sure you want to delete ${city.name}, this action can't be undone !",
-                                              ),
-                                              actions: [
-                                                TextButton(
-                                                  onPressed: () {
-                                                    Navigator.pop(
-                                                      context,
-                                                      true,
-                                                    );
-                                                  },
-                                                  child: Text("Yes"),
-                                                ),
-                                                TextButton(
-                                                  onPressed: () {
-                                                    Navigator.pop(
-                                                      context,
-                                                      false,
-                                                    );
-                                                  },
-                                                  child: Text("No"),
-                                                ),
-                                              ],
-                                            );
-                                          },
+                                          builder: (context) => ConfirmDialog(
+                                            title: "Delete city",
+                                            description: "Delete ${city.name}? This cannot be undone.",
+                                          ),
                                         );
-                                        if (result != null && result == true) {
+                                        if (confirmed == true) {
                                           var statuscode = await _cityProvider
                                               .delete(city);
                                           if (!context.mounted) return;
                                           if (statuscode == 200) {
+                                            showMessage(context, "The city was deleted.");
                                             loadCities();
                                           } else {
                                             showMessage(

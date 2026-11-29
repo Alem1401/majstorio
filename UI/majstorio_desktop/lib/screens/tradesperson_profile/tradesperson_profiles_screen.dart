@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/tradesperson_profile/tradesperson_profile.dart';
 import 'package:majstorio_desktop/models/tradesperson_profile/tradesperson_profile_search_request.dart';
@@ -182,11 +183,14 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                                             icon: const Icon(Icons.verified_outlined),
                                             label: const Text("Approve"),
                                             onPressed: () async {
-                                              var confirmed = await showConfirmDialog(
-                                                context,
-                                                "Approve ${profile.fullName}? The user becomes a tradesperson and can send offers.",
+                                              var confirmed = await showDialog<bool>(
+                                                context: context,
+                                                builder: (context) => ConfirmDialog(
+                                                  title: "Approve tradesperson",
+                                                  description: "Approve ${profile.fullName}? The user becomes a tradesperson and can send offers.",
+                                                ),
                                               );
-                                              if (!confirmed) return;
+                                              if (confirmed != true) return;
                                               var statusCode = await _provider.approve(profile);
                                               if (!context.mounted) return;
                                               if (statusCode == 200) {

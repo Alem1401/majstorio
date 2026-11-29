@@ -1,12 +1,12 @@
 using System.Security.Cryptography;
 using System.Text;
-using Majstorio.Common.Services;
 using Majstorio.Model.Messages;
 using Majstorio.Model.Requests.Auth;
 using Majstorio.Model.Responses.Auth;
 using Majstorio.Model.Results;
 using Majstorio.Services.Constants;
 using Majstorio.Services.Database;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Services;
@@ -20,24 +20,23 @@ public class AuthService : IAuthService
     private static readonly TimeSpan ResetTokenLifetime = TimeSpan.FromMinutes(15);
 
     private readonly MajstorioDbContext _ctx;
-    private readonly ICryptoService _cryptoService;
+    private readonly UserManager<ApplicationUser> _userManager;
     private readonly ITokenService _tokenService;
     private readonly IMessagePublisher _publisher;
 
-    public AuthService(MajstorioDbContext ctx, ICryptoService cryptoService, ITokenService tokenService,
+    public AuthService(MajstorioDbContext ctx, UserManager<ApplicationUser> userManager, ITokenService tokenService,
         IMessagePublisher publisher)
     {
         _ctx = ctx;
-        _cryptoService = cryptoService;
+        _userManager = userManager;
         _tokenService = tokenService;
         _publisher = publisher;
     }
 
     public async Task<Result<LoginResponse>> LoginAsync(LoginRequest request)
     {
-        var user = await _ctx.ApplicationUsers.AsNoTracking()
-            .FirstOrDefaultAsync(user => user.UserName == request.UserName);
-        if (user == null || !_cryptoService.VerifyPassword(request.Password, user.PasswordHash, user.PasswordSalt))
+        var user = await _userManager.FindByNameAsync(request.UserName);
+        if (user == null || !await _userManager.CheckPasswordAsync(user, request.Password))
             return Result<LoginResponse>.Failure(ErrorType.Unauthorized, InvalidCredentialsMessage);
 
         // Checked only after the password, so the response never reveals whether an account exists.
@@ -70,7 +69,7 @@ public class AuthService : IAuthService
         if (user == null)
             return Result.Failure(ErrorType.NotFound, "User not found.");
 
-        if (!_cryptoService.VerifyPassword(request.OldPassword, user.PasswordHash, user.PasswordSalt))
+        if (!await _userManager.CheckPasswordAsync(user, request.OldPassword))
             return Result.Failure(ErrorType.Validation, "The old password is not correct.");
 
         SetPassword(user, request.NewPassword);
@@ -94,7 +93,7 @@ public class AuthService : IAuthService
         // The Worker sends the e-mail, so the request does not wait for the mail server.
         await _publisher.PublishEmailAsync(new EmailMessage
         {
-            ToEmail = user.Email,
+            ToEmail = user.Email ?? string.Empty,
             Subject = "Majstorio password reset",
             Body = $"Your password reset token:\n\n{token}\n\n"
                 + $"It expires in {ResetTokenLifetime.TotalMinutes} minutes and can be used once. "
@@ -126,11 +125,10 @@ public class AuthService : IAuthService
     public Task<bool> IsTokenVersionCurrentAsync(int userId, int tokenVersion) =>
         _ctx.ApplicationUsers.AnyAsync(user => user.Id == userId && user.IsActive && user.TokenVersion == tokenVersion);
 
-    // Stores a new salted hash and invalidates every token issued before the change.
+    // Stores the new Identity hash and invalidates every token issued before the change.
     private void SetPassword(ApplicationUser user, string password)
     {
-        user.PasswordSalt = _cryptoService.GenerateSalt();
-        user.PasswordHash = _cryptoService.GenerateHash(password, user.PasswordSalt);
+        user.PasswordHash = _userManager.PasswordHasher.HashPassword(user, password);
         user.TokenVersion++;
     }
 

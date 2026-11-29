@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/utils/validators.dart' as validate;
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/category/category.dart';
 import 'package:majstorio_desktop/models/category/category_upsert_request.dart';
@@ -104,12 +105,7 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen> {
                           labelText: "Category name",
                           prefixIcon: Icon(Icons.label_outline),
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "The text is required";
-                          }
-                          return null;
-                        },
+                        validator: (value) => validate.requiredText(value, "Category name", maxLength: 100),
                       ),
                       const SizedBox(height: 16),
                       Row(
@@ -138,6 +134,7 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen> {
                                 var statusCode = await _categoryProvider.update(widget.toUpdate!.id, request);
                                 if (!context.mounted) return;
                                 if (statusCode == 200) {
+                                  showMessage(context, "The category was updated.");
                                   Navigator.pop(context, true);
                                 } else {
                                   // For example: the name is already used.
@@ -148,6 +145,7 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen> {
                                 var statusCode = await _categoryProvider.post(request);
                                 if (!context.mounted) return;
                                 if (statusCode == 200) {
+                                  showMessage(context, "The category was added.");
                                   Navigator.pop(context, true);
                                 } else {
                                   // For example: the name is already used.

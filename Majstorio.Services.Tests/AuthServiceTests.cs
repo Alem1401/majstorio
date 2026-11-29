@@ -1,4 +1,3 @@
-using Majstorio.Common.Services;
 using Majstorio.Model.Requests.Auth;
 using Majstorio.Model.Results;
 using Majstorio.Services.Constants;
@@ -19,7 +18,6 @@ public class AuthServiceTests : IDisposable
 
     private readonly MajstorioDbContext _ctx = new(new DbContextOptionsBuilder<MajstorioDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
-    private readonly CryptoService _crypto = new();
     private readonly AuthService _service;
 
     public AuthServiceTests()
@@ -31,7 +29,7 @@ public class AuthServiceTests : IDisposable
             Key = "test-signing-key-that-is-long-enough-for-hs256",
             ExpiryMinutes = 60
         }), TimeProvider.System);
-        _service = new AuthService(_ctx, _crypto, tokenService, new FakeMessagePublisher());
+        _service = new AuthService(_ctx, TestSupport.NewUserManager(_ctx), tokenService, new FakeMessagePublisher());
     }
 
     [Fact]
@@ -125,19 +123,15 @@ public class AuthServiceTests : IDisposable
     private async Task<ApplicationUser> AddUserAsync(
         string userName, UserRole role = UserRole.Customer, bool isActive = true, int tokenVersion = 0)
     {
-        var salt = _crypto.GenerateSalt();
         var user = new ApplicationUser
         {
             UserName = userName,
             Email = $"{userName}@majstorio.test",
-            PasswordSalt = salt,
-            PasswordHash = _crypto.GenerateHash(Password, salt),
             Role = role,
             IsActive = isActive,
             TokenVersion = tokenVersion
         };
-        _ctx.ApplicationUsers.Add(user);
-        await _ctx.SaveChangesAsync();
+        Assert.True((await TestSupport.NewUserManager(_ctx).CreateAsync(user, Password)).Succeeded);
         _ctx.ChangeTracker.Clear();
         return user;
     }

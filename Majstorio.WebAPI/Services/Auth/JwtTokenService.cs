@@ -41,7 +41,7 @@ public sealed class JwtTokenService : ITokenService
             Subject = new ClaimsIdentity(
             [
                 new Claim(JwtClaimNames.UserId, user.Id.ToString(CultureInfo.InvariantCulture)),
-                new Claim(JwtClaimNames.UserName, user.UserName),
+                new Claim(JwtClaimNames.UserName, user.UserName ?? string.Empty),
                 new Claim(JwtClaimNames.Role, RoleNames.For(user.Role)),
                 new Claim(JwtClaimNames.TokenVersion, user.TokenVersion.ToString(CultureInfo.InvariantCulture)),
                 new Claim(JwtClaimNames.TokenId, Guid.NewGuid().ToString())

@@ -17,7 +17,7 @@ The application is under development.
 
 - C# / .NET 9 and ASP.NET Core Web API.
 - Entity Framework Core, Mapster, FluentValidation and SQL Server.
-- JWT bearer authentication.
+- ASP.NET Core Identity for accounts and password hashing, with JWT bearer authentication.
 - RabbitMQ and a separate .NET worker that turns messages into notifications.
 - Docker Compose for the API, worker, broker and database.
 - Flutter / Dart for the Windows and Android applications.
@@ -29,7 +29,6 @@ The application is under development.
 | `Majstorio.WebAPI` | REST API host: controllers, authentication and dependency registration. |
 | `Majstorio.Model` | Request DTOs, response DTOs and search objects. |
 | `Majstorio.Services` | Database entities, EF Core context, validators and the service layer. |
-| `Majstorio.Common.Services` | Shared services (password hashing). |
 | `Majstorio.Worker` | Separate worker: reads RabbitMQ messages and saves them as `Notification` rows. |
 | `Majstorio.Services.Tests` | xUnit tests. |
 

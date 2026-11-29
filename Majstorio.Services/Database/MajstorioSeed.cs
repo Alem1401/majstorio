@@ -4,8 +4,8 @@ using Microsoft.EntityFrameworkCore;
 namespace Majstorio.Services.Database;
 
 // Test data written by the migrations. Every value is fixed, so a new migration only changes when this file does.
-// All seeded accounts use the password "test"; the salts and hashes were produced with CryptoService,
-// the same hasher that login uses.
+// All seeded accounts use the password "test"; the hashes were produced with the ASP.NET Identity
+// PasswordHasher, the same one that login uses.
 internal static class MajstorioSeed
 {
     private static readonly DateTime CreatedAt = Utc(2026, 9, 1);
@@ -41,18 +41,18 @@ internal static class MajstorioSeed
     {
         modelBuilder.Entity<ApplicationUser>().HasData(
             User(1, "desktop", "Admin", "Majstorio", UserRole.Administrator,
-                "F72m7JpkIi/pftay5kpuaw==", "bA0l8+egVg1IRJnGrA7MuYQVBWcEOwuxBVeq4m2pmSM="),
+                "AQAAAAIAAYagAAAAEBBGGqubAIXYqW3JTh1/Utj+mMtkRvK/GuqPA8PPim+OSvWb90kV5OaaPcMppB/5lA=="),
             User(2, "mobile", "Amra", "Hadžić", UserRole.Customer,
-                "YmL3CeHyHDrDvWhx7TXdbw==", "fnl1ny77TbHjSENxsfvBa+48Q4XhB+YnP32zzxOYuNw="),
+                "AQAAAAIAAYagAAAAEEUaas66b6RVrb/BkPRWC9k2DDyWShuBvRbRHGbO9nl8bjEe2lhxB6tIX84UV2Zk3A=="),
             User(3, "tradesperson", "Emir", "Kovačević", UserRole.Tradesperson,
-                "gKsYEZzG4YZNSrSaiUKwqQ==", "EQIsPOK/a3O9k29KlSItBdCICHvpgrz30kyIEAR9PDk="),
+                "AQAAAAIAAYagAAAAEKVHL0y2uU7mJAG1c/ej5dj3tirb+WmRl1J33R+2JOwmaj680+5n08/oos99X9ZPKw=="),
             User(4, "electrician", "Dino", "Begić", UserRole.Tradesperson,
-                "YW/z0gf9C7JnAr2032vFzg==", "DYcQVjcwWcuZLjC7nqMQGXUG/D+sRuhW2bLwzzuAO6I="),
+                "AQAAAAIAAYagAAAAEEOGFmwT/YdSOH6z9Vk3ONFVoc7DUARpncD2vEOATVaJtpyC4OhlemrSnetbuwSIrQ=="),
             User(5, "customer", "Lejla", "Mehić", UserRole.Customer,
-                "UKDX3zrY6A1rofazD2c/KA==", "La6UY7FrdnVlFH21cN5F5e/nretkhhDwM1vKpcMeoUk="),
+                "AQAAAAIAAYagAAAAELNVqSykpf11uqqjphmj/0poyeILWPc0JLzdjv1Lhri2dM4m26r/PvlnLewlRKys2w=="),
             // Has applied to become a tradesperson; the role changes only after approval.
             User(6, "applicant", "Haris", "Delić", UserRole.Customer,
-                "HkdMEb3eCtO/5Ne5JASwMw==", "73OMtiRTAG6eLAJadOSMH4qbRt6zA1qBDDsGuCiCpXw="));
+                "AQAAAAIAAYagAAAAEOSljwE4MkHByKpBAxJm3ohfuTBQ6PH7ijQpr8e0A7zxLRO0rJgQcGdmFilmlCwzJQ=="));
 
         modelBuilder.Entity<TradespersonProfile>().HasData(
             new TradespersonProfile
@@ -276,7 +276,7 @@ internal static class MajstorioSeed
     }
 
     private static ApplicationUser User(
-        int id, string userName, string firstName, string lastName, UserRole role, string salt, string hash) => new()
+        int id, string userName, string firstName, string lastName, UserRole role, string passwordHash) => new()
     {
         Id = id,
         UserName = userName,
@@ -285,8 +285,12 @@ internal static class MajstorioSeed
         LastName = lastName,
         Role = role,
         IsActive = true,
-        PasswordSalt = salt,
-        PasswordHash = hash,
+        PasswordHash = passwordHash,
+        NormalizedUserName = userName.ToUpperInvariant(),
+        NormalizedEmail = $"{userName}@majstorio.test".ToUpperInvariant(),
+        // Fixed values, otherwise every new migration would change the seed rows.
+        SecurityStamp = $"seed-security-{id}",
+        ConcurrencyStamp = $"seed-concurrency-{id}",
         CreatedAtUtc = CreatedAt
     };
 

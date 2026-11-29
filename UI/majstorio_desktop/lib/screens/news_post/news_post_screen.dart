@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/news_post/news_post_search_request.dart';
 import 'package:majstorio_desktop/models/news_post/news_post.dart';
@@ -167,11 +168,14 @@ class _NewsPostScreenState extends State<NewsPostScreen> {
                                       color: AppTheme.danger,
                                       tooltip: 'Delete',
                                       onPressed: () async {
-                                        var confirmed = await showConfirmDialog(
-                                          context,
-                                          "Are you sure you want to delete ${n.title}, this action can't be undone !",
+                                        var confirmed = await showDialog<bool>(
+                                          context: context,
+                                          builder: (context) => ConfirmDialog(
+                                            title: "Delete post",
+                                            description: "Delete ${n.title}? This cannot be undone.",
+                                          ),
                                         );
-                                        if (!confirmed) return;
+                                        if (confirmed != true) return;
                                         var statusCode = await _provider.delete(
                                           n,
                                         );

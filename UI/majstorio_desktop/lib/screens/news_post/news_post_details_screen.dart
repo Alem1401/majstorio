@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/utils/validators.dart' as validate;
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 
 import 'package:majstorio_desktop/models/news_post/news_post.dart';
@@ -65,6 +66,7 @@ class _NewsPostDetailsScreenState extends State<NewsPostDetailsScreen> {
     }
     if (!mounted) return;
     if (response == 200) {
+      showMessage(context, widget.post == null ? "The post was added." : "The post was updated.");
       Navigator.pop(context, true);
     } else {
       showMessage(context, errorMessage("news post", response));
@@ -134,12 +136,7 @@ class _NewsPostDetailsScreenState extends State<NewsPostDetailsScreen> {
                           labelText: "Post headline",
                           prefixIcon: Icon(Icons.title),
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "Headline is required";
-                          }
-                          return null;
-                        },
+                        validator: (value) => validate.requiredText(value, "Headline", maxLength: 200),
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
@@ -150,12 +147,7 @@ class _NewsPostDetailsScreenState extends State<NewsPostDetailsScreen> {
                           labelText: "Content",
                           prefixIcon: Icon(Icons.notes_outlined),
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "There needs to be some content";
-                          }
-                          return null;
-                        },
+                        validator: (value) => validate.requiredText(value, "Content"),
                       ),
                     
                       const SizedBox(height: 16),
@@ -165,12 +157,7 @@ class _NewsPostDetailsScreenState extends State<NewsPostDetailsScreen> {
                           labelText: "Image url",
                           prefixIcon: Icon(Icons.image_outlined),
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "You must have image url";
-                          }
-                          return null;
-                        },
+                        validator: validate.imageUrl,
                       ),
                       const SizedBox(height: 24),
                       Align(

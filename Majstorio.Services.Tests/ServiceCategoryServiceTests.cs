@@ -67,7 +67,7 @@ public class ServiceCategoryServiceTests : IDisposable
             Customer = new ApplicationUser
             {
                 UserName = "amra", Email = "amra@example.com", FirstName = "Amra", LastName = "Test",
-                PasswordHash = "hash", PasswordSalt = "salt"
+                PasswordHash = "hash", SecurityStamp = "test-stamp"
             },
             Description = "Leaking tap", MaximumBudget = 100m
         });

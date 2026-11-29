@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/tradesperson_profile/tradesperson_profile.dart';
 import 'package:majstorio_desktop/models/tradesperson_service/tradesperson_service.dart';
@@ -92,8 +93,14 @@ class _TradespersonServicesScreenState extends State<TradespersonServicesScreen>
   }
 
   void deleteService(TradespersonService service) async {
-    var confirmed = await showConfirmDialog(context, "Delete ${service.name}? This cannot be undone.");
-    if (!confirmed) return;
+    var confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => ConfirmDialog(
+        title: "Delete service",
+        description: "Delete ${service.name}? This cannot be undone.",
+      ),
+    );
+    if (confirmed != true) return;
     var statusCode = await _serviceProvider.delete(service);
     if (!mounted) return;
     if (statusCode == 200) {
@@ -117,8 +124,6 @@ class _TradespersonServicesScreenState extends State<TradespersonServicesScreen>
           children: [
             Row(
               children: [
-                const BackButton(),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Align(
                     alignment: Alignment.centerLeft,

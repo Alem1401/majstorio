@@ -1,4 +1,3 @@
-using Majstorio.Common.Services;
 using Majstorio.Model.Requests.User;
 using Majstorio.Model.Responses;
 using Majstorio.Model.Responses.User;
@@ -7,6 +6,7 @@ using Majstorio.Services.Database;
 using Majstorio.Services.Enums;
 using Majstorio.Services.Extensions;
 using MapsterMapper;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Majstorio.Services.Services;
@@ -19,13 +19,13 @@ public class UserService : IUserService
 
     private readonly MajstorioDbContext _ctx;
     private readonly IMapper _mapper;
-    private readonly ICryptoService _cryptoService;
+    private readonly UserManager<ApplicationUser> _userManager;
 
-    public UserService(MajstorioDbContext ctx, IMapper mapper, ICryptoService cryptoService)
+    public UserService(MajstorioDbContext ctx, IMapper mapper, UserManager<ApplicationUser> userManager)
     {
         _ctx = ctx;
         _mapper = mapper;
-        _cryptoService = cryptoService;
+        _userManager = userManager;
     }
 
     public async Task<Result<PagedResponse<UserResponse>>> GetUsersAsync(UserSearchRequest search)
@@ -35,7 +35,7 @@ public class UserService : IUserService
         if (!string.IsNullOrWhiteSpace(search.Name))
         {
             var name = search.Name.Trim();
-            query = query.Where(user => user.UserName.Contains(name)
+            query = query.Where(user => (user.UserName ?? string.Empty).Contains(name)
                 || user.FirstName.Contains(name) || user.LastName.Contains(name));
         }
 
@@ -75,11 +75,8 @@ public class UserService : IUserService
             return Result.Failure(ErrorType.Conflict, UserNameTakenMessage);
 
         var user = _mapper.Map<ApplicationUser>(request);
-        user.PasswordSalt = _cryptoService.GenerateSalt();
-        user.PasswordHash = _cryptoService.GenerateHash(request.Password, user.PasswordSalt);
-        _ctx.ApplicationUsers.Add(user);
-        await _ctx.SaveChangesAsync();
-        return Result.Success();
+        // Identity hashes the password and saves the account.
+        return ToResult(await _userManager.CreateAsync(user, request.Password));
     }
 
     public async Task<Result> UpdateUserAsync(UserUpdateRequest request)
@@ -110,8 +107,8 @@ public class UserService : IUserService
         }
 
         _mapper.Map(request, user);
-        await _ctx.SaveChangesAsync();
-        return Result.Success();
+        // Saves the changes and keeps Identity's normalized user name and e-mail up to date.
+        return ToResult(await _userManager.UpdateAsync(user));
     }
 
     public async Task<Result> UpdateMyProfileAsync(int userId, MyProfileUpdateRequest request)
@@ -123,7 +120,7 @@ public class UserService : IUserService
         var email = request.Email.Trim();
         // E-mail addresses are compared without regard to letter case, the same way SQL Server compares them.
         var lowerEmail = email.ToLower();
-        if (await _ctx.ApplicationUsers.AnyAsync(other => other.Email.ToLower() == lowerEmail && other.Id != userId))
+        if (await _ctx.ApplicationUsers.AnyAsync(other => (other.Email ?? string.Empty).ToLower() == lowerEmail && other.Id != userId))
             return Result.Failure(ErrorType.Conflict, EmailTakenMessage);
 
         user.Email = email;
@@ -132,14 +129,13 @@ public class UserService : IUserService
         user.LastName = request.LastName.Trim();
         try
         {
-            await _ctx.SaveChangesAsync();
+            return ToResult(await _userManager.UpdateAsync(user));
         }
         catch (DbUpdateException exception) when (exception.IsUniqueViolation())
         {
             // Another account took the same e-mail between the check above and this save.
             return Result.Failure(ErrorType.Conflict, EmailTakenMessage);
         }
-        return Result.Success();
     }
 
     public async Task<Result<string?>> SetProfileImageAsync(int userId, string? profileImageUrl)
@@ -178,4 +174,8 @@ public class UserService : IUserService
         await _ctx.SaveChangesAsync();
         return Result.Success();
     }
+
+    private static Result ToResult(IdentityResult result) => result.Succeeded
+        ? Result.Success()
+        : Result.Failure(ErrorType.Validation, result.Errors.First().Description);
 }

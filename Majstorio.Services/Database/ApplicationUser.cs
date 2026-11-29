@@ -1,16 +1,13 @@
 using Majstorio.Services.Enums;
+using Microsoft.AspNetCore.Identity;
 
 namespace Majstorio.Services.Database;
 
-// A regular user account. Id and CreatedAtUtc are inherited from BaseEntity.
-public class ApplicationUser : BaseEntity
+// A user account. ASP.NET Identity (IdentityUser) provides Id, UserName, Email, PhoneNumber,
+// PasswordHash and its security columns; the rest belongs to Majstorio.
+public class ApplicationUser : IdentityUser<int>
 {
-    public string UserName { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-
-    public string PasswordHash { get; set; }
-    public string PasswordSalt { get; set; }
-    public string? PhoneNumber { get; set; }
+    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public string? ProfileImageUrl { get; set; }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/service_request/service_request.dart';
 import 'package:majstorio_desktop/providers/service_request/service_request_provider.dart';
@@ -36,11 +37,14 @@ class _ServiceRequestDetailsScreenState extends State<ServiceRequestDetailsScree
   }
 
   void cancelRequest() async {
-    var confirmed = await showConfirmDialog(
-      context,
-      "Are you sure you want to cancel this request? Its appointment and open offers are cancelled too.",
+    var confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => ConfirmDialog(
+        title: "Cancel request",
+        description: "Cancel this request? Its appointment and open offers are cancelled too.",
+      ),
     );
-    if (!confirmed) return;
+    if (confirmed != true) return;
     var statusCode = await _provider.cancel(widget.requestId);
     if (!mounted) return;
     if (statusCode == 200) {

@@ -1,6 +1,7 @@
 using Majstorio.Services.Database;
 using Majstorio.Services.Enums;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Xunit;
 
 namespace Majstorio.Services.Tests;
@@ -28,7 +29,7 @@ public class EntityNavigationTests
     {
         using var ctx = CreateContext();
 
-        foreach (var foreignKey in ctx.Model.GetEntityTypes().SelectMany(entity => entity.GetForeignKeys()))
+        foreach (var foreignKey in ApplicationForeignKeys(ctx))
         {
             Assert.DoesNotContain(foreignKey.Properties, property => property.IsShadowProperty());
             if (foreignKey.IsUnique)
@@ -45,7 +46,7 @@ public class EntityNavigationTests
     {
         using var ctx = CreateContext();
 
-        foreach (var foreignKey in ctx.Model.GetEntityTypes().SelectMany(entity => entity.GetForeignKeys()))
+        foreach (var foreignKey in ApplicationForeignKeys(ctx))
         {
             var key = (foreignKey.DeclaringEntityType.ClrType.Name, foreignKey.Properties.Single().Name);
             var expected = CascadingForeignKeys.Contains(key) ? DeleteBehavior.Cascade : DeleteBehavior.Restrict;
@@ -141,11 +142,17 @@ public class EntityNavigationTests
         Assert.Equal(customer.Id, loadedReview.CustomerId);
     }
 
+    // The relationships of the Identity tables (claims, logins, tokens) are defined by ASP.NET Identity.
+    private static IEnumerable<IForeignKey> ApplicationForeignKeys(MajstorioDbContext ctx) =>
+        ctx.Model.GetEntityTypes()
+            .Where(entity => entity.ClrType.Namespace != "Microsoft.AspNetCore.Identity")
+            .SelectMany(entity => entity.GetForeignKeys());
+
     private static MajstorioDbContext CreateContext() => new(new DbContextOptionsBuilder<MajstorioDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
 
     private static ApplicationUser NewUser() => new()
     {
-        UserName = Guid.NewGuid().ToString(), PasswordHash = "test-hash", PasswordSalt = "test-salt"
+        UserName = Guid.NewGuid().ToString(), PasswordHash = "test-hash", SecurityStamp = "test-stamp", Email = "user@majstorio.test"
     };
 }

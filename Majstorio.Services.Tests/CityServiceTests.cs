@@ -127,7 +127,7 @@ public class CityServiceTests : IDisposable
         _ctx.ServiceRequests.Add(new ServiceRequest
         {
             CityId = city.Id,
-            Customer = new ApplicationUser { UserName = "ana", PasswordHash = "h", PasswordSalt = "s" },
+            Customer = new ApplicationUser { UserName = "ana", PasswordHash = "h", SecurityStamp = "test-stamp", Email = "user@majstorio.test" },
             ServiceCategory = new ServiceCategory { Name = "Plumbing" },
             Description = "Leaking tap"
         });

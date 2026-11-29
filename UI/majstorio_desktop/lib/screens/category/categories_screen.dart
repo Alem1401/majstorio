@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/category/category_search_request.dart';
 import 'package:majstorio_desktop/models/category/category.dart';
@@ -177,44 +178,21 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                       color: AppTheme.danger,
                                       tooltip: 'Delete',
                                       onPressed: () async {
-                                        var result = await showDialog<bool>(
+                                        var confirmed = await showDialog<bool>(
                                           context: context,
-                                          builder: (context) {
-                                            return AlertDialog(
-                                              title: Text("Confirmation"),
-                                              content: Text(
-                                                "Are you sure you want to delete ${category.name}, this action can't be undone !",
-                                              ),
-                                              actions: [
-                                                TextButton(
-                                                  onPressed: () {
-                                                    Navigator.pop(
-                                                      context,
-                                                      true,
-                                                    );
-                                                  },
-                                                  child: Text("Yes"),
-                                                ),
-                                                TextButton(
-                                                  onPressed: () {
-                                                    Navigator.pop(
-                                                      context,
-                                                      false,
-                                                    );
-                                                  },
-                                                  child: Text("No"),
-                                                ),
-                                              ],
-                                            );
-                                          },
+                                          builder: (context) => ConfirmDialog(
+                                            title: "Delete category",
+                                            description: "Delete ${category.name}? This cannot be undone.",
+                                          ),
                                         );
-                                        if (result != null && result == true) {
+                                        if (confirmed == true) {
                                           var statuscode =
                                               await _categoryProvider.delete(
                                                 category,
                                               );
                                           if (!context.mounted) return;
                                           if (statuscode == 200) {
+                                            showMessage(context, "The category was deleted.");
                                             loadCategories();
                                           } else {
                                             showMessage(

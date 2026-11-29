@@ -30,6 +30,13 @@ namespace Majstorio.Services.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
 
@@ -37,6 +44,9 @@ namespace Majstorio.Services.Migrations
                         .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
@@ -51,6 +61,20 @@ namespace Majstorio.Services.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasMaxLength(512)
@@ -63,14 +87,12 @@ namespace Majstorio.Services.Migrations
                         .HasMaxLength(512)
                         .HasColumnType("nvarchar(512)");
 
-                    b.Property<string>("PasswordSalt")
-                        .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("nvarchar(512)");
-
                     b.Property<string>("PhoneNumber")
                         .HasMaxLength(32)
                         .HasColumnType("nvarchar(32)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
 
                     b.Property<string>("ProfileImageUrl")
                         .HasMaxLength(2048)
@@ -79,8 +101,14 @@ namespace Majstorio.Services.Migrations
                     b.Property<int>("Role")
                         .HasColumnType("int");
 
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("TokenVersion")
                         .HasColumnType("int");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
 
                     b.Property<string>("UserName")
                         .IsRequired()
@@ -92,94 +120,150 @@ namespace Majstorio.Services.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
                     b.HasIndex("UserName")
                         .IsUnique();
 
-                    b.ToTable("ApplicationUsers");
+                    b.ToTable("ApplicationUsers", (string)null);
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-1",
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             Email = "desktop@majstorio.test",
+                            EmailConfirmed = false,
                             FirstName = "Admin",
                             IsActive = true,
                             LastName = "Majstorio",
-                            PasswordHash = "bA0l8+egVg1IRJnGrA7MuYQVBWcEOwuxBVeq4m2pmSM=",
-                            PasswordSalt = "F72m7JpkIi/pftay5kpuaw==",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "DESKTOP@MAJSTORIO.TEST",
+                            NormalizedUserName = "DESKTOP",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBBGGqubAIXYqW3JTh1/Utj+mMtkRvK/GuqPA8PPim+OSvWb90kV5OaaPcMppB/5lA==",
+                            PhoneNumberConfirmed = false,
                             Role = 2,
+                            SecurityStamp = "seed-security-1",
                             TokenVersion = 0,
+                            TwoFactorEnabled = false,
                             UserName = "desktop"
                         },
                         new
                         {
                             Id = 2,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-2",
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             Email = "mobile@majstorio.test",
+                            EmailConfirmed = false,
                             FirstName = "Amra",
                             IsActive = true,
                             LastName = "Hadžić",
-                            PasswordHash = "fnl1ny77TbHjSENxsfvBa+48Q4XhB+YnP32zzxOYuNw=",
-                            PasswordSalt = "YmL3CeHyHDrDvWhx7TXdbw==",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MOBILE@MAJSTORIO.TEST",
+                            NormalizedUserName = "MOBILE",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEUaas66b6RVrb/BkPRWC9k2DDyWShuBvRbRHGbO9nl8bjEe2lhxB6tIX84UV2Zk3A==",
+                            PhoneNumberConfirmed = false,
                             Role = 0,
+                            SecurityStamp = "seed-security-2",
                             TokenVersion = 0,
+                            TwoFactorEnabled = false,
                             UserName = "mobile"
                         },
                         new
                         {
                             Id = 3,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-3",
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             Email = "tradesperson@majstorio.test",
+                            EmailConfirmed = false,
                             FirstName = "Emir",
                             IsActive = true,
                             LastName = "Kovačević",
-                            PasswordHash = "EQIsPOK/a3O9k29KlSItBdCICHvpgrz30kyIEAR9PDk=",
-                            PasswordSalt = "gKsYEZzG4YZNSrSaiUKwqQ==",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "TRADESPERSON@MAJSTORIO.TEST",
+                            NormalizedUserName = "TRADESPERSON",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKVHL0y2uU7mJAG1c/ej5dj3tirb+WmRl1J33R+2JOwmaj680+5n08/oos99X9ZPKw==",
+                            PhoneNumberConfirmed = false,
                             Role = 1,
+                            SecurityStamp = "seed-security-3",
                             TokenVersion = 0,
+                            TwoFactorEnabled = false,
                             UserName = "tradesperson"
                         },
                         new
                         {
                             Id = 4,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-4",
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             Email = "electrician@majstorio.test",
+                            EmailConfirmed = false,
                             FirstName = "Dino",
                             IsActive = true,
                             LastName = "Begić",
-                            PasswordHash = "DYcQVjcwWcuZLjC7nqMQGXUG/D+sRuhW2bLwzzuAO6I=",
-                            PasswordSalt = "YW/z0gf9C7JnAr2032vFzg==",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ELECTRICIAN@MAJSTORIO.TEST",
+                            NormalizedUserName = "ELECTRICIAN",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEOGFmwT/YdSOH6z9Vk3ONFVoc7DUARpncD2vEOATVaJtpyC4OhlemrSnetbuwSIrQ==",
+                            PhoneNumberConfirmed = false,
                             Role = 1,
+                            SecurityStamp = "seed-security-4",
                             TokenVersion = 0,
+                            TwoFactorEnabled = false,
                             UserName = "electrician"
                         },
                         new
                         {
                             Id = 5,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-5",
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             Email = "customer@majstorio.test",
+                            EmailConfirmed = false,
                             FirstName = "Lejla",
                             IsActive = true,
                             LastName = "Mehić",
-                            PasswordHash = "La6UY7FrdnVlFH21cN5F5e/nretkhhDwM1vKpcMeoUk=",
-                            PasswordSalt = "UKDX3zrY6A1rofazD2c/KA==",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "CUSTOMER@MAJSTORIO.TEST",
+                            NormalizedUserName = "CUSTOMER",
+                            PasswordHash = "AQAAAAIAAYagAAAAELNVqSykpf11uqqjphmj/0poyeILWPc0JLzdjv1Lhri2dM4m26r/PvlnLewlRKys2w==",
+                            PhoneNumberConfirmed = false,
                             Role = 0,
+                            SecurityStamp = "seed-security-5",
                             TokenVersion = 0,
+                            TwoFactorEnabled = false,
                             UserName = "customer"
                         },
                         new
                         {
                             Id = 6,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "seed-concurrency-6",
                             CreatedAtUtc = new DateTime(2026, 9, 1, 9, 0, 0, 0, DateTimeKind.Utc),
                             Email = "applicant@majstorio.test",
+                            EmailConfirmed = false,
                             FirstName = "Haris",
                             IsActive = true,
                             LastName = "Delić",
-                            PasswordHash = "73OMtiRTAG6eLAJadOSMH4qbRt6zA1qBDDsGuCiCpXw=",
-                            PasswordSalt = "HkdMEb3eCtO/5Ne5JASwMw==",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "APPLICANT@MAJSTORIO.TEST",
+                            NormalizedUserName = "APPLICANT",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOSljwE4MkHByKpBAxJm3ohfuTBQ6PH7ijQpr8e0A7zxLRO0rJgQcGdmFilmlCwzJQ==",
+                            PhoneNumberConfirmed = false,
                             Role = 0,
+                            SecurityStamp = "seed-security-6",
                             TokenVersion = 0,
+                            TwoFactorEnabled = false,
                             UserName = "applicant"
                         });
                 });
@@ -1437,6 +1521,70 @@ namespace Majstorio.Services.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
+                });
+
             modelBuilder.Entity("Majstorio.Services.Database.Appointment", b =>
                 {
                     b.HasOne("Majstorio.Services.Database.Offer", "Offer")
@@ -1688,6 +1836,33 @@ namespace Majstorio.Services.Migrations
                     b.Navigation("ServiceCategory");
 
                     b.Navigation("TradespersonProfile");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
+                {
+                    b.HasOne("Majstorio.Services.Database.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
+                {
+                    b.HasOne("Majstorio.Services.Database.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
+                {
+                    b.HasOne("Majstorio.Services.Database.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Majstorio.Services.Database.ApplicationUser", b =>

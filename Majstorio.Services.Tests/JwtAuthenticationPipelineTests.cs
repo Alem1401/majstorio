@@ -1,8 +1,8 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Claims;
-using Majstorio.Common.Services;
 using Majstorio.Services.Constants;
+using Majstorio.Services.Auth;
 using Majstorio.Services.Database;
 using Majstorio.Services.Enums;
 using Majstorio.Services.Services;
@@ -40,7 +40,7 @@ public class JwtAuthenticationPipelineTests : IAsyncLifetime
             ["Jwt:ExpiryMinutes"] = "60"
         });
         builder.Services.AddDbContext<MajstorioDbContext>(options => options.UseInMemoryDatabase(_databaseName));
-        builder.Services.AddSingleton<ICryptoService, CryptoService>();
+        builder.Services.AddMajstorioIdentity();
         builder.Services.AddSingleton<IMessagePublisher, FakeMessagePublisher>();
         builder.Services.AddScoped<IAuthService, AuthService>();
         builder.Services.AddJwtAuthentication(builder.Configuration);
@@ -138,7 +138,7 @@ public class JwtAuthenticationPipelineTests : IAsyncLifetime
         var user = new ApplicationUser
         {
             UserName = userName, Email = $"{userName}@majstorio.test",
-            PasswordHash = "unused", PasswordSalt = "unused", Role = role, IsActive = isActive
+            PasswordHash = "unused", SecurityStamp = "test-stamp", Role = role, IsActive = isActive
         };
         ctx.ApplicationUsers.Add(user);
         await ctx.SaveChangesAsync();

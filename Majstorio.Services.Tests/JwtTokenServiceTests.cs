@@ -121,8 +121,7 @@ public class JwtTokenServiceTests
     {
         Id = 42,
         UserName = "ana.majstor",
-        PasswordHash = "test-hash",
-        PasswordSalt = "test-salt",
+        PasswordHash = "test-hash", SecurityStamp = "test-stamp",
         Role = role,
         TokenVersion = 3
     };
