@@ -2,9 +2,7 @@
 
 Majstorio is a Software Development II (RSII) coursework project at the Faculty of Information Technologies (FIT). The platform connects customers with tradespeople for home services through a desktop administration app and a mobile application.
 
-## Development status
-
-The application is under development.
+## Features
 
 - The database schema is defined through EF Core configurations and created by migrations. The API applies pending migrations and the seed data on startup.
 - The API covers the core flow: registration and login, service requests, offers, accepting an offer with appointment confirmation, completing and cancelling, and the status history. It also has the administrative data: cities, service categories, users, tradesperson profiles, news posts, reviews, the dashboard and the two reports.
@@ -251,10 +249,20 @@ Every one of them requires a token. `/Users`, `/Reviews`, `/Dashboard` and `/Rep
 
 ```powershell
 cd UI/majstorio_desktop
-flutter run -d windows --dart-define=API_BASE_URL=http://localhost:5000
+flutter pub get
+flutter run -d windows --dart-define=API_BASE_URL=http://localhost:5100
 ```
 
-`API_BASE_URL` defaults to `http://localhost:5000`, the address the API uses when started from Visual Studio. Pass `http://localhost:5100` when the API runs with `dotnet run` (which follows `ASPNETCORE_URLS` in `.env`) or in Docker. The app starts on a login screen and accepts only administrator accounts (`desktop` / `test`). The token is kept in memory, sent with every request, and dropped on "Sign out" or when the API answers 401.
+The API listens on `http://localhost:5100` both with `dotnet run` (it follows `ASPNETCORE_URLS` in `.env`) and in Docker, so always pass that address. The app starts on a login screen and accepts only administrator accounts (`desktop` / `test`). The token is kept in memory, sent with every request, and dropped on "Sign out" or when the API answers 401.
+
+Release build:
+
+```powershell
+cd UI/majstorio_desktop
+flutter clean
+flutter pub get
+flutter build windows --release --dart-define=API_BASE_URL=http://localhost:5100
+```
 
 ## Mobile app
 
@@ -293,6 +301,11 @@ Accepting, withdrawing, cancelling and completing first lock the request row ins
 
 ## Coursework submission
 
-The final public repository will contain the complete source code. Android and Windows builds will be attached to an immutable GitHub Release as a single ZIP containing the APK and the complete Windows release folder.
+The configuration with secrets is in `.env-tajne.zip` in the repository root, next to `.env.example`. The archive password is submitted through DLWMS. Extract `.env` from it into the repository root and run `docker compose up --build`; no other change is needed.
 
-Sensitive configuration must follow the course's encrypted ZIP procedure; an unencrypted `.env` must not be included in the release. The exact release link and the configuration archive password are submitted through DLWMS. The recommendation system is documented in `recommender-dokumentacija.md`.
+The builds are attached to the GitHub Release as one ZIP (`fit-build-yyyy-mm-dd.zip`) that contains:
+
+- `majstorio_mobile/build/app/outputs/flutter-apk/app-release.apk`: the Android app for the emulator (API at `http://10.0.2.2:5100`). Drag it onto the emulator to install it.
+- `majstorio_desktop/build/windows/x64/runner/Release/`: the Windows app (API at `http://localhost:5100`). Start `majstorio_desktop.exe`.
+
+Start the API (Docker or `dotnet run`) before the apps and sign in with the test accounts above. The recommendation system is documented in `recommender-dokumentacija.md`.
