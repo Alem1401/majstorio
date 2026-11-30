@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/name_with_picture.dart';
 import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/news_post/news_post_search_request.dart';
@@ -135,7 +136,7 @@ class _NewsPostScreenState extends State<NewsPostScreen> {
                             rows: news.map((n) {
                               return DataRow(
                                 cells: [
-                                  DataCell(Text(n.title)),
+                                  DataCell(NameWithPicture(name: n.title, imageUrl: n.imageUrl, icon: Icons.article_outlined)),
                                   DataCell(Text(n.publishedAtUtc.toString())),
                                   DataCell(
                                     IconButton(

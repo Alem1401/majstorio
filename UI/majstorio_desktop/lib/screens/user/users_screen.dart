@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/name_with_picture.dart';
 import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/user/user.dart';
@@ -109,7 +110,7 @@ class _UsersScreenState extends State<UsersScreen> {
                             rows: users.map((element) {
                               return DataRow(
                                 cells: [
-                                  DataCell(Text(element.userName)),
+                                  DataCell(NameWithPicture(name: element.userName, imageUrl: element.profileImageUrl)),
                                   DataCell(Text(element.firstName)),
                                   DataCell(Text(element.lastName)),
                                   DataCell(Text(element.role ?? "")),

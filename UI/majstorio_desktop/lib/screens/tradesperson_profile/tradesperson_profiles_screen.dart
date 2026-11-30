@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:majstorio_desktop/widgets/name_with_picture.dart';
 import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/models/tradesperson_profile/tradesperson_profile.dart';
@@ -158,7 +159,7 @@ class _TradespersonProfilesScreenState extends State<TradespersonProfilesScreen>
                             rows: profiles.map((profile) {
                               return DataRow(
                                 cells: [
-                                  DataCell(Text(profile.fullName)),
+                                  DataCell(NameWithPicture(name: profile.fullName, imageUrl: profile.profileImageUrl)),
                                   DataCell(Text(profile.cityName)),
                                   DataCell(Text(profile.categories.join(", "))),
                                   DataCell(

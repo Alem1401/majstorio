@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:majstorio_desktop/layouts/master_screen.dart';
 import 'package:majstorio_desktop/utils/validators.dart' as validate;
 import 'package:majstorio_desktop/widgets/confirm_dialog.dart';
+import 'package:majstorio_desktop/widgets/name_with_picture.dart';
 
 void main() {
   test('validators name the field and the limit', () {
@@ -61,5 +62,15 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text("first"), findsOneWidget);
+  });
+
+  testWidgets('a name without a picture shows the placeholder icon', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(body: NameWithPicture(name: "Emir", imageUrl: null)),
+    ));
+
+    expect(find.text("Emir"), findsOneWidget);
+    expect(find.byIcon(Icons.person_outline), findsOneWidget);
+    expect(find.byType(Image), findsNothing);
   });
 }

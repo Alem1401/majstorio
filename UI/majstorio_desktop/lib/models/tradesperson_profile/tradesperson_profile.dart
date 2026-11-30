@@ -1,6 +1,7 @@
 class TradespersonProfile {
   final int id;
   final String fullName;
+  final String? profileImageUrl;
   final int cityId;
   final String cityName;
   final String description;
@@ -14,6 +15,7 @@ class TradespersonProfile {
   TradespersonProfile({
     required this.id,
     required this.fullName,
+    this.profileImageUrl,
     required this.cityId,
     required this.cityName,
     required this.description,
@@ -29,6 +31,7 @@ class TradespersonProfile {
     return TradespersonProfile(
       id: json['id'],
       fullName: json['fullName'],
+      profileImageUrl: json['profileImageUrl'],
       cityId: json['cityId'],
       cityName: json['cityName'],
       description: json['description'] ?? '',
