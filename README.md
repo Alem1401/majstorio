@@ -83,13 +83,13 @@ Docker Desktop with Linux containers is required. Copy the example configuration
 Copy-Item .env.example .env
 ```
 
-Replace the SQL Server password, the RabbitMQ password and `Jwt__Key` in the local `.env`, then start the four services (api, worker, rabbitmq, sqlserver):
+The same `.env` is used for `dotnet run` and for Docker. Replace `MSSQL_SA_PASSWORD`, `RabbitMq__Password`, `Jwt__Key`, the `Smtp__*` values and the `PayPal__*` values, then start the four services (api, worker, rabbitmq, sqlserver):
 
 ```powershell
 docker compose up --build
 ```
 
-Compose reads `.env` and passes it to the API and worker containers. On startup the API creates the database, applies the migrations and inserts the seed data. The API is then on `http://localhost:5100`. Every image tag is pinned in `.env.example`.
+Compose passes `.env` to the API and worker containers and only replaces the addresses: inside Docker the database is `sqlserver` (with `MSSQL_SA_PASSWORD`) and the broker is `rabbitmq`. On startup the API creates the database, applies the migrations and inserts the seed data. The API is then on `http://localhost:5100`, and the RabbitMQ management page on `http://localhost:15672`. Image versions are pinned in `docker-compose.yml` and the Dockerfiles.
 
 ## Environment variables
 
@@ -97,15 +97,14 @@ All of them are listed with example values in `.env.example`.
 
 | Variable | Used by | Purpose |
 | --- | --- | --- |
-| `ConnectionStrings__DefaultConnection` | API | SQL Server connection string. Required; the API does not start without it. |
+| `ConnectionStrings__DefaultConnection` | API, worker | SQL Server connection string for `dotnet run`. Docker builds its own from `MSSQL_SA_PASSWORD`. |
 | `Jwt__Issuer`, `Jwt__Audience` | API | Written into every token and checked on every request. |
 | `Jwt__Key` | API | Secret that signs the tokens. At least 32 characters. Changing it invalidates all tokens. |
 | `Jwt__ExpiryMinutes` | API | Lifetime of an access token, 1 to 1440. |
 | `ASPNETCORE_ENVIRONMENT` | API | `Development` enables Scalar. |
-| `ASPNETCORE_URLS` / `ASPNETCORE_HTTP_PORTS` | API | Address the API listens on (local run / container). |
-| `MSSQL_SA_PASSWORD`, `DATABASE_*`, `ACCEPT_EULA`, `MSSQL_PID` | Compose | SQL Server container settings; also used to build the connection string. |
-| `RabbitMq__*` | Compose, API, worker | Broker host, port, user, password, virtual host, exchange and queue. |
-| `*_IMAGE`, `HOST_BIND_ADDRESS`, `*_HOST_PORT`, `API_CONTAINER_PORT` | Compose | Pinned image tags and published ports. |
+| `ASPNETCORE_URLS` | API | Address for `dotnet run`. In Docker the API listens on port 8080, published as 5100. |
+| `MSSQL_SA_PASSWORD` | Compose | Password of the SQL Server container. |
+| `RabbitMq__*` | Compose, API, worker | Broker host and port (for `dotnet run`), user, password, virtual host, exchange and the notification and e-mail queues. |
 | `Smtp__*` | Worker | Mail server that sends the password reset token: host, port, SSL, user name, password and sender address. The worker does not start without them. |
 | `ProfileImages__Path` | API (optional) | Folder for uploaded profile photos. Defaults to `uploads/profile-images` next to the API; in Docker it is the `profile-images` volume. |
 | `PayPal__*` | API | PayPal sandbox app credentials and the return and cancel addresses (see `.env.example`). |
